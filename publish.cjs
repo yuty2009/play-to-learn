@@ -1,6 +1,7 @@
-// 从两个离线单文件生成 GitHub Pages 轻量版。运行 node publish.cjs，需要 FFmpeg 的 libwebp 编码器。
+// 从三个离线单文件生成 GitHub Pages 轻量版。运行 node publish.cjs，需要 FFmpeg 的 libwebp 编码器。
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process')
-for(const [folder,title,pet] of [['physics','物理奇航','cat'],['chemistry','化学奇境','fox']]){
+for(const [folder,title,pet] of [['physics','物理奇航','cat'],['chemistry','化学奇境','fox'],['biology','生命奇旅','fox']]){
+ if(process.argv[3]&&folder!==process.argv[3])continue
  const dest=path.join(__dirname,folder)
  const src=path.join(process.argv[2]||__dirname,title+'-单文件版.html')
  const raw=fs.readFileSync(src,'utf8')

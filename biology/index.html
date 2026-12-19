@@ -1,0 +1,1385 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a567c"><title>生命奇旅 · 雨林探险队</title>
+<link rel="icon" href="guide.webp"><script>const foxURL="guide.webp"</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#133653;--deep:#103853;--blue:#1269ac;--paper:#fffcf1;--edge:3px solid var(--ink);--shade:0 4px 0 #102f4f,0 7px 12px #06385c44;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;font-weight:600;background:#087db7}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{appearance:none;cursor:pointer;touch-action:manipulation;display:inline-flex;justify-content:center;align-items:center;gap:7px;background:#fffef8;border:2px solid #bbd5db;border-radius:15px;padding:10px 16px;font-weight:800;line-height:1.35;transition:transform .13s,filter .13s,background .13s}
+button:focus-visible,input:focus-visible{outline:4px solid #f29a21;outline-offset:3px}
+button:disabled{cursor:default}
+button:hover:enabled{filter:brightness(1.045);transform:translateY(-2px)}
+button:active:enabled{transform:translateY(2px)}
+button svg{flex:none}
+h1{font-size:clamp(24px,2.3vw,36px);letter-spacing:.02em;margin:.4em 0}
+h2{font-size:1.38em;letter-spacing:.03em}
+p{line-height:1.8;font-weight:500}
+small{font-size:.78em}
+.row,.hud,.tools,.logo,.dock,.guide,nav,.coins,.place,.iscore,.filter,.actions,.control,.range,.picks,.course,.starrow,.eyebrow{display:flex;align-items:center}
+.row{gap:12px;flex-wrap:wrap}
+.round,.paper,.teacherBtn,.coins{color:var(--ink);background:linear-gradient(#fff,#fff7dd);border:var(--edge);border-radius:40px;box-shadow:inset 0 -3px #efdcbc,var(--shade);font-size:17px;padding:0 18px;height:48px;white-space:nowrap;flex-shrink:0}
+.round{width:48px;padding:0}
+.gold{border:var(--edge);color:#512c13;background:linear-gradient(#ffe474,#ffb521 75%);box-shadow:inset 0 3px #fff6a6,inset 0 -4px #ef8915,0 4px 0 #16334a,0 7px 9px #11345530;font-weight:900;text-shadow:0 1px #ffe9a9;padding:12px 22px}
+.ocean{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:560px;user-select:none}
+.atlas,.sea{position:absolute;inset:0}
+.sea{background:linear-gradient(0deg,#00417766,transparent 23%),url(map.webp) center / 100% 100% no-repeat}
+.hud{position:absolute;top:clamp(12px,2.5vh,36px);left:3%;right:3%;justify-content:space-between;gap:15px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.tools{gap:12px}
+.coins{background:#123c5ce8;color:white;border-color:#fff5d3;box-shadow:0 3px 0 #0d3659;padding:0 18px 0 9px;gap:7px;font-size:21px;font-weight:900;margin-right:5px}
+.coins small{color:#c3efff;font-size:15px}
+.logo{gap:7px;transform:rotate(-4deg);filter:drop-shadow(0 3px 0 #14344b) drop-shadow(0 4px 5px #113b5466)}
+.logo b{position:relative;font-size:clamp(33px,3.25vw,62px);font-family:"Microsoft YaHei",sans-serif;letter-spacing:.04em;font-weight:1000;line-height:1.2;color:#fff7d6;transform:skew(-8deg);-webkit-text-stroke:1px #fff9d6;white-space:nowrap}
+.logo b:before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:10px #103753}
+.logo svg{width:clamp(47px,4.4vw,80px);height:auto;transform:rotate(-10deg)}
+.island{position:absolute;top:var(--y);left:var(--x);translate:-50% -25%;flex-direction:column;padding:0;gap:0;background:none;border:0;isolation:isolate;filter:drop-shadow(0 5px 4px #04284766);font-size:clamp(18px,1.52vw,32px)}
+.island:before{content:"";width:19vw;height:21vh;bottom:70%;position:absolute;border-radius:100%}
+.island:hover:enabled{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 0 9px #fff4ae)}
+.place{border:var(--edge);box-shadow:inset 0 3px white,inset 0 -4px #ecd7ae,0 2px #11375a;border-radius:40px;padding:.33em 1em .36em .38em;gap:.45em;background:linear-gradient(#fffef4,#fff3cf);min-width:7.4em;white-space:nowrap;letter-spacing:.04em}
+.place i,.quiz i{display:grid;place-items:center;width:1.55em;height:1.55em;color:white;background:var(--tone);border-radius:50%;border:2px solid #11355338;box-shadow:inset 0 2px #ffffff50;font:900 .88em Arial,sans-serif;text-shadow:0 1px 1px #112c4d99}
+.iscore{background:#103452f7;color:white;font:bold .74em Arial,sans-serif;gap:5px;padding:6px 16px 5px;border-radius:0 0 19px 19px;margin-top:-4px;z-index:-1;min-width:5.8em;justify-content:center}
+.iscore small{font-size:.9em;color:#c0e7fc}
+.active .place{background:linear-gradient(#ffe676,#ffb827);box-shadow:inset 0 3px #fff7bc,inset 0 -4px #ef8915,0 2px #11375a}
+.active:after{content:"";position:absolute;bottom:calc(100% + 14px);width:24px;height:24px;transform:rotate(45deg);background:#ffcf2e;border:4px solid var(--ink);border-radius:5px;clip-path:polygon(0 100%,100% 0,100% 100%);animation:bob 1.3s ease-in-out infinite;box-shadow:inset -3px -3px #ffeb88}
+@keyframes bob{50%{translate:0 -7px}}
+.dock{position:absolute;left:4%;right:4%;bottom:4%;justify-content:space-between;gap:22px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.guide{position:relative;min-height:clamp(80px,10.8vh,119px);border:var(--edge);border-radius:26px;background:linear-gradient(105deg,#fff1bd,#fffefa 55%,#fffae2);box-shadow:inset 0 -5px #f1d6a1,var(--shade);gap:clamp(15px,2.2vw,45px);padding:10px 15px 12px clamp(107px,10vw,200px);margin-left:1vw}
+.guide img{width:clamp(128px,11.4vw,222px);position:absolute;bottom:0;left:-2vw;filter:drop-shadow(1px 2px 0 #5b3014)}
+.intro{display:grid;gap:.32em;font-size:clamp(16px,1.33vw,26px)}
+.intro b{font-weight:900}
+.intro span{font-size:.79em;color:#45637c;max-width:23vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.launch{font-size:clamp(18px,1.45vw,28px);border-radius:19px;min-height:2.85em;white-space:nowrap;padding:10px 1.18em;letter-spacing:.025em}
+nav{gap:clamp(16px,2.3vw,55px)}
+.shortcut{flex-direction:column;background:none;border:0;padding:0;color:white;text-shadow:0 2px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink),0 3px 4px #082e4e;font-size:clamp(15px,1.15vw,22px);gap:8px}
+.shortcut span{display:grid;place-items:center;background:linear-gradient(155deg,#fffcee,#ffda80);border:var(--edge);width:clamp(58px,4.8vw,88px);aspect-ratio:1;border-radius:30%;box-shadow:inset 0 3px white,inset 0 -4px #e9aa52,var(--shade)}
+.shortcut span svg{width:75%;height:auto;transform:rotate(-7deg)}
+.shortcut:nth-child(2) span{background:linear-gradient(#edfffa,#85eedc);box-shadow:inset 0 3px white,inset 0 -4px #3ab5b1,var(--shade)}
+.shortcut:nth-child(3) span{background:linear-gradient(#fff9ea,#ffbb83);box-shadow:inset 0 3px white,inset 0 -4px #ec9350,var(--shade)}
+dialog{width:min(670px,94vw);max-height:90dvh;color:var(--ink);background:var(--paper);border:var(--edge);border-radius:27px;box-shadow:0 7px #0c334e,0 23px 80px #00223955;padding:0;overscroll-behavior:contain}
+dialog[open]{animation:rise .2s ease-out}
+@keyframes rise{from{opacity:.5;transform:translateY(10px)}}
+dialog.big{width:min(890px,95vw)}
+dialog::backdrop{background:#042c49a3;backdrop-filter:blur(5px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;padding:14px 23px;background:#ffda72;border-bottom:var(--edge);position:sticky;top:0;z-index:3}
+dialog .round,.actions .round{height:38px;width:38px;box-shadow:none;border-width:2px}
+.sheetBody{padding:22px 26px 28px}
+.sheetBody p{margin-bottom:18px}
+.sheetBody h3{margin:13px 0 8px}
+.filter{gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+#tabs{display:flex;gap:6px}
+#tabs button{padding:9px 14px}
+.on,button.on{background:#1765a2;border-color:#16486d;color:#fff}
+#search{padding:10px 14px;border-radius:15px;border:2px solid #bbd5db;background:white;width:min(280px,100%)}
+#list{overflow:auto;max-height:54dvh;scrollbar-width:thin;padding:0 8px 6px 0}
+#list h3{font-size:16px;color:#176090;margin:15px 0 8px}
+.course{margin:5px 0;gap:7px}
+.courseBtn{justify-content:flex-start;flex:1;text-align:left;min-height:50px}
+.courseBtn span:nth-child(2){flex:1}
+.courseBtn small,.banner{color:#12675c;background:#d4f6e6;padding:3px 8px;margin-left:8px;border-radius:10px;white-space:nowrap}
+.banner{white-space:normal;padding:10px 14px;margin:0 0 15px;font-size:.94em;line-height:1.6}
+.course .round{border-color:#bdd0cc}
+em{font-style:normal;color:#33708b;min-width:40px;font-size:.93em}
+.starrow span{display:flex}
+.empty{filter:grayscale(1);opacity:.32}
+.subnote{position:absolute;inset:0;z-index:5;background:var(--paper);padding:30px;overflow:auto}
+.subnote p,.note{font-size:1.15em;line-height:2;margin:20px 0}
+.stats,.ach{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:10px;margin-bottom:20px}
+.ach button{flex-direction:column;padding:12px 5px}
+.ach button span{font-weight:500;font-size:.85em}
+progress{width:80%;height:9px;accent-color:#149675}
+.medal{border-radius:50%;background:var(--tone);padding:6px;display:flex}
+.locked{filter:grayscale(1);opacity:.5}
+#toast{position:fixed;z-index:30;pointer-events:none;color:white;background:#123552f4;border-radius:18px;padding:15px 24px;bottom:9vh;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+.playing{background:linear-gradient(#07587f8f,#03486ac9),url(map.webp) center/cover fixed}
+.board{width:min(1280px,94%);margin:auto;padding:clamp(12px,2.7vh,32px) 0 35px}
+.top{margin-bottom:22px;flex-wrap:nowrap}
+.trail{flex:auto;text-align:center;font-size:clamp(17px,1.55vw,26px);color:white;text-shadow:0 2px 3px #102f46}
+#earned{padding:7px 13px;background:#133650d9;border-radius:30px}
+#earned .empty{opacity:.55}
+.classBar{background:#123653f0;color:white;justify-content:center;padding:10px;border-radius:18px;margin-bottom:12px}
+.classBar button{color:var(--ink);padding:6px 14px}
+.classBar .team{background:#ffd6be}
+.classBar .team+.team{background:#beecff}
+.classBar .round{width:36px;height:36px;box-shadow:none}
+#desk{position:relative;background:var(--paper);border:var(--edge);border-radius:28px;box-shadow:var(--shade);padding:0 2.4% 20px;animation:rise .25s}
+.steps{display:flex;margin:0 auto 1.8%;width:76%;background:#e8e9dd;border-radius:0 0 20px 20px;overflow:hidden}
+.steps button{flex:1;background:none;padding:13px 0;border:none;border-radius:0;color:#536778}
+.steps button.on{background:#13689d;color:white}
+.lessonBody{display:grid;grid-template-columns:36% minmax(0,1fr);gap:3%;align-items:stretch}
+.mission{display:flex;flex-direction:column;padding:10px 0}
+.eyebrow{gap:6px;font-size:.94em;color:#206095}
+.goal{font-size:clamp(18px,1.44vw,24px);font-weight:700;line-height:1.72;margin-bottom:22px}
+.tutor{margin-top:auto;display:flex;align-items:flex-end}
+.tutor img{width:25%;margin-right:-3%;z-index:1}
+#feedback{background:#dfefef;border-radius:21px 21px 21px 0;padding:14px 17px 14px 6%;font-size:1em;line-height:1.68}
+#feedback.good,button.done{background:#d1f5df;color:#08674f;border-color:#39ae83}
+#feedback.oops,button.wrong{background:#ffe3cc;color:#993a15;border-color:#ee9057}
+.activity{min-width:0;align-content:center}
+#figure{background:linear-gradient(#c2ebfe,#f6ffff);border:2px solid #9bc6db;border-radius:20px 20px 0 0;overflow:hidden}
+#figure svg{display:block;width:100%;max-height:36vh;min-height:180px;margin:auto}
+#read{font-size:1.06em;text-align:center;background:#174569;border-radius:0 0 16px 16px;color:white;padding:10px}
+.control{margin-top:10px;gap:10px;font-size:.97em}
+.control b{width:22%;min-width:82px}
+.range,.picks{flex:1;gap:7px}
+.picks button{flex:auto;padding:8px 10px;font-size:.96em}
+.range button{padding:4px;min-width:36px;min-height:36px;border-radius:12px}
+input[type=range]{min-width:35px;flex:1;width:100%;accent-color:#087db5;height:30px;margin:0;cursor:pointer}
+output{width:105px;text-align:right;color:#116590;font-variant-numeric:tabular-nums}
+.actions{border-top:2px dashed #c5d4cb;margin-top:1.8%;padding-top:17px;gap:9px}
+.actions .gold{min-width:160px;font-size:1.12em}
+.stretch{flex:auto}
+.pairs,.choices,.order{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pairs>div,.quiz{display:grid;grid-auto-rows:1fr;gap:13px}
+.pairs button,.order button,.choices button{font-size:1.04em;min-height:62px;width:100%}
+.done:before{content:'✓';font-weight:bold}
+.choices{margin-top:24px}
+.choices .done{opacity:.4}
+.slot{border-style:dashed;background:#eeeade}
+.quiz{min-height:350px;align-content:center;padding:18px 0;gap:18px}
+.quiz button{justify-content:flex-start;text-align:left;font-size:1.16em;gap:15px;padding:20px}
+.quiz i{background:#2278a6;font-size:1em;flex-shrink:0;width:2em;height:2em}
+.quiz .on i{background:#fff;color:var(--ink)}
+.finish{text-align:center}
+.finish img{width:130px;display:block;margin:auto}
+.finish .starrow{justify-content:center}
+.finish svg{width:44px;height:44px}
+.finish p{text-align:left}
+.scroll{overflow:auto}
+table{border-collapse:collapse;margin:12px 0 25px;width:100%}
+td{border:2px solid #bed6d6;padding:12px}
+tr:first-child{background:#d3f3f2}
+.teaching .board{width:96%;max-width:1580px}
+.teaching #desk,.teaching dialog{font-size:clamp(17px,1.45vw,27px)}
+.teaching .goal{font-size:1.18em}
+.teaching .tutor img{width:18%}
+.rescue{max-width:1090px}
+.flightInfo{justify-content:space-evenly;padding:14px 0;gap:7px;font-size:clamp(14px,1.4vw,23px)}
+#flightSky{border-radius:20px;border:2px solid #688ea0;display:block;margin:auto;width:100%;max-height:62vh;background:#c8efff}
+.flightActions{margin-top:15px}
+#message{flex:1;min-width:220px;line-height:1.65}
+.fly{min-width:120px}
+@media(max-width:700px){.flightInfo strong{width:46%;text-align:center}.flightActions{justify-content:center;gap:7px}#message{flex-basis:100%}.flightActions button{padding:10px}.fly{min-width:90px}}
+.spark{position:absolute;left:72%;top:50%;pointer-events:none}
+.spark i{position:absolute;animation:spark .9s both}
+@keyframes spark{0%{transform:rotate(calc(45deg * var(--i))) translateY(0)}100%{opacity:0;transform:rotate(calc(45deg * var(--i))) translateY(-170px)}}
+</style><style>@media(max-width:1060px){
+ .dock{left:3%;right:3%}.guide{gap:12px;padding-left:95px}.guide img{width:111px}.launch{padding:8px 12px}
+ .intro{font-size:15px}.intro span{max-width:21vw}.shortcut{font-size:14px}.shortcut span{width:55px}
+ .tools,.top{gap:8px}.hud .round,.teacherBtn,.coins,.top .round,.paper{height:42px;font-size:15px;padding:0 12px}
+ .hud .round,.top .round{width:42px;padding:0}.coins{gap:4px}.coins svg{width:25px}
+ .lessonBody{grid-template-columns:34% minmax(0,1fr)}.control{gap:6px}.range{gap:5px}.range output{width:86px}
+ .tutor img{width:22%}.goal{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-height:825px) and (min-width:761px){
+ .guide{min-height:70px;padding-block:7px 9px}.guide img{width:min(15vh,125px)}.guide{padding-left:min(14vh,112px)}
+ .shortcut span{width:54px}.shortcut{gap:6px}.dock{bottom:3%}
+ .board{padding:10px 0}.top{margin-bottom:13px}.steps button{padding:8px}.steps{margin-bottom:12px}
+ .classBar{padding:5px}.mission{padding:0}.actions{margin-top:12px;padding-top:12px}
+ .teaching #figure svg{max-height:31vh}.teaching #read{padding:5px}.teaching .control{margin-top:6px}
+ .quiz{min-height:270px}.quiz button{padding:13px}.classBar{margin-bottom:8px}
+ .teaching #desk{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-width:850px){
+ .intro{display:none}.guide{margin-left:12px}.top .paper{font-size:14px}
+ .place{font-size:16px}.iscore{font-size:13px}.actions{gap:6px}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ .ocean{height:100dvh;min-height:635px;background:#0879ad}
+ .hud{top:12px;left:4%;right:4%;align-items:center;gap:7px}
+ .logo{gap:3px}.logo b{font-size:clamp(23px,5vw,32px)}.logo svg{width:36px}
+ .logo b:before{-webkit-text-stroke:7px #123651}
+ .hud .round,.teacherBtn,.coins{height:37px;font-size:14px;border-width:2px}.hud .round{width:37px}.tools{gap:6px}
+ .coins{position:absolute;top:48px;left:0;padding:0 12px 0 6px}.coins small{font-size:12px}.teacherBtn{padding:0 10px;gap:4px}
+ .tools .round:last-child{display:none}
+ .atlas{height:65%;top:3%;width:100%;overflow:hidden}
+ .sea{background:linear-gradient(#3baff700 70%,#0879ad),url(map.webp) center/100% 100% no-repeat}
+ .island{font-size:14px;top:calc(var(--y) + 3%)}.place{font-size:14px;padding:.28em .58em .34em .27em;gap:.25em;min-width:6.2em;border-width:2px}
+ .place i{font-size:.82em}.iscore{font-size:11px;padding:6px 8px 3px;gap:3px}.iscore svg{width:14px;height:14px}
+ .island:before{height:12vh}
+ .active:after{width:16px;height:16px;bottom:calc(100% + 8px)}
+ .dock{bottom:4%;flex-direction:column;left:3%;right:3%;gap:clamp(18px,3vh,40px)}
+ .guide{gap:4px;justify-content:space-between;width:min(96%,480px);padding:10px 8px 12px min(22vw,102px);border-radius:21px;margin:0}
+ .guide img{width:min(23vw,105px);left:-4%}
+ .intro{display:grid;font-size:14px}.intro span{max-width:34vw;font-size:12px}.launch{font-size:15px;gap:2px;padding:7px 9px;border-radius:14px}.launch svg{width:15px}
+ nav{gap:12vw}.shortcut span{width:52px}
+ .board{width:95%;padding:10px 0 22px}
+ .top{flex-wrap:wrap;margin-bottom:10px;gap:7px}
+ .trail{order:5;flex-basis:100%;padding-top:4px;font-size:16px}
+ .top .round,.top .paper,.top .gold{height:37px;padding:5px 10px;font-size:14px;border-width:2px}
+ .top .round{width:37px}.top .round:last-child{display:none}
+ #earned,.top .gold{margin-left:auto}
+ .starrow svg{width:20px;height:20px}
+ .lessonBody{display:flex;flex-direction:column;gap:12px}
+ .steps{width:100%;margin-bottom:8px}.steps button{font-size:14px;padding:10px 0}
+ .mission{padding:0}.mission h1{font-size:22px;margin:3px 0 6px}
+ .eyebrow{display:none}
+ .goal,.teaching .goal{font-size:16px;line-height:1.6;margin-bottom:8px}
+ .tutor img{width:47px!important}.tutor #feedback{font-size:14px;padding:9px 13px 9px 19px;line-height:1.5}
+ #desk{padding:0 12px 15px;border-radius:20px}
+ #figure svg{max-height:30vh;min-height:unset}
+ #read{font-size:14px;padding:8px}
+ .range output{font-size:13px;width:76px}.control{font-size:14px;flex-wrap:wrap}
+ .control b{min-width:58px}.range button{min-width:30px;min-height:34px}
+ .picks{gap:4px}.picks button{padding:8px 4px}
+ .actions{margin-top:12px;padding-top:10px;flex-wrap:wrap}.actions button,.actions .gold{font-size:14px;min-width:auto;padding:9px}
+ .quiz{padding:4px 0;min-height:225px;gap:10px}.quiz button,.pairs button,.choices button,.order button{font-size:16px;padding:11px;min-height:49px}
+ .classBar{gap:6px;padding:8px;font-size:14px}.classBar button{padding:6px}.classBar b{display:none}
+ .sheetBody{padding:13px 12px 18px}dialog header{padding:9px 15px}h2{font-size:1.15em}
+ #list{max-height:48dvh}.course{gap:4px}.courseBtn{padding:9px 6px;font-size:14px;gap:3px}em{min-width:30px}
+ .courseBtn small{margin-left:3px;padding:2px 4px}.courseBtn svg{width:16px}
+ .sheetBody .row{gap:8px}.sheetBody button{font-size:14px;padding:10px}
+ .sheetBody #tabs button{padding:8px 10px}#search{width:100%}.stats,.ach{gap:5px;font-size:14px}
+}
+@media(max-aspect-ratio: 9/13) {
+ .ocean{background:linear-gradient(#40affc,#0789c5 20%,#007dae 61%,#025583)}
+ .atlas{top:9%;height:54%;overflow:visible}
+ .sea{mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+ .dock{bottom:6%}
+}
+@media(max-width:370px){
+ .guide{padding-left:5%;justify-content:space-around}.guide img{display:none}
+ .place{font-size:13px}.hud{left:2%;right:2%}.teacherBtn svg{display:none}.intro{font-size:13px}
+ .intro span{max-width:40vw}.control b{font-size:12px}.range output{width:65px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .ocean{height:100dvh;min-height:350px}
+ .atlas{top:0;height:100%}.sea{background:url(map.webp) center/100% 100%}
+ .island{top:var(--y)}.place{font-size:13px}.iscore{display:none}
+ .hud{top:6px}.hud .round,.teacherBtn,.coins{height:33px;font-size:13px}.coins{position:static}
+ .intro{display:none}.guide,.launch{min-height:0;width:auto}.guide{padding:4px 7px 6px 55px;margin-left:12px}.guide img{width:68px;left:-16px}
+ .launch{font-size:14px;padding:5px 10px}.dock{flex-direction:row;bottom:3%;gap:0}
+ nav{gap:18px}.shortcut{font-size:12px;gap:5px}.shortcut span{width:37px}
+ .logo b{font-size:22px}.logo svg{width:34px}
+}
+@media(max-aspect-ratio: 9/10) and (min-height:541px){
+ .atlas{top:0;height:100%;overflow:hidden}
+ .sea{background:linear-gradient(0deg,#00508c88,transparent 24%),url(portrait.webp) center/100% 100% no-repeat;mask-image:none}
+ .island{left:25%;top:27.5%;font-size:clamp(14px,2.35vw,20px)}
+ .island:nth-of-type(even){left:75%}
+ .island:nth-of-type(3),.island:nth-of-type(4){top:48%}
+ .island:nth-of-type(5),.island:nth-of-type(6){top:68%}
+ .island:before{width:36vw;height:12vh}
+ .island .place{font-size:1.1em;padding:.32em .84em .4em .36em}
+ .island .iscore{font-size:.84em}
+ .dock{bottom:2.4%;gap:2vh}
+ .guide{min-height:0;padding-block:6px 9px}
+ .guide img{width:min(22vw,98px)}
+ .shortcut span{width:clamp(40px,6vh,64px)}
+ .shortcut{gap:4px}
+}
+@media(max-aspect-ratio: 9/10) and (max-height:755px){
+ .atlas{height:94%}.sea{mask-image:linear-gradient(#000 78%,transparent)}
+ .guide img{width:68px}.guide{padding-left:65px}.dock{gap:11px;bottom:2%}
+ .island .place{font-size:14px}
+ .island .iscore{font-size:11px}
+ .coins{top:40px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+</style><style>#worksheet{display:none}
+#desk.arcBody{padding-top:2%}
+.introBtn{background:#d8f6ef;color:#155f63;border-color:#86c6c3;width:100%;margin-top:6px;justify-content:flex-start}
+#rationale{margin-top:18px}
+.bonusBtn{padding:8px 10px}
+.projectBtn{color:#0a6456;background:#ddf6e3;border-color:#92d4b7}
+#guess{max-width:45%;padding:12px;border-radius:10px;border:2px solid #91c6da}
+#clue{margin:18px 0;color:#166658}
+summary{cursor:pointer;font-weight:800;padding-bottom:12px}
+.chests{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:18px}
+.chests button{font-size:14px}
+@media (min-width:761px) and (max-width:1300px){
+.teaching .actions button{font-size:15px;padding:8px 10px}
+.teaching .actions .gold{min-width:126px}
+}
+#figure.movable{cursor:grab;touch-action:none;user-select:none}
+#figure.movable:active{cursor:grabbing}
+.conceal #figure,.conceal #read{filter:blur(20px);visibility:hidden}
+.conceal{position:relative}
+.conceal:before{content:'先做预测，再看实验';position:absolute;inset:0 0 auto;height:51%;border-radius:18px;display:grid;place-items:center;background:#d8eef5;color:#345f79;font-size:1.25em}
+.arcade .coins,.rescue .coins{position:static;margin-left:auto}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root,body{color:#131e29;background:white!important;font-size:11pt;min-height:0}
+ body:has(#worksheet)>:not(#worksheet){display:none!important}
+ #worksheet{display:block!important;line-height:1.55;font-weight:400;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #worksheet header{font-size:10pt;border-bottom:1pt solid #153e5b;padding-bottom:6pt}
+ #worksheet h1{font-size:20pt;margin:8pt 0}
+ #worksheet h3{font-size:12pt;color:#10587b;margin:10pt 0 4pt}
+ #worksheet p{line-height:1.5}
+ #worksheet table{margin:4pt 0;font-size:10pt}
+ #worksheet td{border:1pt solid #899fa8;padding:4pt;height:25pt}
+ #worksheet td:first-child{width:36pt;text-align:center}
+ #worksheet .writing{border-bottom:.7pt solid #849ba8;height:27pt;padding-top:6pt;color:#53677b;font-size:10pt}
+ #worksheet .onPaper{display:flex;gap:12pt;align-items:center;margin-top:6pt}
+ #worksheet svg{width:54%;height:116pt;background:#edf8ff}
+ #worksheet .onPaper div{flex:1}
+ #worksheet ol{margin:0}
+ #worksheet .prompt{margin:5pt 0}
+ #worksheet footer{margin-top:13pt;color:#53677b;font-size:9pt}
+}
+</style><style>:root{--ink:#163d36;--blue:#146b64;--paper:#fffcf0;--deep:#18453c;--shade:0 4px 0 #133a31,0 7px 12px #023b3944;background:#186e61}
+.logo b:before{-webkit-text-stroke-color:#163d36}
+.coins,.iscore,.classBar,#read{background:#133e37f5}
+.playing{background:linear-gradient(#063b37bf,#084335bf),url(map.webp) center/cover fixed}
+.on,button.on,.steps .on{background:#146b5a;border-color:#104e48;color:#fff}
+#figure{background:linear-gradient(#c9f3ed,#f4ffed);border-color:#91c8ba}
+.shortcut:first-child span{background:linear-gradient(#fffad7,#bfe581);box-shadow:inset 0 3px white,inset 0 -4px #7fb768,var(--shade)}
+.bioTabs,.mini .row{justify-content:center;gap:9px}
+.bioTabs button{padding:8px 12px}
+.album,.gameList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.album button{display:grid;padding:7px;background:#f1fbed}
+.album svg{width:100%;max-height:126px}
+.album span{padding:18px}
+#atlasFig{margin:12px auto;text-align:center}
+#atlasFig svg{width:100%;background:#def6f2;max-height:37vh;border-radius:18px}
+#atlasSwitch{justify-content:center;margin-bottom:12px}
+.gameList button{display:grid;grid-template-columns:60px 1fr;text-align:left;gap:4px 13px;box-shadow:0 3px #9fbdb3;background:#f1fbed}
+.gameList span{grid-row:1/4;font-size:42px;text-align:center}
+.gameList b{font-size:19px}.gameList small{font-size:14px}
+.mini{max-width:980px;text-align:center}
+.mini #desk{padding-top:18px}
+.mini h1{font-size:clamp(19px,2vw,28px);margin:12px 0 20px}
+.mini p{margin:15px 0 6px;min-height:30px;font-weight:bold}
+.zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:linear-gradient(#ceeee3,#e7f8fa);border-radius:20px;padding:16px 8px;min-height:320px}
+.zone svg{width:100%;max-height:38vh}
+.zone h2{font-size:clamp(18px,2.5vw,29px)}
+.wildGrid{display:grid;width:min(100%,570px);grid-template-columns:repeat(5,1fr);gap:10px}
+.wildGrid button{height:clamp(58px,10vh,104px);font-size:clamp(26px,4vw,44px);padding:0}
+.wildGrid .wrong{opacity:.4}
+.flipGrid{grid-template-columns:repeat(4,1fr);width:min(100%,710px)}
+.flipGrid button{height:clamp(90px,14vh,128px);font-size:clamp(16px,1.8vw,24px);padding:3px}
+.flipGrid .done:before{display:none}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ nav{gap:5vw}.gameList{grid-template-columns:1fr}.gameList button{padding:10px}
+ .album,.wildGrid{gap:5px}.album b{font-size:13px}.zone button{padding:8px}
+ .wildGrid button{padding:1px;height:66px}.flipGrid button{height:108px}
+ #tabs{gap:4px}#tabs button{font-size:14px;padding:8px}
+ .bioTabs{gap:4px}.bioTabs button{font-size:13px;padding:7px}
+}
+@media(max-height:540px) and (orientation:landscape){nav{gap:2vw}}
+@media(max-width:370px){nav{gap:4vw}.shortcut{font-size:13px}}
+</style>
+</head><body>
+<main id="game"></main><dialog id="sheet"></dialog><div id="toast" role="status"></div>
+<script>
+const islands=[
+ ['微镜湾','生物和细胞',[1],17,35,'#088464','微观侦探'],
+ ['万兽林','多种多样的生物',[2],50,35,'#c76920','分类大师'],
+ ['花果园','植物的生活',[3],83,35,'#548420','绿叶园丁'],
+ ['心跳城','人体生理与健康',[4],17,69,'#c64f60','人体领航员'],
+ ['蛙鸣泽','生物与环境',[5],50,69,'#2775b8','湿地守卫'],
+ ['化石谷','生命的延续和发展',[6],83,69,'#8053ab','生命史学家']
+]
+const lessons=[],chapters=[, ...islands.map(a=>a[1])]
+function addBook(book,data){
+ let ch,topic
+ const lines=data.trim().split('\n').map(s=>s.trim()).filter(Boolean)
+ while(lines.length){
+ const s=lines.shift()
+ if(s.startsWith('#')){ch=+s[1];topic=s.slice(2);continue}
+ const [name,model,note]=s.split('|'),k=1+lessons.filter(l=>l.ch===ch).length
+ const qs=[lines.shift().split('|'),lines.shift().split('|')]
+ lessons.push({id:lessons.length,k,ch,topic,name,model,note,qs,book,island:ch-1,code:ch+'.'+k,practice:name.startsWith('实践')})
+ }
+}
+function shuffle(src){
+ const a=[...src]
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function task(l){
+ if(labs[l.model])return labs[l.model]
+ const order=l.model.startsWith('!')
+ const [goal,...parts]=l.model.slice(1).split('/')
+ const tiles=parts.map(s=>s.split('＝'))
+ return {title:order?'重排工序':'配对解谜',goal,tiles,order,hint:l.note}
+}
+
+</script>
+<script>
+addBook('七上',`
+#1认识生物
+观察周边环境中的生物|pond|观察要有目的，记录时间、地点、环境和可见特征。比较两地的生物时，尽量统一面积、时段和观察方法，避免只挑醒目的个体。
+草丛中发现一种不认识的小虫，怎样留下可核对的证据？|拍照并记录位置和特征|凭印象起个名字|只写“很漂亮”|客观记录便于其他人复查和鉴别。
+想比较两片林地的鸟类丰富度，哪种做法更公平？|相同时段各观察多次|甲看一天，乙看一分钟|只去鸟叫最响的地方|观察时间和地点的选择会影响记录结果。
+生物的特征|@把生命现象和最直接的特征配对/向日葵幼茎弯向光源＝对刺激作出反应/小树长高＝生长/母鸡产下受精卵＝繁殖/后代与亲代相似＝遗传|生物需要营养，能进行呼吸、排出代谢废物、对刺激作出反应，还能生长和繁殖，具有遗传和变异现象。判断生命要综合多种特征。
+钟乳石能逐渐变大，为何仍不属于生物？|缺少生命活动的整体特征|它长得太慢|它不能离开洞穴|矿物沉积也能使物体变大，单个特征不足以判定生命。
+休眠的活种子属于生物吗？|属于，仍有微弱生命活动|不属于，必须长出芽才算|不属于，不能移动|生命活动强弱可以变化，能否主动移动也不是唯一标准。
+#1认识细胞
+学习使用显微镜|scope|光学显微镜的放大倍数等于目镜倍数乘物镜倍数。普通复合显微镜下物像上下、左右均颠倒。先在低倍下找到目标并移至中央，再换高倍观察。
+10× 目镜和 40× 物镜组合，放大多少倍？|400 倍|50 倍|4 倍|放大倍数相乘，指长度或宽度的放大倍数。
+换高倍物镜后，视野内完整细胞数一般怎样变化？|减少|增加|总是不变|每个细胞的像变大，视野对应的实际范围变小。
+植物细胞|leafCell|典型绿色叶肉细胞具有细胞壁、细胞膜、细胞质、细胞核、液泡和叶绿体。细胞壁支持保护，液泡内有细胞液，叶绿体是光合作用的场所。
+西瓜果肉流出的甜汁主要来自哪里？|液泡|细胞壁|细胞核|糖等物质可溶在液泡的细胞液中。
+洋葱鳞片叶内表皮细胞通常看不到哪种结构？|叶绿体|细胞核|细胞壁|并非所有植物细胞都含有叶绿体。
+动物细胞|animalCell|动物细胞具有细胞膜、细胞质和通常可见的细胞核。与典型植物细胞相比，没有细胞壁、叶绿体和中央大液泡。动植物细胞通常都有线粒体。
+比较人的口腔上皮细胞和洋葱内表皮细胞，共有哪种结构？|细胞膜|细胞壁|叶绿体|细胞膜是两者都有的边界结构。
+观察口腔上皮细胞图，深染的圆形结构通常是什么？|细胞核|大液泡|细胞壁|细胞核内有易被某些染料染深的物质。
+细胞的生活|@把细胞里的任务交给对应结构/控制物质进出＝细胞膜/储存主要遗传信息＝细胞核/将光能转化为化学能＝叶绿体/有氧呼吸的主要场所＝线粒体|细胞的生活需要物质、能量和信息。细胞膜有选择地控制物质进出。细胞核是细胞生命活动的控制中心。
+植物叶肉细胞在黑暗中仍需释放能量，哪种结构发挥重要作用？|线粒体|细胞壁|液泡|光合作用依赖光，呼吸作用在有光和无光时都能进行。
+细胞膜控制物质进出意味着什么？|不同物质通过的情况不同|所有物质自由通过|不允许物质离开|细胞要获取所需物质，也要排出代谢废物。
+#1从细胞到生物体
+细胞通过分裂产生新细胞|divide|细胞生长使体积增大，分裂使数目增多。分裂前遗传物质复制，分裂时染色体分配到两个新细胞中。植物细胞还会在中间形成新的细胞膜和细胞壁。
+一个细胞连续同步分裂 3 次，共有几个细胞？|8 个|6 个|3 个|每轮数目翻倍，1 → 2 → 4 → 8。
+正常体细胞分裂后，子细胞染色体数通常怎样？|与原细胞相同|减半|加倍|复制和准确分配使染色体数保持稳定。
+动物体的结构层次|!从小到大排列人体结构层次/心肌细胞/心肌组织/心脏/循环系统/人体|细胞分化形成不同组织。动物的基本组织包括上皮组织、肌肉组织、结缔组织和神经组织。多种组织构成器官，多个器官配合形成系统。
+血液属于哪个层次？|组织|器官|系统|血液由血细胞和血浆等组成，属于结缔组织。
+为什么胃属于器官？|多种组织共同完成消化等功能|只含肌肉组织|只含一种细胞|胃壁包含多种组织，各自承担不同任务。
+植物体的结构层次|@替番茄植株认领结构层次/保卫细胞＝细胞/输导组织＝组织/果实＝器官/一株番茄＝植物体|绿色开花植物有根、茎、叶等营养器官以及花、果实、种子等生殖器官。植物常见组织有分生、保护、输导、营养和机械组织。
+茎尖能不断产生新细胞，主要依靠什么组织？|分生组织|保护组织|机械组织|分生组织的细胞能持续分裂。
+与人体相比，绿色开花植物的结构层次通常少了哪一级？|系统|器官|组织|植物的器官直接构成植物体。
+单细胞生物|paramecium|草履虫由一个细胞构成，靠纤毛运动，食物通过口沟进入并形成食物泡，伸缩泡有助于排出多余水分，表膜参与气体交换。
+一只草履虫在结构上是一个细胞，在生命层次上还是什么？|一个生物个体|一个器官|一个系统|一个细胞能独立完成多项生命活动。
+草履虫在水中改变位置主要靠什么？|纤毛摆动|细胞壁收缩|叶绿体旋转|许多纤毛协调摆动，推动虫体前进。
+实践 · 制作细胞模型|modelCell|模型应突出需要解释的结构与功能。颜色、大小和相对位置常被简化，应说明模型的局限。
+把细胞核涂成紫色，能直接断言活细胞核是紫色吗？|不能，颜色可能只是标记|能，所有细胞核都紫色|能，模型必须原色|模型常用颜色帮助区分结构。
+典型叶肉细胞模型中哪一层应该最靠外？|细胞壁|细胞核|液泡|细胞壁位于细胞膜外侧。
+#2植物的类群
+藻类、苔藓和蕨类|@给野外记录找主人/海带＝藻类/葫芦藓＝苔藓/肾蕨＝蕨类/银杏＝种子植物|常见藻类没有根、茎、叶的分化。苔藓通常有类似茎叶的结构，缺少真正的根和发达的输导组织。蕨类有根、茎、叶和输导组织。苔藓和蕨类可用孢子繁殖。
+一株植物有真正的根，叶背有孢子囊群，最可能是哪类？|蕨类|苔藓|藻类|根、叶和孢子囊群共同支持判断。
+苔藓通常比较矮小与什么有关？|缺少发达的输导组织|完全没有细胞|不进行光合作用|体内长距离运输能力受限。
+种子植物|seed|裸子植物种子外没有果皮包被，被子植物种子外有果皮。种子都有种皮和胚。菜豆种子主要由子叶储存营养，玉米籽粒主要由胚乳储存营养。
+松树的球果为什么不是真正的果实？|种子外没有果皮包被|没有种子|没有胚|松属于裸子植物，球果的鳞片不同于果皮。
+种子中哪一部分能发育成新植株的幼体？|胚|种皮|果皮|胚由胚根、胚轴、胚芽和子叶组成。
+#2动物的类群
+无脊椎动物|@把动物送回展区/水螅＝刺胞动物/涡虫＝扁形动物/蚯蚓＝环节动物/蜗牛＝软体动物/蝗虫＝节肢动物|无脊椎动物没有由脊椎骨组成的脊柱。线虫身体细长，环节动物身体分节，节肢动物有外骨骼、身体和附肢分节。昆虫成体一般有三对足。
+蜘蛛和蝗虫都属于哪类？|节肢动物|昆虫|环节动物|蜘蛛有四对步足，属于蛛形类，和昆虫同属节肢动物。
+蛔虫细长如线，身体不分节，属于哪类？|线虫|环节动物|软体动物|不能单按外形长短分类，还要观察是否分节。
+脊椎动物|vertebrate|鱼主要用鳃呼吸，两栖动物如青蛙的幼体用鳃、成体用肺且皮肤辅助呼吸。爬行动物体表通常有角质鳞片或甲，鸟有羽毛，哺乳动物以乳汁哺育后代。
+鲸生活在海里，为什么归入哺乳动物？|用乳汁哺育幼体|有流线形身体|能游泳|相似环境可以形成相似外形，哺乳是关键证据。
+下列哪组体温通常相对恒定？|鸟和哺乳动物|鱼和两栖动物|爬行动物和鱼|鸟和哺乳动物有较强的体温调节能力。
+#2微生物
+微生物的分布|survey|微生物广泛分布在土壤、水和空气等环境中。观察结果受观察范围和方法影响。没有观察到，不等于一定不存在。
+照片中没有看到微小生物，可以断定样本中没有吗？|不能，可能低于分辨能力|可以，照片不会遗漏|可以，肉眼更可靠|观察工具有分辨限度。
+读两组公开调查报告，怎样提高可比性？|核对取样范围和统计单位|只比较最大的数字|只看图表颜色|单位和统计范围不同，数量可能无法直接比较。
+细菌|bacterium|细菌通常是单细胞生物，有细胞膜和细胞质，没有成形的细胞核，遗传物质主要集中在拟核区域。不同种类形态各异，许多细菌参与自然界物质循环。
+哪项能帮助区分细菌和酵母菌？|有没有成形的细胞核|是否由细胞构成|是否肉眼难见|酵母菌是真菌，有成形的细胞核。
+“细菌全是有害的”错在哪里？|很多细菌参与物质分解|所有细菌都能光合作用|细菌全是动物|不同细菌在自然界和生活中作用不同。
+真菌|@修复真菌展柜的说明牌/酵母菌＝常见单细胞真菌/蘑菇地上可见部分＝子实体/霉菌的丝状结构＝菌丝/真菌细胞内包围遗传物质的结构＝细胞核|真菌有成形的细胞核，通常没有叶绿体，利用现成有机物生活。许多真菌由菌丝构成，可产生孢子。
+蘑菇为何不能归入绿色植物？|缺少叶绿体，营养方式不同|因为不能移动|因为没有细胞|不能移动并非植物独有的特征。
+酵母菌和蘑菇的共同点是什么？|都属于真菌|都是单细胞|都没有细胞核|是否由多个细胞构成不能单独决定是真菌还是细菌。
+病毒|virus|病毒没有细胞结构，通常由遗传物质和蛋白质外壳等组成，生命活动依赖活细胞。按宿主可分为动物病毒、植物病毒和细菌病毒等。
+哪项能区分病毒和细菌？|有没有细胞结构|是否有遗传物质|是否都很小|细菌具有细胞结构，病毒没有。
+按宿主划分，噬菌体属于哪一类？|细菌病毒|植物病毒|单细胞动物|分类依据是宿主类型，噬菌体的宿主是细菌。
+实践 · 发酵食品调查|@为食品展的资料牌配对/酸奶的代表菌类＝乳酸菌/面包面团常见的真菌＝酵母菌/判断配料组成＝看配料表/比较单位质量的营养成分＝换算到相同基准|微生物与食品生产有关。调查可使用包装和公开资料，注意区分食品名称、配料、营养成分及标示单位。此处仅分析资料。
+一份食品标每 100 g，另一份标每 50 g，先做什么？|统一质量基准|直接按数字排序|看哪份字更大|比较前先统一分母。
+只看配料表，能推断活微生物的准确数量吗？|不能，需要相应检测数据|能，数配料个数即可|能，凭名称就行|配料种类和活微生物数量是不同指标。
+#2生物分类的方法
+尝试对生物进行分类|keyTree|分类要确定标准，再根据生物的形态结构、生理功能等特征分组。检索表中同一步的两个选项应互斥，并覆盖该步的候选对象。
+按“会飞”把蝙蝠和鸽子归为鸟类，忽略了什么？|哺乳和羽毛等关键证据|两者都能运动|两者都有细胞|相似的运动方式不一定反映近缘关系。
+给一组树叶做二歧检索，哪一组标准合适？|叶缘有锯齿或无锯齿|绿色或细长|好看或较大|同一步要使用同一标准，两个分支应互不重叠。
+从种到界|!从范围最小的分类单位排到最大/种/属/科/目/纲/门/界|种是基本分类单位。从种到界，包含的生物范围通常越来越大，共同特征越来越少。同属的两种生物通常比只同科的两种更接近。
+两种动物同属，是否一定同科？|是|否|只有同种才同科|属包含在科中。
+把观察范围从“猫科”缩小到“豹属”，共同特征一般如何变化？|增多|减少|全部消失|分类单位越小，所含生物通常越相似。
+`)
+
+addBook('七下',`
+#3被子植物的一生
+种子的萌发|sprout|活的、胚完整且已解除休眠的种子，通常还需适宜温度、一定水分和充足空气。吸水后储存的营养被利用，胚根通常先突破种皮。
+种子完全浸没水中，萌发可能受哪种条件限制？|氧气|土壤颜色|叶绿素|水中可利用的氧可能不足，萌发需要呼吸供能。
+100 粒种子中 86 粒萌发，发芽率是多少？|86%|14%|约 116%|用萌发粒数除以供试总粒数，再乘 100%。
+植株的生长|rootTip|根尖从顶端向上有根冠、分生区、伸长区和成熟区。根长长主要靠细胞分裂和伸长。芽可发育成枝条。植物生长需要水、无机盐和有机物。
+根毛多有什么作用？|扩大吸收面积|制造种子|吸收阳光|根毛是表皮细胞向外伸出的部分。
+枝条上的幼叶主要由什么发育而来？|叶芽中的幼叶|根冠|种皮|叶芽中已有幼叶和能够继续生长的结构。
+开花和结果|flower|花粉从花药到柱头是传粉。受精后，子房发育成果实，子房壁发育成果皮，胚珠发育成种子，受精卵发育成胚。
+一个西瓜有许多种子，说明原来子房里有什么？|许多胚珠|许多花瓣|许多子房壁|一粒种子通常由一枚胚珠发育而来。
+果树开花时持续阴雨，为什么可能减产？|昆虫传粉活动减少|所有花粉立刻变种子|叶脉消失|传粉不足会影响受精和结果。
+#3植物体内的物质与能量变化
+水的利用与散失|pore|根吸收的水主要经导管向上运输。蒸腾作用使水以水蒸气形式从植物体表散失，促进水和无机盐的运输。气孔开闭受保卫细胞调节。
+移栽时适当减少叶片主要是为了什么？|降低蒸腾失水|增加根部蒸腾|停止一切呼吸|叶面积减小通常能减少水分散失。
+哪种结构主要运输光合作用形成的有机物？|筛管|导管|根冠|导管主要运输水和无机盐，筛管运输有机物。
+光合作用|light|绿色植物利用光能，在叶绿体中把二氧化碳和水等转化为有机物并释放氧气。光能转化为储存在有机物中的化学能。
+树干中有机物的碳主要来自哪里？|空气中的二氧化碳|土壤里的沙粒|光线|二氧化碳提供碳，光提供能量。
+同一叶片遮光与见光部分作对照，主要研究什么？|光是否影响淀粉形成|叶龄的作用|根毛的数量|叶片相同，主要差异为是否见光。
+呼吸作用|respire|有氧呼吸分解有机物，消耗氧气，产生二氧化碳和水，并释放能量。植物的活细胞昼夜都需要能量，光下也会呼吸。
+夜晚无光，植物体内哪项活动仍在进行？|呼吸作用|持续的光合作用|只有传粉|活细胞仍需能量维持生命活动。
+植物根部长期积水可能受损，主要原因是什么？|有氧呼吸受限|根获得氧气太多|土中阳光太强|积水会减少土壤孔隙中的空气。
+植物在自然界中的作用|@为森林的作用匹配证据/制造有机物＝为食物链提供物质/光合作用释放氧气＝参与碳氧平衡/蒸腾作用＝增加空气湿度/发达的根系＝减少水土流失|绿色植物参与水循环和碳氧平衡，为许多生物提供食物与栖息环境。植物自身也进行呼吸作用。
+森林中的水蒸气怎样进入大气？|通过叶片蒸腾等途径|只靠根吸收|只靠种子萌发|水从气孔等处散失，进入大气循环。
+为什么不能只统计叶片白天制造的有机物来估算全天积累量？|还要扣除呼吸消耗|夜间一定积累得更多|植物不消耗有机物|全天净积累取决于制造量和消耗量。
+实践 · 栽培植物与环境条件|trial|对照实验要明确自变量、观察指标和控制条件。设置重复能减少偶然因素的影响。结论要限定在所研究的材料和范围内。
+比较光照时，两组苗的哪些条件应保持接近？|品种、初始大小与水量|一组天天浇水另一组不浇|光照也完全相同|要检验光照的影响，应让其他相关条件尽量相同。
+只看长得最高的一株有什么问题？|可能不能代表整组|样本太多|只要量过就可靠|应保留所有记录，比较平均值和个体差异。
+#4人的生殖和发育
+人的生殖|@把结构与功能对应起来/睾丸＝产生精子/卵巢＝产生卵细胞/输卵管＝通常发生受精的部位/子宫＝胚胎和胎儿发育的主要场所|精子与卵细胞结合形成受精卵。受精卵分裂发育，早期胚胎在子宫内膜上着床。胎儿通过胎盘和脐带与母体进行物质交换。
+人的个体发育通常从哪个细胞开始？|受精卵|精子|卵细胞|受精卵获得来自双亲的遗传信息。
+胎儿需要的氧气主要通过什么获得？|胎盘和脐带|自己吸入空气|胃直接吸收|胎盘是胎儿与母体进行物质交换的重要结构。
+青春期|growth|青春期身高增长加快，生殖器官逐渐成熟，出现第二性征。每个人的发育时间和速度存在差异，应尊重隐私和个体差异。
+同龄学生进入生长高峰的时间不同，能直接排出谁更健康吗？|不能，发育节律有差异|可以，越早越好|可以，越晚越好|单一时间点不能反映发育全过程。
+公开展示青春期调查时怎样保护同学隐私？|用匿名汇总数据|公布姓名和个人记录|公开比较每位同学|学习群体规律不需要披露个人信息。
+#4人体的营养
+食物中的营养物质|nutrient|食物中的糖类、脂肪和蛋白质都能供能。糖类是主要供能物质，脂肪是重要储能物质，蛋白质是身体生长和修复的重要原料。水、无机盐和维生素也不可缺少。
+下列哪组通常不能为人体直接供能？|水、无机盐、维生素|糖类和脂肪|蛋白质和脂肪|不能供能并不意味着身体不需要它们。
+为什么不能只根据能量高低判断营养是否全面？|还要考虑各类营养物质|能量高代表含有全部维生素|营养只看含水量|不同营养物质有不同的生理作用。
+消化和吸收|digest|淀粉、蛋白质和脂肪等大分子需经消化后被吸收。小肠有皱襞和绒毛，表面积大，是消化和吸收的主要场所。胆汁可乳化脂肪，不含消化酶。
+淀粉在消化道内最终分解成什么后被吸收？|葡萄糖|氨基酸|脂肪酸|淀粉在口腔开始消化，在小肠中进一步分解。
+小肠绒毛多有什么优势？|增大吸收面积|使食物停在口腔|产生胆汁|绒毛及其表面结构使营养物质与肠壁充分接触。
+合理营养与食品安全|@辨别包装标签上不同信息的用途/配料表＝了解用了哪些原料/营养成分表＝比较相同质量下营养成分/保质期＝核对规定条件下的期限/贮存说明＝判断要求的保存环境|合理营养强调食物多样、搭配合理。比较标签要看每份含量和计量基准。食品安全还需考虑包装完整性、期限和贮存条件。
+每份 30 g 含蛋白质 3 g，两份是多少？|6 g|3 g|60 g|两份合计 60 g，蛋白质是每份的两倍。
+一张食谱只有主食，最明显的问题是什么？|食物种类单一|完全没有能量|缺少全部糖类|应结合多类食物分析营养搭配。
+#4人体的呼吸
+呼吸道对空气的处理|!沿空气进入肺泡的方向排列/鼻腔/咽/喉/气管/支气管及其分支/肺泡|呼吸道保证气流通畅，对空气有清洁、温暖和湿润等作用，但能力有限。肺是呼吸系统的主要器官。
+鼻腔黏膜中的毛细血管有助于什么？|温暖空气|消化食物|吸收大部分氧气|血液流经丰富的毛细血管，可与吸入空气交换热量。
+呼吸和消化共同经过的部位是哪一个？|咽|喉|气管|空气和食物都可经过咽，之后分别进入不同通道。
+发生在肺内的气体交换|lung|吸气时膈肌收缩，膈顶下降，胸腔容积增大，肺内气压暂时低于外界。氧气从肺泡扩散到血液，二氧化碳沿相反方向扩散。
+平静吸气时，膈顶怎样移动？|下降|上升|不动|膈肌收缩使膈顶下降，增加胸腔上下径。
+肺泡壁和毛细血管壁很薄，有利于什么？|缩短气体扩散距离|阻止一切扩散|将氧气变成食物|薄壁和较大的表面积有利于气体交换。
+#4人体内物质的运输
+流动的组织——血液|blood|血液由血浆和血细胞组成。红细胞中的血红蛋白能运输氧，白细胞参与防御，血小板参与止血和凝血。血浆运输营养物质和代谢废物等。
+人体成熟红细胞有什么特点？|两面凹的圆盘状，通常无核|有大量叶绿体|具有细胞壁|这种形态使表面积相对较大，利于气体交换。
+哪一部分是血液的液体成分？|血浆|血小板|白细胞|血浆以水为主要成分，运载血细胞和多种物质。
+血流的管道——血管|vessel|动脉把血液从心脏送往身体各处，静脉使血液流回心脏。毛细血管壁很薄，管径小，血流缓慢，适合物质交换。
+肺动脉为什么叫动脉？|血液从心脏流出|其中一定是动脉血|它没有管壁|动静脉按血流方向区分，肺动脉中流静脉血。
+四肢静脉内的静脉瓣有何作用？|防止血液倒流|分解营养物质|增加氧气浓度|瓣膜帮助血液向心脏方向流动。
+输送血液的泵——心脏|heart|心脏有四个腔。体循环从左心室出发，经全身回右心房。肺循环从右心室出发，经肺回左心房。瓣膜保证血液定向流动。
+哪个心腔的肌肉壁最厚？|左心室|右心房|左心房|左心室将血液泵入体循环，需要产生较高压力。
+肺静脉中的血液流入哪里？|左心房|右心房|右心室|经过肺部气体交换后，血液经肺静脉回到左心房。
+#4人体内废物的排出
+人体内废物的排出|kidney|肾单位由肾小球、肾小囊和肾小管等组成。过滤形成原尿，随后大部分水、全部或几乎全部葡萄糖和部分无机盐被重吸收。排尿、排汗和呼气都能排出代谢废物。
+正常情况下，原尿中比血浆明显少的成分是什么？|大分子蛋白质|水|葡萄糖|大分子蛋白质通常难以通过过滤屏障。
+排出未被消化吸收的食物残渣属于什么？|排遗|肾小球过滤|肺泡换气|排遗主要排出消化道中的残渣，排泄涉及代谢终产物。
+实践 · 设计并制作人体结构模型|!按一滴血从右心室到左心室的路径排好模型/右心室/肺动脉/肺部毛细血管/肺静脉/左心房/左心室|设计模型时先确定要说明的结构或功能。箭头表示流向，颜色可区分含氧状况，心脏左右以人体自身为准。
+蓝色表示静脉血，真实静脉血是什么颜色？|暗红色|蓝色|无色|模型颜色用于对比，血液的红色与血红蛋白有关。
+模型只有管道，没有瓣膜，哪项功能最难解释？|防止倒流|血管之间的连接|管道长短|单向通行需要能控制方向的结构。
+`)
+
+</script>
+<script>
+addBook('八上',`
+#4人体生命活动的调节
+人体对外界环境的感知|eye|眼球中角膜和晶状体等使光线折射，在视网膜上成像。感受器将刺激转化为神经信号，视觉在大脑皮层形成。耳蜗内有听觉感受器。
+看近物时，正常眼球的晶状体一般怎样调节？|曲度增大|曲度减小|变得不透明|看近物需要较强的会聚能力。
+耳内接收声波引起的振动并产生神经信号的主要部位在哪里？|耳蜗|耳郭|外耳道|耳郭收集声波，外耳道传导声波，耳蜗内有听觉感受器。
+神经调节|!按刺激引发反应的信息传递顺序排列反射弧/感受器/传入神经/神经中枢/传出神经/效应器|神经元是神经系统结构和功能的基本单位。神经系统调节生命活动的基本方式是反射，结构基础是反射弧。脊髓和脑构成中枢神经系统。
+缩手动作可以先于痛觉出现，关键原因是什么？|缩手反射的中枢在脊髓|所有感觉都产生于皮肤|肌肉无需神经调节|反射可以先经脊髓完成，痛觉需要信息到达大脑皮层。
+看见“酸梅”文字就分泌唾液属于什么？|后天形成的复杂反射|天生就能完成的反射|不依赖神经的行为|对语言文字的理解依赖学习和大脑皮层参与。
+神经系统支配下的运动|arm|骨、关节和骨骼肌相互配合，骨起杠杆作用，关节是支点，肌肉收缩提供动力。肌肉通过肌腱附着在不同骨上，运动还需要神经系统调节。
+典型主动屈肘时哪组变化最符合简化模型？|肱二头肌收缩，肱三头肌舒张|两者都完全不工作|肱三头肌单独收缩|两组肌肉配合牵拉骨绕关节运动。
+肌肉两端都附着在同一块骨上，能使该骨跨关节运动吗？|不能有效带动该关节|一定能|能使所有骨运动|要牵动关节，两端需跨过相应关节。
+激素调节|@给内分泌腺的信件找到收件人/生长激素＝垂体/甲状腺激素＝甲状腺/胰岛素＝胰岛/肾上腺素＝肾上腺|内分泌腺没有导管，分泌的激素经体液运输，调节生长、代谢等。人体生命活动主要受神经系统调节，也受激素调节。
+胰岛素对血糖的主要调节作用是什么？|降低血糖|直接消化淀粉|提高血液含氧量|胰岛素能促进组织对葡萄糖的利用和储存。
+与多数神经调节相比，激素调节通常有什么特点？|作用相对持久|只经过反射弧|无需细胞参与|激素经体液运输并作用于相应靶细胞。
+#4健康地生活
+传染病及其预防|@把校园卫生记录归入对应概念/导致某传染病的病毒＝病原体/可排出该病原体的感染者＝传染源/经污染的手传播＝传播途径/缺乏相应免疫力的人群＝易感人群|传染病由病原体引起，具有传染性和流行性。预防可从控制传染源、切断传播途径、保护易感人群等方面考虑。
+校园安排洗手设施，主要针对哪个环节？|传播途径|遗传物质|生物分类|清洁双手有助于减少接触传播。
+病原体与传染源是同一概念吗？|不是，前者是致病因子|是，两者必为同一个人|是，两者都是传播路线|传染源是能够散播病原体的人或动物等。
+免疫与免疫规划|immune|皮肤和黏膜等构成第一道防线，体液中的杀菌物质和吞噬细胞等参与第二道防线。特异性免疫可针对特定抗原，并形成免疫记忆。
+皮肤的屏障作用属于哪一类？|非特异性免疫|只针对一种抗原|后天学习行为|皮肤能阻挡多种外来物质。
+为什么一种疫苗通常不能预防所有传染病？|免疫识别具有特异性|所有病原体完全相同|免疫系统没有记忆|特定抗原引起的免疫应答有一定针对性。
+用药与急救|@整理虚拟求助卡和药盒标志/中国大陆医疗急救电话＝120/救护人员如何找到现场＝详细地址和附近地标/调度员怎样联系呼救者＝可回拨的电话号码/药品标识 OTC＝非处方药|遇到紧急情况先注意现场安全，及时向成人及专业人员求助，按急救调度员指引行动。用药要核对说明书和有效期，处方药遵医嘱。这里仅作信息辨认练习。
+在中国大陆拨通 120 后，哪种描述更有用？|具体地点、人数和现场观察到的情况|只说快来就挂断|猜测一个复杂病名|明确位置和现场情况有利于调度，听从调度员指引。
+药品标有 OTC，是否意味可以随意使用？|不能，仍有适用范围和注意事项|能，不必看说明书|能，剂量不限|非处方药也有风险，未成年人应向监护人和专业人员求助。
+选择健康的生活方式|schedule|健康包括身体、心理和社会适应等方面。规划生活时要考虑睡眠、身体活动、饮食、学习与交流。遇到持续困扰可以向可信任的成人寻求支持。
+比较两种作息，哪种证据更完整？|连续记录睡眠、活动和白天状态|只记录一次考试成绩|只比较手机品牌|多项指标比单一事件更能说明生活状况。
+同学因压力难以集中精力，什么做法体现积极求助？|与可信任的老师或家长沟通|把困扰当作笑话传播|强迫自己独自隐瞒|倾听和求助是获得支持的重要途径。
+实践 · 健康生活宣传展演|surveyHealth|宣传材料要分清事实、推测和建议。问卷须自愿匿名，图表标明样本数、调查范围和时间，避免从相关性直接推出因果关系。
+本班 20 人的自愿调查能代表全国学生吗？|不能，样本范围有限|能，比例总会相同|能，只要画了图|抽样方式和样本范围都会影响代表性。
+两项记录同时变化就能证明因果吗？|不能，还可能受其他因素影响|能，必有直接因果|能，只要同时上升|观察到相关性后，还应分析其他可能解释。
+#5生态系统
+生物与环境的相互作用|habitat|影响生物的生态因素包括光、水、温度等非生物因素以及其他生物。生物适应环境，也会影响环境。常见关系包括捕食、竞争与合作等。
+同一片田里的水稻和杂草争夺阳光属于什么关系？|竞争|捕食|寄生|两者利用有限的共同资源。
+蚯蚓活动使土壤更疏松，说明什么？|生物也能影响环境|土壤不会变化|生物只受环境影响|土壤中的生物活动能改变环境条件。
+生态系统的结构和功能|energy|生态系统包括生物和非生物部分。生产者、消费者和分解者共同参与物质循环。食物网由多条食物链交织而成，能量沿食物链单向流动、逐级递减。
+草 → 蚱蜢 → 青蛙中，箭头指向谁？|取食者|被吃者|分解者|箭头表示物质和能量从食物传向取食者。
+为什么生态系统需要持续的能量输入？|能量会以热等形式散失|能量能无限循环|所有能量都被下一层获得|物质可以循环利用，能量流动伴随散失。
+生物圈|@按主要活动地点匹配生物圈中的环境/海面附近的浮游生物＝水圈的一部分/林地表土中的蚯蚓＝岩石圈的表层/空中飞行的雨燕＝大气圈的底部|生物圈包括大气圈底部、水圈的大部和岩石圈表层，是地球上最大的生态系统。不同生态系统通过水、物质和生物迁移相联系。
+候鸟跨越海岸与湿地迁徙说明什么？|不同生态系统彼此联系|生态系统完全封闭|海岸没有生态系统|生物移动可以联系多个栖息地。
+下列哪个对象完整包含生物和环境？|一片池塘中的所有生物及其生活环境|池塘里的全部鱼|池塘里的水|生态系统既有生物部分，也有非生物部分。
+实践 · 设计并制作生态瓶|bottle|生态瓶模型帮助分析物质循环和能量输入。即便物质交换很少，仍需要外界能量。模拟指标暂时稳定不能证明长期稳定。
+透明生态瓶主要允许什么从外界进入？|光能|无限的食物|新的鱼群|生产者需要光能来制造有机物。
+连续三天指标稳定能证明永久稳定吗？|不能，观察时间有限|能，一定不会再变|能，只要水透明|种群、资源和环境都会随时间变化。
+#5生态安全
+分析人类活动对生态环境的影响|wetland|评价人类活动的影响要比较不同时间、区域和指标，还要考虑自然波动和长期效应。保护湿地有利于维护栖息地。
+修复后记录到更多鸟种，哪项信息有助于排除季节影响？|比较历年同季节记录|只看一天的照片|改用更大的字体|候鸟迁徙会带来季节差异。
+只统计鸟的总只数能说明物种丰富度吗？|不能，还要统计种类|能，只数等于种数|能，一种鸟就够了|一个种可以有许多个体。
+维护生态安全|corridor|自然保护地、生态廊道和栖息地修复可维护生态安全。外来物种并不都形成入侵，需评估其扩散及生态影响。不能随意放生。
+两片林地被公路隔断，动物通道能改善什么？|栖息地连通性|阻止一切迁移|使所有动物消失|合适的通道有助于不同斑块之间的个体往来。
+发现疑似入侵物种，怎样参与调查？|记录位置和照片并向管理部门反映|带回家繁殖|转移到别的池塘|记录可供专业人员核实，避免主动扩散。
+`)
+addBook('八下',`
+#6生物的生殖
+无性生殖|@为繁殖现象配上名称/马铃薯块茎长出新植株＝营养繁殖/水螅侧面长出小水螅＝出芽生殖/草履虫一分为二＝分裂生殖/苹果枝段接到砧木上＝嫁接|无性生殖通常不经过两性生殖细胞结合，由母体直接产生新个体，后代一般能保持母体的遗传特性。
+想较好地保留一株优良月季的性状，可选哪种方式？|用该植株的枝条扦插|只收集杂交种子|只改变花盆颜色|扦插属于无性生殖，新植株通常保留亲本遗传特性。
+判断是否为有性生殖的关键是什么？|是否经过两性生殖细胞结合|后代大小|是否由人照料|人工辅助和自然发生都可以有不同的生殖方式。
+实践 · 植物的扦插或嫁接|cutting|扦插借助植物器官的再生能力。嫁接时接穗和砧木的形成层要尽量对齐。分析成活率时要记录试验总数和成活数。
+嫁接成活后，接穗枝条所结果实的果皮性状主要由谁决定？|接穗|砧木的根毛|固定材料|果皮来自接穗上花的子房壁。
+为什么比较成活率要看总数？|同样成活数可能对应不同比例|只数失败的就够了|总数不影响结果|成活率等于成活数除以试验总数再乘 100%。
+有性生殖|cycle|有性生殖经过两性生殖细胞结合。昆虫可有完全变态和不完全变态。青蛙从蝌蚪到成蛙经历变态发育，鸟卵中的胚盘含与胚胎发育有关的结构。
+家蚕和蝗虫的发育相比，家蚕特有哪个阶段？|蛹|卵|成虫|完全变态包括卵、幼虫、蛹和成虫。
+早期蝌蚪与成蛙在呼吸结构上有什么变化？|从用鳃到主要用肺及皮肤辅助|始终只用肺|由羽毛变成鳞片|呼吸结构和生活环境在发育中发生变化。
+实践 · 设计动物饲养装置|@为虚拟观察箱的设计匹配目的/通气孔＝维持空气交换/遮蔽区＝提供躲避空间/透明观察窗＝减少开箱干扰/可拆底盘＝便于清洁|装置要贴合具体动物的生活习性，考虑温度、水分、通气和空间。用模型检查设计，优先利用已有影像资料，避免干扰野生动物。
+为什么不应直接照搬另一物种的饲养箱？|不同物种需求有差异|所有物种需求完全一样|只需要外观相似|设计要依据具体物种的生活习性。
+怎样减少观察本身造成的影响？|固定机位远程记录|不断拍打箱壁|随意抓取|减少干扰有助于观察较自然的行为。
+#6生物的遗传与变异
+基因与生物性状的关系|trait|性状包括形态结构、生理特征和行为方式等。同种生物同一性状的不同表现形式称为相对性状。性状表现受遗传因素和环境共同影响。
+哪组是相对性状？|豌豆的圆粒与皱粒|豌豆的粒色与茎高|兔子的毛色与猫的毛色|需要同时符合相同物种、同一性状、不同表现。
+同一植株的扦插苗因光照不同而高度不同，提示什么？|环境能影响性状表现|基因完全没有作用|高度一定只由花盆决定|遗传背景相近时，不同环境也可能造成差异。
+基因在亲子代间的传递|gamete|染色体主要由 DNA 和蛋白质组成。基因通常为有遗传效应的 DNA 片段。生殖细胞把遗传信息传给子代，受精时染色体数恢复。
+人的正常体细胞中通常有 23 对染色体，正常卵细胞有多少条？|23 条|46 条|23 对|生殖细胞染色体数通常是体细胞的一半。
+一个染色体上能有多个基因吗？|能|不能，只能有一个|不能，基因不在染色体上|一条 DNA 分子上可以有许多基因。
+基因的显性和隐性|punnett|在一对等位基因且完全显性的简化模型中，AA 与 Aa 表现显性性状，aa 表现隐性性状。显性不代表更好、更多或更容易遗传。
+Aa 与 aa 杂交，后代出现 aa 的理论概率是多少？|一半|四分之一|零|Aa 产生两种配子，aa 只提供 a。
+两株均表现显性性状，能否直接断定基因组成相同？|不能，可能是 AA 或 Aa|能，一定都是 AA|能，一定都是 Aa|在完全显性条件下，两种基因组成可有相同表现。
+人的性别决定|sexModel|在典型的人类 XX、XY 染色体模型中，卵细胞携带 X，精子携带 X 或 Y。随机结合下两种组合概率接近，不由个人意愿决定。模型不涵盖所有生物学差异。
+典型模型中，正常精子的性染色体可能是哪种？|X 或 Y|一定是 X|同时带 X 和 Y|正常精子通常只携带一条性染色体。
+前几次随机组合都是 XX，下一次出现 XY 的理论概率会改变吗？|独立抽取时仍约一半|一定是 XY|一定是 XX|独立事件不会因为过去的结果而补偿。
+生物的变异|variation|遗传物质发生变化引起的变异可遗传。仅由环境造成且未改变遗传物质的变异通常不遗传。变异是否有利要结合环境判断。
+露天和遮阴处的同种植物叶片大小不同，能直接证明基因不同吗？|不能，需排除环境影响|能，大小完全由基因决定|能，光照不影响植物|可比较来源明确的材料在相同条件下的表现。
+白色体色在雪地和深色岩石上的隐蔽效果不同，说明什么？|变异的利弊与环境有关|所有变异都不利|白色总是有利|判断性状的作用要看具体环境。
+#6生物的进化
+地球上生命的起源|@给生命起源展的证据标注性质/古老岩层中的生命痕迹＝化石证据/模拟早期地球部分条件的研究＝模型实验/从非生命物质逐渐演变出生命＝科学假说/最早生命产生的确切全过程＝尚未完全解决的问题|生命起源有多种科学假说。模拟研究支持某些有机小分子可能在非生命条件下形成，但不能据此断定已经重现完整起源过程。
+模拟实验发现有机小分子，能说明已经制造出生命吗？|不能，小分子不等于生命|能，所有有机物都是生命|能，实验一定完全还原过去|从分子到生命系统还涉及其他关键过程。
+哪种态度更符合科学探究？|用新证据检验和修正假说|只保留支持自己的记录|凭故事判断|科学假说需要接受证据检验。
+生物进化的历程|fossil|化石、比较解剖和分子相似性等能提供进化证据。进化是分支过程，现存物种各有自己的演化历史，不能把它们简单排成直线。
+在未受扰动的沉积地层中，哪一层通常更古老？|下层|最上层|颜色最亮的一层|下层通常先沉积，需排除地层倒转等影响。
+鲸鳍肢与人的上肢骨骼基本排列相似，支持什么推测？|有共同祖先|两者生活环境相同|人直接来自现代鲸|同源结构能为共同祖先提供证据。
+生物进化的原因|selection|种群中存在可遗传的差异。在特定环境中，有些个体留下更多后代，相关性状的比例可能随世代变化。这是自然选择的作用。
+深色树干上，深色蛾较难被发现，几代后深色比例可能怎样变化？|在其他条件相近时上升|所有浅色蛾立即变黑|一定保持原比例|有利的可遗传性状可能通过繁殖逐渐增多。
+是环境需要才产生了特定变异吗？|不是，选择作用于已有差异|是，个体可按需要改变基因|是，变异只有一种方向|变异不会专门朝着适应需要的方向发生。
+人类的起源|@为古人类展选择合适的研究材料/研究行走方式＝骨盆和下肢化石/研究工具使用＝有加工痕迹的石器/研究生物亲缘＝DNA 序列比较/推测生活年代＝地层与测年资料|人类与现存类人猿有共同祖先，现代类人猿并非现代人的直接祖先。直立行走是人类演化的重要特征，研究需综合多类证据。
+为何不能说今天的黑猩猩以后一定变成人？|两者属于不同演化分支|两者完全没有亲缘|进化有固定终点|不同分支可从共同祖先分别演化。
+只凭一块牙齿能还原完整生活方式吗？|不能，证据有限|能，牙齿包含所有行为|能，化石都完整|还应结合工具、环境和其他化石。
+#6生物多样性及其保护
+进化与生物多样性|diversity|生物多样性包括生物种类、基因和生态系统等层次。不同环境中的长期演化形成多样的生物，遗传多样性也为今后的演化提供基础。
+同一水稻物种有许多品种，主要体现什么？|遗传多样性|不同的界|岩层多样性|同一物种内部也可以存在丰富的遗传差异。
+荒漠、森林和草原的差别体现哪一层次？|生态系统多样性|单个细胞的差异|同一种动物的毛色|各有不同的生物群落和非生物环境。
+人与自然和谐共生|reserve|就地保护重在保护原生境和其中的生物，迁地保护可作为补充。保护生物多样性需要兼顾栖息地、物种、遗传资源和当地居民的合理需求。
+在原栖息地建立自然保护区属于什么方式？|就地保护|迁地保护|人工选择|保留了原有生态环境及生物间的关系。
+评价保护方案的长期成效应关注什么？|连续多年监测物种和生境|只看一次开幕活动|只看标牌数量|保护成效需要长期、可比较的数据。恭喜完成生命奇旅！
+`)
+
+</script>
+<script>
+// Each model returns [scene, live measurement, target reached, optional feedback].
+const labs = {}, D='#233c5d', B='#147bbc', Y='#ffbc35', R='#e65839', G='#0c9679', W='#fff'
+const fmt=n=>Number(n.toFixed(3)), rad=n=>n*Math.PI/180
+const box=(x,y,w,h,f=W,r=8,s=D)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" stroke="${s}" stroke-width="2"/>`
+const line=(a,b,c,d,s=D,w=3,dash='')=>`<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}"/>`
+const dot=(x,y,r,f=Y,s=D)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${s}" stroke-width="2" fill="${f}"/>`
+const label=(x,y,t,c=D,z=17)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="bold" fill="${c}" text-anchor="middle">${t}</text>`
+const path=(d,f='none',s=D,w=3)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const group=(x,y,s,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle})">${s}</g>`
+const arr=(a,b,c,d,s=R,w=4)=>line(a,b,c,d,s,w)+group(c,d,path('M0 0L-11 -6V6Z',s,s,1),Math.atan2(d-b,c-a)*180/Math.PI)
+const mark=(x,y,t,f=Y,w=94)=>box(x-w/2,y-19,w,31,f,14,'none')+label(x,y+3,t,f===D?W:D,16)
+const svg=s=>`<svg viewBox="0 0 580 260" aria-hidden="true"><defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#60dcee"/><stop offset="1" stop-color="#1984c7"/></linearGradient></defs>${s}</svg>`
+const grid=(x=44,y=221,n=10,step=49,by=1)=>line(x,y,x+step*n,y)+many(n+1,i=>line(x+i*step,y,x+i*step,y+6)+label(x+i*step,y+25,fmt(by*i),D,15))
+const dial=(t,u,min,max,val,step=1)=>({t,u,min,max,val,step})
+const pick=(t,options,val=0)=>({t,options:options.split('｜'),val})
+function lab(id,title,goal,controls,run,hint){labs[id]={title,goal,controls,run,hint}}
+function badges(a,b){return mark(165,36,a,W,197)+mark(430,36,b,W,223)}
+function bars(data,max){
+ const span=520/data.length
+ return line(30,210,550,210)+many(data.length,i=>{
+ let [t,v,u,c]=data[i],x=30+span*(i+.5),h=158*v/max
+ return box(x-span*.29,210-h,span*.58,Math.max(0,h),c||[Y,'#48caca','#ffa388'][i%3],7)+label(x,197-h,fmt(v)+' '+u)+label(x,237,t)
+ })
+}
+
+</script>
+<script>
+const mint='#78ce7b',fern='#258455',pink='#ff999f',purple='#a992df',gold='#ffda76',water='#76d7ee',tan='#bb7843'
+const oval=(x,y,a,b,c,s=D)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="'+s+'" stroke-width="2"/>'
+const plant=(x,y,h=100)=>group(x,y,line(0,0,0,-h,fern,6)+group(0,-h,path('M0 5Q-55 12 -59 -30Q-9 -33 0 5',mint,fern)+path('M0 9Q56 16 67 -33Q17 -35 0 9','#52b767',fern)+line(0,7,44,-18,fern)+line(0,6,-41,-18,fern)))
+const sceneIcon=(x,y,s,size=57)=>group(x,y,'<text text-anchor="middle" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji" font-size="'+size+'" y="'+size*.33+'">'+s+'</text>')
+function cards(items,sel=-1){
+ const w=540/items.length
+ return items.map(([icon,title,sub],i)=>{
+ const x=20+w*(i+.5)
+ return box(x-w*.45,27,w*.9,201,i===sel?'#fff2ae':'#ffffffce',20,i===sel?'#d79716':'#98ccd1')+sceneIcon(x,99,icon,Math.min(72,w*.45))+label(x,169,title,D,19)+label(x,201,sub||'',G,16)
+ }).join('')
+}
+function markers(s,points,ch){
+ return s+points.map(([x,y,a,b],i)=>line(x,y,a,b,ch===i?R:D,3)+dot(x,y,4,ch===i?Y:W)+dot(a,b,18,ch===i?Y:W)+label(a,b+6,'ABCDE'[i])).join('')
+}
+function pin(id,title,goal,s,points,opts,names,idx,ans,hint){
+ const letters=points.map((_,i)=>'ABCDE'[i])
+ lab(id,title,goal,[pick('图中标记',letters.join('｜')),pick('结构',opts,ans?0:1)],(i,k)=>[markers(s,points,i),'已选 '+letters[i]+' · '+names[i],i===idx&&k===ans],hint)
+ labs[id].pins=points
+}
+function attachHands(){
+ const panel=$('#figure')
+ if(!model.pins&&!model.drag)return
+ panel.classList.add('movable')
+ const action=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(panel.querySelector('svg').getScreenCTM().inverse())
+ if(model.pins){
+ const i=model.pins.findIndex(([x,y,a,b])=>Math.min(Math.hypot(p.x-a,p.y-b),Math.hypot(p.x-x,p.y-y))<32)
+ if(i>=0)change(0,i)
+ }else model.drag(p.x,p.y).forEach((v,i)=>{let c=model.controls[i];change(i,fmt(Math.max(c.min,Math.min(c.max,c.min+Math.round((v-c.min)/c.step)*c.step))))})
+ }
+ panel.onpointerdown=e=>{if(e.isPrimary){panel.setPointerCapture(e.pointerId);action(e)}}
+ panel.onpointermove=e=>{if(!model.pins&&panel.hasPointerCapture(e.pointerId))action(e)}
+ if(model.pins)say('点击图中字母，再选择对应的结构。')
+}
+lab('pond','雨林里的捉迷藏','小熊猫栗栗找到了两幅湿地观察图。切换到傍晚，数一数图里有几类动物。相同图标只算一类。',[pick('时段','清晨｜傍晚'),dial('动物种类','类',1,7,2)],(k,n)=>{
+ const critters=k?['🐸','🦋','🐟','🐌','🐸','🐟','🐦']:['🐸','🐸','🐟','🐟','🐟','🐌','🐌']
+ return [box(-1,0,582,261,k?'#ffe6c2':'#dff8ec',0,'none')+dot(495,50,30,k?'#ff904a':Y,'none')+path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+many(3,i=>oval(105+182*i,148+i%2*50,70,20,'#99d861',fern))+many(7,i=>sceneIcon([112,223,415,285,471,157,364][i],[112,55,208,167,118,209,58][i],critters[i],55))+sceneIcon(42,58,'🌿')+sceneIcon(548,211,'🌷'),(k?'傍晚':'清晨')+' · 看看哪些动物重复出现了',k===1&&n===5]
+},'傍晚有蛙、蝴蝶、鱼、蜗牛和鸟。植物不计入动物种类。')
+lab('scope','追踪视野里的绿点','把绿色物像移到十字中心，再用 10× 目镜和合适的物镜放大到 400 倍。滑块正值表示玻片向右、向上。',[dial('玻片左右','格',-3,3,0),dial('玻片上下','格',-3,3,0),pick('物镜','10×｜40×')],(x,y,z)=>{
+ const k=z?4:1
+ return [dot(165,130,121,D)+dot(165,130,112,'#ffffe0')+'<clipPath id="lens"><circle cx="165" cy="130" r="110"/></clipPath><g clip-path="url(#lens)">'+group(165+(2-x)*k*22,130+(y-1)*k*22,oval(0,0,13*k,10*k,mint,fern)+dot(3*k,-2*k,3*k,fern),-25)+'</g>'+line(55,130,275,130,D,1,'6 5')+line(165,20,165,240,D,1,'6 5')+sceneIcon(421,82,'🔬',82)+label(418,170,'目镜 10× · 物镜 '+10*k+'×')+label(418,208,'物像与玻片移动方向相反',G),'放大 '+100*k+' 倍 · '+(x===2&&y===1?'已居中':'尚未居中'),x===2&&y===1&&z]
+},'先用低倍镜。物像偏右上，玻片也向右上移，像就会向左下移动。')
+const nucleus=(x,y)=>dot(x,y,26,purple)+dot(x+6,y-4,10,'#735398')
+function cellArt(wall,chlor,vac){
+ return (wall?box(122,21,336,218,'#94c871',40,fern):'')+box(132,31,316,198,'#ffe8af',wall?32:97,fern)+(vac?box(245,67,154,122,'#b5ebf6',30,B):'')+nucleus(204,125)+(chlor?many(8,i=>oval(183+i%4*65,i<4?52:208,17,8,'#4bae51',fern)):'')+many(3,i=>oval(vac?186+(i%2)*38:224+44*i,vac?(i===2?81:172):173-i*37,14,6,'#ef9766',tan))
+}
+pin('leafCell','叶片的能量工厂','在绿色叶肉细胞模式图中，找到利用光能制造有机物的结构。',cellArt(1,1,1),[[125,76,63,43],[204,125,60,165],[378,52,514,50],[353,136,516,193]],'细胞壁｜叶绿体｜液泡｜细胞核',['支持细胞','储存遗传信息','捕获光能','内含细胞液'],2,1,'看绿色椭圆形结构，细胞内的叶绿体可以有很多个。')
+pin('animalCell','遗传信息库','寻找动物细胞内储存主要遗传信息的结构。',cellArt(0,0,0),[[142,90,77,55],[204,125,74,193],[312,99,509,62]],'线粒体｜细胞膜｜细胞核',['控制物质进出','控制中心','参与供能'],1,2,'紫色圆形是细胞核，橙色小体代表线粒体。')
+lab('divide','细胞倍增','从 1 个细胞开始，每轮所有细胞都一分为二。用最少的轮数得到 16 个，预测下一轮的总数。',[dial('轮数','轮',0,5,1),pick('下一轮','16 个｜24 个｜32 个')],(n,i)=>[many(2**n,j=>oval(80+j%8*60,44+Math.floor(j/8)*55,24,21,'#d2f7d6',G)+dot(80+j%8*60,44+Math.floor(j/8)*55,9,purple)),'当前 '+2**n+' 个细胞',n===4&&i===2],'连续翻倍，1、2、4、8、16，下一轮再乘 2。')
+pin('paramecium','草履虫的船桨','找到帮助草履虫游动的结构。',oval(286,130,172,82,'#ade5ce',G)+many(50,i=>{let a=i*Math.PI/25;return line(286+172*Math.cos(a),130+82*Math.sin(a),286+184*Math.cos(a+.035),130+96*Math.sin(a+.035),G,2)})+nucleus(277,113)+dot(175,121,16,water)+dot(383,145,20,gold)+path('M277 210Q311 135 365 201','#dff4fa',G),[[175,121,57,91],[277,113,246,25],[383,145,516,183],[452,104,523,49]],'纤毛｜细胞核｜伸缩泡',['调节水分','主要遗传信息','消化食物','体表摆动'],3,0,'看细胞表面的短毛。')
+lab('modelCell','给洋葱做模型','为洋葱鳞片叶内表皮细胞搭建典型模型。选出合适的结构组合。',[pick('细胞壁','无｜有'),pick('叶绿体','无｜有',1),pick('大液泡','无｜有')],(a,b,c)=>[cellArt(a,b,c),'绿色小体表示叶绿体，蓝色区域表示液泡',a&&!b&&c],'内表皮细胞有细胞壁和大液泡，通常不含叶绿体。')
+pin('seed','种子里的小仓库','在菜豆种子的剖面中，找出主要储存营养的部分。',oval(290,127,151,105,tan)+oval(290,127,141,96,'#ffe2a1',tan)+path('M205 147Q287 114 238 56Q317 104 245 178L196 186Z',mint,fern)+oval(241,93,19,8,fern),[[158,87,66,55],[355,128,503,86],[209,173,96,202]],'胚根｜子叶｜种皮',['保护','提供营养','先长成根'],1,1,'菜豆的肥厚子叶占据了很大空间。')
+function identify(id,title,goal,items,opts,result,a,b,hint){
+ lab(id,title,goal,[pick('观察对象',items.map(r=>r[1]).join('｜')),pick('判断',opts,b===0?1:0)],(i,j)=>[cards(items,i),result[i],i===a&&j===b],hint)
+}
+identify('vertebrate','谁会飞又哺乳','寻找能主动飞行又能哺乳的动物，并确定它所属的类群。',[['🐦','麻雀','有羽毛'],['🦇','蝙蝠','有翼膜'],['🐋','鲸','有鳍状肢']],'鸟类｜哺乳类｜鱼类',['产卵，喙取食','以乳汁哺育后代','用肺呼吸，哺乳'],1,1,'蝙蝠飞行靠翼膜，具有哺乳动物的特征。')
+lab('survey','观察记录校准','两张等面积影像分别记录到 8 个和 12 个微小生物。选择正确的统计量并给出每张的平均个数。',[pick('统计','合计｜平均值'),dial('填数','个',4,20,8)],(a,n)=>[bars([['影像甲',8,'个'],['影像乙',12,'个'],['你的记录',n,'个']],20),a?'每张平均':'两张合计',a===1&&n===10],'两张图中的个数相加，再除以 2。')
+pin('bacterium','微观身份牌','在细菌结构示意图里找到遗传物质集中的区域。',box(123,41,330,177,mint,88,fern)+box(132,50,312,159,'#d2f6ce',80,G)+many(20,i=>dot(177+(i*63)%225,87+i%2*83,3,G))+path('M217 109C232 44 379 140 323 159S226 92 300 97S391 138 229 149','none','#9669be',6),[[127,118,65,65],[290,127,478,45],[357,171,510,200]],'拟核｜细胞壁｜细胞质',['外部支持','无核膜包围','内部基质'],1,0,'遗传物质画成紫色曲线，外围没有成形的细胞核。')
+pin('virus','无细胞的访客','在简化病毒模型中，找到包围遗传物质的蛋白质外壳。',dot(290,130,99,'#e4dcff')+many(18,i=>dot(290+98*Math.cos(i*Math.PI/9),130+98*Math.sin(i*Math.PI/9),15,purple))+path('M237 111Q282 58 322 123Q363 188 267 150Q208 112 340 124','none',R,6),[[282,121,109,95],[386,128,494,64]],'细胞壁｜细胞核｜蛋白质外壳',['遗传信息','保护内部成分'],1,2,'病毒没有细胞壁或细胞核。')
+identify('keyTree','树叶检索表','先按针形或阔叶分组，再找出阔叶中叶缘有锯齿的一种，并选对两步路径。',[['🌲','松','针形'],['🌿','女贞','阔叶 · 全缘'],['🍃','桃','阔叶 · 锯齿']],'针形｜阔叶→全缘｜阔叶→锯齿',['细长针形','边缘平滑','边缘呈锯齿状'],2,2,'先看整体形状，再看叶缘。图标只作标识，以文字记录为准。')
+
+lab('sprout','唤醒种子','选一种让有活力、已解除休眠的模拟种子萌发的组合。模型的适宜温度为 20 ℃。',[pick('水分','干燥｜湿润'),pick('温度','5 ℃｜20 ℃'),pick('空气','不足｜充足')],(a,b,c)=>{
+ const ok=a&&b&&c
+ return [box(0,171,580,89,a?'#9b694a':'#c69467',0,'none')+oval(290,169,41,22,gold,tan)+(ok?plant(290,162,88)+path('M290 178Q278 212 309 234M288 198L263 215','none','#fff2c4',6):'')+sceneIcon(78,58,a?'💧':'☀️')+mark(486,53,b?'20 ℃':'5 ℃',W),ok?'模拟观察期内萌发':'尚未萌发',ok]
+},'检查水分、温度和氧气，缺一项也可能影响萌发。')
+pin('rootTip','地下吸水站','根尖哪个区域有大量根毛？',box(255,-14,70,246,'#ffecbc',35,tan)+many(9,i=>line(255,7+i*8,208,1+i*8,tan,2)+line(325,8+i*8,377,5+i*8,tan,2))+many(4,i=>line(258,128+i*15,322,128+i*15,tan))+path('M256 193Q289 280 324 193Z','#c99256',tan),[[290,212,441,207],[290,153,130,154],[290,100,448,104],[255,39,115,41]],'根冠｜分生区｜伸长区｜成熟区',['保护','细胞分裂','迅速伸长','吸收水和无机盐'],3,3,'根毛分布于成熟区。')
+pin('flower','追踪未来的种子','在花的纵切示意图里找出受精后发育成种子的结构。',many(2,i=>group(290,178,oval(i?65:-65,-65,49,96,pink,'#ca6388'),i?28:-28))+line(290,170,290,256,fern,13)+line(290,44,290,152,G,18)+oval(290,39,27,13,mint)+oval(290,167,58,51,mint,fern)+oval(290,167,28,30,'#fff1b0',tan),[[290,38,129,28],[243,142,101,160],[290,165,472,184]],'子房壁｜柱头｜胚珠',['接收花粉','将形成果皮','位于子房内'],2,2,'受精后胚珠发育成种子，子房发育成果实。')
+lab('pore','气孔调度员','在其他条件不变的模型中，把气孔调到半开。比较全开和半开时，水分散失怎样变化？',[dial('开度','%',0,100,100,10),pick('半开时','增多｜减少｜不变')],(p,i)=>[oval(290,130,177,108,'#d1f7cf',G)+many(2,j=>oval(290+(j?1:-1)*(49+p*.38),130,49,91,mint,fern))+many(p/10,j=>dot(290+(j%2?1:-1)*p*.14,215-j*20,5,water,B)), '示意失水速率 '+p/10+' 格',p===50&&i===1],'气孔是水蒸气散失的门户，开度减小时散失通常减少。')
+lab('light','给温室补光','调节光照与二氧化碳供应，使模拟光合速率达到 8 格，并使用能达标的最低光照。',[dial('光照','格',0,10,3),pick('二氧化碳','有限｜充足')],(a,b)=>{
+ const rate=Math.min(a,b?8:4)
+ return [sceneIcon(90,63,'☀️',30+a*6)+plant(155,211,92)+grid(297,212,5,47,2)+arr(297,212,297,29,D)+label(416,26,'光合速率 / 格')+path('M297 212L'+(297+(b?8:4)*23.5)+' '+(b?60:136)+'H532','none',G,5)+dot(297+23.5*a,212-rate*19,9,Y)+label(522,251,'光照',D,14),'速率 '+rate+' 格 · 示意曲线',a===8&&b===1]
+},'找到光照增加后曲线首次不再上升的拐点。')
+labs.light.drag=x=>[(x-297)/23.5]
+lab('respire','叶片收支账','模拟一天中每小时光照制造 3 格有机物，全天呼吸消耗 24 格。调节光照时长，恰好净积累 12 格。',[dial('光照时长','h',4,16,7)],a=>[bars([['制造',3*a,'格'],['消耗',24,'格']],48),'净积累 '+(3*a-24)+' 格',a===12],'先把需要积累的量和消耗量相加，再除以每小时制造量。')
+lab('trial','向光生长','A 组每天受光 8 小时、供水 20 mL。选出只改变光照的 B 组，比较株高。',[pick('B 组光照','8 h｜12 h'),pick('B 组水量','10 mL｜20 mL')],(a,b)=>[badges('A 组','B 组')+plant(152,215,89)+plant(427,215,54+30*a+35*b)+label(290,246,'同品种同龄幼苗 · 模拟观察'),a&&b?'仅光照不同':a?'两项不同':b?'两组相同':'仅供水不同',a&&b],'保持水量相同，再让光照时长不同。')
+
+</script>
+<script>
+// 数值任务的图表使用题设中的模拟数据。
+function chart(id,title,goal,items,control,answer,hint,read=n=>'你的记录 '+n+' '+control.u){
+ lab(id,title,goal,[control],n=>[bars(items,Math.max(...items.map(a=>a[1]))*1.15),read(n),n===answer],hint)
+}
+chart('growth','找出生长高峰','虚拟学生三年的身高增加量如图。选择年增长量最大的是第几年。',[['第 1 年',5,'cm'],['第 2 年',9,'cm'],['第 3 年',6,'cm']],dial('第','年',1,3,1),2,'比较的是每年增加的高度，不是累计身高。')
+chart('nutrient','营养标签换算','图中是每 100 g 样品的成分，取 150 g 样品，其中有多少克蛋白质？',[['糖类',20,'g'],['蛋白质',8,'g'],['脂肪',4,'g']],dial('蛋白质','g',4,30,8),12,'150 g 相当于标示量的 1.5 倍。')
+pin('digest','追踪午餐','寻找消化和吸收营养物质的主要场所。',path('M265 5V78Q232 112 312 124Q403 120 347 48Q314 35 288 61V5Z','#f39888','#993e41')+path('M244 162H216V142H374V215H295V251','none','#b9665c',20)+path('M331 122V162H244Q226 173 244 178H326Q353 191 326 196H216V162','none','#ed9160',12),[[278,33,135,31],[332,81,474,76],[293,179,102,177],[371,213,484,221]],'胃｜大肠｜小肠｜食管',['输送食物','暂存、初步消化','有大量绒毛','吸收部分水分'],2,2,'寻找图中盘曲的小肠。示意图省略消化腺。')
+lab('lung','呼吸风箱','模拟吸气中段，调节膈顶位置，并指出此刻气流方向。',[pick('膈顶','上升｜下降'),pick('气流','向外｜向内')],(a,b)=>{
+ const y=154+a*55
+ return [line(290,14,290,77,tan,20)+many(2,i=>line(290,73,213+i*154,101,tan,12)+oval(211+158*i,113+21*a,69,60+a*23,pink,'#b85469'))+path('M115 231Q290 '+(2*y-231)+' 465 231','none',G,12)+arr(344,b?11:67,344,b?67:11,B,6)+mark(72,145,'膈肌',W)+line(94,164,162,a?222:197,G),a?'胸腔容积增大':'胸腔容积减小',a&&b]
+},'吸气时膈顶下降，肺扩张，外界空气进入。')
+function bloodScene(){
+ return box(12,16,556,228,'#ffedd2',32,tan)+many(10,i=>group(87+i%5*101,70+121*Math.floor(i/5),oval(0,0,32,20,'#e96858','#b84e48')+oval(0,0,17,9,'#ffa393','#cd5346'),i*23))+dot(280,125,38,W)+many(3,i=>dot(266+i*13,119+i%2*12,11,purple))+many(5,i=>dot(395+13*i,119+10*(i%2),5,tan))
+}
+pin('blood','血液里的防守队','在示意图中找到参与防御、具有细胞核的白细胞。',bloodScene(),[[87,70,49,132],[296,127,208,126],[419,120,518,130]],'血小板｜红细胞｜白细胞',['运输氧','防御','参与凝血'],1,2,'寻找体积较大且有紫色细胞核的细胞。')
+pin('vessel','找到交换站','图示三种血管横切面，大小未按比例。找到壁最薄、适于物质交换的血管。',dot(110,126,82,pink)+dot(110,126,41,W)+dot(307,126,82,water)+dot(307,126,67,W)+dot(483,126,26,'#fff2d1')+oval(483,126,18,11,R),[[110,63,110,22],[307,51,307,21],[483,102,484,36]],'静脉｜毛细血管｜动脉',['厚壁','管腔较大','单层细胞为主'],2,1,'最右侧允许红细胞单行通过。')
+const route=['右心房','右心室','肺动脉','肺部','肺静脉','左心房','左心室','主动脉','全身组织','腔静脉']
+function circuit(n){
+ const pos=i=>[62+(i<5?i:9-i)*114,i<5?62:193]
+ return many(10,i=>{
+ const [x,y]=pos(i),[a,b]=pos((i+1)%10)
+ return arr(x+Math.sign(a-x)*48,y+Math.sign(b-y)*22,a-Math.sign(a-x)*48,b-Math.sign(b-y)*22,i<3||i>7?B:R,3)
+ })+many(10,i=>{let [x,y]=pos(i);return box(x-46,y-22,92,44,i===n?Y:i<3||i===9?'#c4edff':i===3||i===8?'#ebf6dd':'#ffd5d7',14,i===n?tan:D)+label(x,y+5,route[i],D,16)})+label(290,131,'黄色为当前站 · 箭头表示血流方向')
+}
+lab('heart','红细胞快递','从右心房出发，沿箭头到达将血液泵向全身的心腔。再判断流出该心腔的血液类型。',[dial('前进','步',0,9,0),pick('流出','静脉血｜动脉血')],(n,k)=>[circuit(n),'到达 '+route[n],n===6&&k===1],'经过肺部后沿肺静脉、左心房到左心室。')
+lab('kidney','肾单位的回收账','模型中 180 L 原尿经重吸收后留下 1.5 L 尿液。只按水量近似计算，调出重吸收量。',[dial('重吸收','L',170,180,175,.5)],n=>[mark(115,51,'原尿 180 L',W,174)+arr(207,47,264,47,G)+mark(351,51,'肾小管',mint,137)+arr(351,74,351,155,B)+arr(432,51,512,51,R)+label(496,86,'返回血液')+label(481,116,n+' L')+mark(351,190,'剩余 '+(180-n)+' L',gold,159)+sceneIcon(109,161,'💧',82),'回收比例约 '+fmt(n/180*100)+'%',n===178.5],'用原尿量减去排出的量，注意小数点。')
+lab('eye','调焦挑战','平行光进入简化眼球，调节会聚能力，让焦点落在后方视网膜黄线上。',[dial('会聚档位','档',1,8,2)],n=>{
+ const f=590-23*n
+ return [oval(317,130,160,112,'#fffdf0')+oval(218,130,10+n*2,75,'#b6efff',B)+line(475,79,475,181,Y,8)+many(3,i=>line(24,77+i*53,218,77+i*53,G)+line(218,77+i*53,f,130,G))+dot(f,130,6,R)+label(470,35,'视网膜')+label(217,238,'晶状体',B),f>475?'焦点在视网膜后方':f<475?'焦点在视网膜前方':'焦点落在视网膜上',f===475]
+},'会聚能力增强时焦点前移。图中仅示意光路。')
+lab('arm','抬起前臂','模拟主动屈肘。从手臂伸直算起屈曲 90°，再选择主要收缩的肌肉。',[dial('屈曲角度','°',0,120,20,10),pick('收缩','肱三头肌｜肱二头肌')],(a,i)=>{
+ const x=271+151*Math.sin(rad(a)),y=116+126*Math.cos(rad(a))
+ return [line(271,12,271,116,tan,19)+line(271,116,x,y,tan,16)+dot(271,116,14,gold)+oval(245,61,10,40,water)+oval(300,62,10+a/10,43-a/10,pink)+label(138,69,'肱三头肌',B)+label(419,53,'肱二头肌',R)+dot(x,y,12,Y),'肘关节为支点 · 角度示意',a===90&&i===1]
+},'观察屈肘时变短、变粗的肌肉。')
+lab('immune','免疫记忆曲线','对照两次接触同一抗原后的示意曲线，找出抗体水平更早达到 6 格的一次，标出首次达到的时刻。',[pick('记录','初次｜再次'),dial('时刻','格',0,10,1)],(a,t)=>{
+ const y=(k,j)=>207-16*Math.min(k?10:6,j*(k?2:1))
+ return [grid(58,207,10,46)+arr(58,207,58,21,D)+line(58,111,518,111,D,1,'4 5')+label(31,116,'6')+many(2,k=>many(10,j=>line(58+j*46,y(k,j),104+j*46,y(k,j+1),k?G:B,4)))+dot(58+t*46,y(a,t),8,Y)+label(166,26,'抗体水平 / 格')+label(456,33,'绿线为再次',G),'当前 '+(207-y(a,t))/16+' 格 · 示意数据',a===1&&t===3]
+},'沿绿线从左向右找与虚线的第一个交点。')
+lab('schedule','一日时间拼图','某日固定活动占 13 小时。按这份虚拟计划，睡眠占 9 小时，其余给自由活动，凑齐 24 小时。',[dial('睡眠','h',6,11,7),dial('自由活动','h',1,5,1)],(a,b)=>[many(30,i=>box(44+i%10*50,40+Math.floor(i/10)*50,43,42,i<13?water:i<13+a?purple:i<13+a+b?mint:W))+label(289,229,'蓝色固定活动 · 紫色睡眠 · 绿色自由活动'),'合计 '+(13+a+b)+' h',a===9&&b===2],'24 减 13，再减去题设的睡眠时间。')
+chart('surveyHealth','解读匿名问卷','40 份有效问卷中，找出选择步行上学的人数占比。每人只选一种主要方式。',[['步行',14,'人'],['骑行',10,'人'],['乘车',16,'人']],dial('步行占比','%',10,60,25,5),35,'14 ÷ 40，再把结果写成百分数。')
+
+</script>
+<script>
+lab('habitat','潮湿还是干燥','模拟观察 20 只鼠妇，其他条件一致。找出潮湿侧数量最多的一次记录，并判断偏好。',[dial('第','次',1,4,1),pick('偏好','干燥｜潮湿')],tallyHabitat,'逐次比较潮湿侧的数量，看哪一侧多次占多数。')
+function tallyHabitat(n,i){
+ const a=[12,15,17,14][n-1]
+ return [box(10,8,279,241,'#a3e7ee')+box(290,8,279,241,'#ffeabc')+label(140,41,'潮湿')+label(440,41,'干燥')+many(20,j=>{let k=j<a?j:j-a;return group((j<a?45:325)+k%5*48,78+Math.floor(k/5)*46,oval(0,0,15,10,'#897b6b')+many(3,r=>line(-6+r*6,-8,-6+r*6,8,D,1)),j*43)}),'潮湿 '+a+' 只 · 干燥 '+(20-a)+' 只',n===3&&i===1]
+}
+lab('energy','能量接力','草固定 1000 格能量，两次传递的比例相同。调节每级比例，让青蛙获得 40 格。此处比例仅为模型假设。',[dial('每级比例','%',5,25,10,5)],p=>[cards([['🌱','草','1000 格'],['🦗','蚱蜢',p*10+' 格'],['🐸','青蛙',p*p/10+' 格']])+arr(174,115,224,115)+arr(351,115,401,115),'青蛙获得 '+p*p/10+' 格',p===20],'每级都要乘相同比例。留意两次传递。')
+lab('bottle','生态瓶的昼夜','模拟每天呼吸共消耗氧气 20 格，每小时有效光照产生 2 格。保持一天结束时的氧气量不变。',[dial('光照','h',2,16,6)],n=>[box(135,40,310,197,'#fff8',32)+box(141,96,298,135,water,22,'none')+box(184,19,212,29,tan)+plant(207,211,56)+sceneIcon(355,175,'🐟')+many(n,i=>dot(274+i%5*17,194-Math.floor(i/5)*23,5,W,B))+sceneIcon(71,53,'☀️'),'产生 '+n*2+' 格 · 日变化 '+(n*2-20)+' 格',n===10],'一天的产生量要与消耗量相等，不能由此推断生态瓶一直稳定。')
+chart('wetland','重访湿地','三次同季节、同区域调查。修复后第 2 年比修复前多记录到多少种鸟？',[['修复前',18,'种'],['第 1 年',23,'种'],['第 2 年',30,'种']],dial('增加','种',1,20,5),12,'比较第 2 年与最初的记录，不要把两年的种数相加。')
+lab('corridor','修复林间通道','在两片林地的缺口间连接一条连续树带，让小鹿可以沿绿色通道穿行。选择通道所在行，并恢复缺失的路段。',[dial('通道行','',1,4,1),pick('中间段','裸地｜树带')],(n,b)=>[many(4,j=>label(34,56+54*j,j+1))+many(36,i=>{
+ const x=i%9,y=Math.floor(i/9),ok=x<2||x>6?y===2||x===0||x===8:y===n-1&&(x!==4||b)
+ return box(59+55*x,26+y*54,52,51,ok?mint:'#efce9c',7,'none')+(ok?sceneIcon(85+55*x,51+y*54,x===0&&y===2?'🦌':'🌲',33):'')
+}),'两端接入点在第 3 行',n===3&&b],'先对齐第 3 行两端的绿色地块，再补齐中间缺口。')
+chart('cutting','苗圃的成活率','三组各 20 枝，图中为成活数量。计算三组合起来的成活百分比。',[['甲',15,'枝'],['乙',17,'枝'],['丙',16,'枝']],dial('合计成活率','%',40,100,60,5),80,'合计成活 48 枝，试验总数是 60 枝。')
+lab('cycle','昆虫时间机','将家蚕的一生拨到幼虫之后、成虫之前的阶段，并判断发育类型。',[dial('阶段','',1,4,1),pick('发育','不完全变态｜完全变态')],(n,b)=>[cards([['卵','卵期','1'],['🐛','幼虫','2'],['蛹','蛹期','3'],['蛾','成虫','4']],n-1),'昆虫发育阶段示意 · 家蚕成虫为蛾',n===3&&b],'完全变态有蛹期。')
+identify('trait','寻找相对性状','找到豌豆的两种粒形，再判断是不是相对性状。',[['🌿','甲','豆茎高、豆粒黄'],['🫛','乙','豌豆圆粒、皱粒'],['🐇','丙','白兔、黑猫']],'不是｜是',['同种不同性状','同种同一性状','不同物种'],1,1,'同时看物种和性状类型。')
+lab('gamete','染色体交接','假想生物体细胞有 12 条染色体，调节两种正常配子，使受精后恢复到 12 条。',[dial('卵细胞','条',2,10,4),dial('精子','条',2,10,4)],(a,b)=>[many(3,i=>{
+ const n=[a,b,a+b][i],x=106+i*183
+ return dot(x,116,78,i===2?'#fff4c5':'#fefefe')+many(n,j=>line(x-42+j%5*21,68+Math.floor(j/5)*25,x-38+j%5*21,86+Math.floor(j/5)*25,j<(i===2?a:i?0:a)?R:B,5))+label(x,230,['卵细胞','精子','受精卵'][i]+' '+n)
+})+label(197,117,'＋')+label(380,117,'＝'),'受精后 '+(a+b)+' 条',a===6&&b===6],'两种正常配子都各有体细胞染色体数的一半。')
+const genes=['AA','Aa','aa']
+function cross(a,b){
+ return [...a].flatMap(x=>[...b].map(y=>[x,y].sort().join('')))
+}
+function square(a,b,sex=false){
+ const q=cross(a,b)
+ return mark(92,114,'亲本一 '+a,W,156)+mark(480,114,'亲本二 '+b,W,158)+many(2,i=>label(280+i*76,44,b[i],B,22)+label(210,99+i*78,a[i],R,22))+many(4,i=>{let x=280+i%2*76,y=91+Math.floor(i/2)*78
+ return box(x-36,y-35,72,70,q[i]===(sex?'XY':'aa')?gold:'#c6efe0')+label(x,y+8,q[i],D,25)})+label(292,241,'四个方格等可能 · 理论组合')
+}
+lab('punnett','豌豆遗传棋盘','假设 A 对 a 完全显性。选择两个都表现显性且能产生 25% 隐性后代的亲本。',[pick('亲本一','AA｜Aa｜aa'),pick('亲本二','AA｜Aa｜aa')],(i,j)=>[square(genes[i],genes[j]),'隐性 aa 占 '+cross(genes[i],genes[j]).filter(v=>v==='aa').length*25+'%',i===1&&j===1],'要产生 aa，双方都应有 a。双方又都表现显性。')
+lab('sexModel','等可能的方格','在典型 XX、XY 模型中显示携带 Y 的精子可能参与的组合。读出 XY 在整张表中的理论概率。',[pick('关注列','精子 X｜精子 Y'),dial('XY 概率','%',0,100,25,25)],(i,p)=>[square('XX','XY',true)+arr(280+i*76,6,280+i*76,22),'黄色格为 XY · 关注第 '+(i+1)+' 列',i===1&&p===50],'四格中有两格为 XY。')
+lab('variation','环境还是遗传','比较甲乙两个来源的种子。让两组都接受相同的较强光照，读出平均高度差。',[pick('甲组','弱光｜强光'),pick('乙组','弱光｜强光'),dial('高度差','cm',0,10,1)],(a,b,n)=>[bars([['甲组',8+4*a,'cm'],['乙组',11+4*b,'cm']],18),'示意记录 · '+(a===b?'光照相同':'光照不同'),a&&b&&n===3],'控制光照一致，计算两个高度之差。')
+lab('fossil','地层寻宝','这里的沉积地层没有倒转或错动。将探针移到最古老的一层，记录图标对应的化石。',[dial('层号','',1,4,1),pick('标本','叶片｜鱼｜贝壳')],(n,k)=>[many(4,i=>box(64,13+i*59,463,57,['#f9da91','#e4ad80','#bd8667','#805a50'][i],4,'none')+label(109,50+i*59,'第 '+(i+1)+' 层',i>1?W:D)+sceneIcon(277,41+i*59,['🍃','🐟','🍃','🐚'][i],45))+arr(554,42+59*(n-1),428,42+59*(n-1),Y,8),'第 '+n+' 层 · 仅表示该地点的相对年代',n===4&&k===2],'下层先沉积，图标是此处的观察记录。')
+labs.fossil.drag=(x,y)=>[1+(y-42)/59]
+lab('selection','林中的伪装者','浅色和深色蛾起初各 50 只。调节树皮颜色并推演世代，找出深色比例首次达到 80% 的时刻。',[pick('树皮','浅色｜深色'),dial('世代','代',0,5,0)],(k,t)=>{
+ const f=2**(k?t:-t),p=f/(1+f)
+ return [box(22,15,536,185,k?'#61473d':'#dfd2b3',19)+many(50,i=>group(56+52*(i%10),40+34*Math.floor(i/10),path('M0 0L-17 -10L-12 10L0 4L12 10L17 -10Z',i<Math.round(p*50)?'#493028':'#f9edda','#ae9984',1)))+label(290,239,'示意模型 · 每代隐蔽型的相对繁殖贡献为 2 倍'),'深色约 '+fmt(100*p)+'% · 图标取近似值',k===1&&t===2]
+},'深色背景下，深浅比例依次是 1∶1、2∶1、4∶1。')
+lab('diversity','数种类，别数错了','调查三个样地。找到物种数最多的一块，并填写种数。不同图标代表不同物种。',[pick('样地','甲｜乙｜丙'),dial('物种数','种',1,8,2)],(i,n)=>[many(12,j=>sceneIcon(81+j%6*83,75+Math.floor(j/6)*108,['🐝','🐌','🐸','🐦','🦋'][j%[3,5,4][i]],57)),'共有 12 个个体',i===1&&n===5],'按不同图标分组，每类只数一次。')
+lab('reserve','自然保护地规划','有 10 枚行动币。模型要求至少修复 3 片林地、连通 2 处通道，且不超支。林地每片 2 枚，通道每处 2 枚。',[dial('林地','片',0,5,2),dial('通道','处',0,4,1)],(a,b)=>[many(a,i=>sceneIcon(92+i*98,67,'🌳',76))+many(b,i=>sceneIcon(141+i*98,159,'🌉',60))+mark(290,228,'行动币剩余 '+(10-2*a-2*b),a+b>5?pink:gold,204),'修复 '+a+' 片 · 连通 '+b+' 处 · 花费 '+(2*a+2*b)+' 枚',a>=3&&b>=2&&a+b<=5],'先满足两项最低要求，再核对成本。')
+
+</script>
+<script>
+const shapes={
+ leaf:'<circle cx="32" cy="32" r="29" fill="#ffdb69"/><path d="M17 47C4 16 39 24 50 10Q60 55 17 47Z" fill="#63d980" stroke="#0d584d"/><path d="M11 55L43 23M24 42L23 31M31 35L42 35" fill="none" stroke="#0d584d" stroke-width="4"/>',
+ star:'<path fill="#ffca27" stroke="#a35b18" stroke-width="3" d="M32 4 41 21 60 24 46 38 49 57 32 48 15 57 18 38 4 24 23 21Z"/><path fill="#fff796" stroke="none" d="M32 10 32 33 11 26 26 24Z"/>',
+ compass:'<circle cx="32" cy="32" r="29" fill="#ffbc28"/><circle cx="32" cy="32" r="22" fill="#defaff"/><path d="M31 8v6m0 36v6M8 32h6m36 0h6"/><path d="M50 12 39 39 25 25Z" fill="#ff5a37"/><path d="M14 52 39 39 25 25Z" fill="white"/><circle cx="32" cy="32" r="4" fill="#ffcc4b"/>',
+ book:'<path d="M3 14Q18 9 32 17Q46 9 61 14V54Q46 51 32 58Q18 51 3 54Z" fill="#28b6d4"/><path d="M7 8Q21 5 32 13Q43 5 57 8V47Q43 45 32 52Q21 45 7 47Z" fill="#fff8d7"/><path d="M32 13V51M13 20l12 3m-12 6 12 3m12-10 13-3m-13 12 13-3" stroke="#97572b"/><path d="M42 9v31l5-5 5 3V8Z" fill="#f26445" stroke-width="2"/>',
+ chest:'<path d="M6 29V20Q6 9 17 9H47Q58 9 58 20V29" fill="#c76234"/><path d="M6 27H58V54H6Z" fill="#e67a37"/><path d="M12 11V54H20V9ZM44 9V54H52V11Z" fill="#ffcf48"/><path d="M4 26H60V34H4ZM7 49H57V56H7Z" fill="#ffcf48"/><rect x="24" y="25" width="16" height="17" rx="4" fill="#ffe16c"/><path d="M32 32v4"/>',
+ game:'<path d="M18 16H46Q54 16 57 29L61 47Q62 58 52 55L41 44H23L12 55Q2 58 3 47L7 29Q10 16 18 16Z" fill="#7fdbe8"/><path d="M13 30h13M19.5 23v14" stroke-width="5"/><circle cx="40" cy="34" r="4" fill="#ffbe2a"/><circle cx="48" cy="26" r="4" fill="#f86a48"/><path d="M27 16V9H38"/>',
+ teacher:'<path d="M9 30V8H57V47H37M36 32 48 21M17 55v-6M6 55v-9q0-7 7-7h13l10-10"/><circle cx="20" cy="26" r="7"/>',
+ sound:'<path d="M6 24H17L33 10V54L17 40H6ZM42 23q9 9 0 18M50 13q18 19 0 38"/>',
+ mute:'<path d="M6 24H17L33 10V54L17 40H6ZM43 23l15 18m0-18L43 41"/>',
+ full:'<path d="M8 24V8H24M40 8H56V24M56 40V56H40M24 56H8V40"/>',
+ back:'<path d="M27 12 7 32 27 52M8 32H56"/>',
+ next:'<path d="M37 12 57 32 37 52M56 32H8"/>',
+ close:'<path d="M13 13 51 51M51 13 13 51"/>',
+ play:'<path d="M16 9 54 32 16 55Z" fill="currentColor"/>',
+ check:'<path d="M8 32 24 48 56 15"/>',
+ refresh:'<path d="M13 19a23 23 0 1 1 -3 22M11 6v17h17"/>',
+ bulb:'<path d="M25 46q0-6-7-13a19 19 0 1 1 28 0q-7 7-7 13ZM26 55H38M32 45V28"/>',
+ flag:'<path d="M12 57V7q10-6 21 0t21 0v28q-10 6-21 0t-21 0" fill="#ff7852"/>'
+}
+function ic(name,n=24){
+ const pic=['atom','compass','star','game','book','chest','flag'].includes(name)
+ return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 64 64" fill="none" stroke="${pic?'#173853':'currentColor'}" stroke-width="${pic?3.5:5}" stroke-linecap="round" stroke-linejoin="round">${shapes[name]}</svg>`
+}
+
+</script>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), main=$('#game'), modal=$('#sheet')
+const key='bio-quest-v1', initial=()=>({game:"bio-v1",stars:{},mistakes:[],last:0,sound:true,record:0})
+let state=initial(),localOK=true
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{localOK=false}
+let teacher=false,view='home',current,model,values,stage,cleared,attempt,logs,chosen,linked,tileOrder,roundQ,mode='all',book='',term='',clockId,remaining=60,score=[0,0],audioCtx,toastId
+const stars=(l)=>state.stars[l.id]||0
+const total=(ls=lessons)=>ls.reduce((s,l)=>s+stars(l),0)
+const part=i=>lessons.filter(l=>l.island===i)
+const nextLesson=(id=0)=>[...lessons.slice(id),...lessons.slice(0,id)].find(l=>stars(l)<3)||lessons[0]
+const button=(s,act,cls='',title='')=>`<button class="${cls}" onclick="${act}" ${title?'aria-label="'+title+'" title="'+title+'"':''}>${s}</button>`
+const iconBtn=(n,act,title)=>button(ic(n),act,'round',title)
+const starrow=n=>`<span class="starrow" aria-label="${n} 颗星">${many(3,i=>`<span class="${i<n?'':'empty'}">${ic('star',26)}</span>`)}</span>`
+function save(){try{localStorage.setItem(key,JSON.stringify(state));localOK=true}catch{localOK=false;toast('本机限制了存储，本次进度仅在当前页面有效。')}}
+function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>el.classList.remove('show'),3000)}
+function play(notes=[523],duration=.09,vol=.042){
+ if(!state.sound)return
+ try{
+ audioCtx ||= new (window.AudioContext||window.webkitAudioContext)()
+ const ctx=audioCtx
+ if(ctx.state==='suspended')ctx.resume()
+ notes.forEach((f,i)=>{
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*duration*.8
+ o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ o.start(t);o.stop(t+duration+.03)
+ })
+ }catch{}
+}
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.sound,.silent'))play([620],.06,.018)},true)
+function sound(){state.sound=!state.sound;save();document.querySelectorAll('.sound').forEach(e=>{e.innerHTML=ic(state.sound?'sound':'mute');e.title=e.ariaLabel=state.sound?'关闭声音':'开启声音'});play([523,784])}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('浏览器不支持全屏按钮，可以尝试按 F11。')}}
+function tools(){return button(ic(state.sound?'sound':'mute'),'sound()','round sound',state.sound?'关闭声音':'开启声音')+iconBtn('full','full()','切换全屏')}
+function popup(title,content,cls=''){
+ document.body.append($('#toast'));modal.className=cls
+ modal.innerHTML=`<header><h2>${title}</h2>${iconBtn('close','modal.close()','关闭')}</header><div class="sheetBody">${content}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
+function cleanup(){
+ modal.close();clearInterval(clockId);clockId=null;remaining=60
+ 
+}
+function home(){
+ cleanup();view='home'
+ document.body.className='world'
+ const l=nextLesson(state.last),all=total()===216
+ main.innerHTML=`<div class="ocean">
+ <div class="atlas"><div class="sea"></div>
+ ${islands.map(([name,tag,chs,x,y,color],i)=>{
+ const ls=part(i),n=total(ls),max=ls.length*3
+ return `<button onclick="catalog(${i})" class="island ${i===l.island&&!all?'active':''}" style="--x:${x}%;--y:${y}%;--tone:${color}" aria-label="${name}，${tag}，${n} 颗星">
+ <span class="place"><i>${max===n?'✓':i+1}</i>${name}</span><span class="iscore">${ic('star',19)}${n}<small>/ ${max}</small></span></button>`
+ }).join('')}
+ </div>
+ <div class="hud"><a href="../" aria-label="返回科学探险站" title="返回科学探险站" class="logo" style="text-decoration:none">${ic('leaf',62)}<b data-t="生命奇旅">生命奇旅</b></a>
+ <div class="tools"><span class="coins">${ic('star',32)}${total()} <small>/ 216</small></span>${button(ic('teacher')+(teacher?'退出课堂':'课堂模式'),'toggleTeacher()','teacherBtn '+(teacher?'gold':''))}${tools()}</div></div>
+ <div class="dock">
+ <div class="guide"><img src="${foxURL}" alt=""><div class="intro"><b>${teacher?'课堂已开启':all?'全地图满星！':total()?'欢迎回来，探险家！':'探险家，准备好了吗？'}</b><span>${teacher?'自由选课，独立演示':l.book+' · '+l.code+' '+l.name}</span></div>
+ ${button(ic('play',22)+(teacher?'选择课程':all?'再玩一次':total()?'继续冒险':'开始冒险'),teacher?'catalog()':'start('+l.id+','+(all?0:stars(l))+')','gold launch')}</div>
+ <nav>${[['leaf','生命图鉴','atlasBook()'],['book','教材目录','catalog()'],['game','探险乐园','arcade()'],['chest','探索日志','journal()']].map(([n,t,f])=>button('<span>'+ic(n,44)+'</span>'+t,f,'shortcut')).join('')}</nav></div>
+ </div>`
+ if(!localOK)toast('当前浏览器限制了存储，进度仅在本次有效。')
+}
+function toggleTeacher(){
+ teacher=!teacher;score=[0,0];home()
+ if(teacher)catalog()
+}
+function catalog(i='all'){
+ mode=i;book='';term=''
+ const school=teacher?'课堂选课':'教材目录'
+ popup(typeof i==='number'?islands[i][0]+' · '+islands[i][1]:i==='review'?'错题重练':school,`
+ ${teacher?'<div class="banner">课堂模式 · 可记录观察、计时讨论、分组记分。操作不计入个人存档。</div>':''}
+ <div class="filter"><div id="tabs"></div><input id="search" type="search" placeholder="搜索知识点或题目" aria-label="搜索知识点或题目" oninput="term=this.value.trim();listCourses()"></div>
+ <div id="list"></div>`,'big')
+ listCourses()
+}
+function listCourses(){
+ const ls=lessons.filter(l=>(mode==='review'?state.mistakes.some(k=>k.split(':')[0]==l.id):mode==='all'||mode===l.island)&&(!book||book===l.book)&&(!term||[l.code,l.name,l.topic,chapters[l.ch],l.note,l.model,task(l).goal,...l.qs.flat()].join(' ').includes(term)))
+ $('#tabs').innerHTML=['','七上','七下','八上','八下'].map(b=>button(b||'全部',`book='${b}';listCourses()`,book===b?'on':'')).join('')
+ let section=0
+ const pre=''
+ $('#list').innerHTML=pre+ls.map(l=>{
+ let title=''
+ if(section!==l.topic){section=l.topic;title=`<h3>${l.book} · ${l.ch}　${chapters[l.ch]}　/　${l.topic}</h3>`}
+ const wrong=state.mistakes.find(k=>k.split(':')[0]==l.id)
+ return title+`<div class="course">${button('<em>'+l.code+'</em><span>'+l.name+'</span>'+(teacher?'':starrow(stars(l))), 'start('+l.id+','+(mode==='review'?Number(wrong.split(':')[1]):0)+')','courseBtn')}${iconBtn('book','notes('+l.id+',true)','知识卡')}</div>`
+ }).join('')||'<p class="blank">没有匹配的关卡，换个关键词或册别试试。</p>'
+ $('#list').scrollTop=0
+}
+function notes(id,fromList=false){
+ const l=lessons[id],m=task(l)
+ if(fromList) {
+ const el=document.createElement('div');el.className='subnote'
+ el.innerHTML=`<h3>${l.code}　${l.name}</h3><p>${l.note}</p>${button('返回列表','this.parentElement.remove()')}${button('进入关卡','start('+id+')','gold')}`
+ modal.append(el);el.querySelector('button').focus()
+ return
+ }
+ popup('知识卡 · '+l.name,`<p class="note">${l.note}</p><h3>闯关提示</h3><p>${m.tiles?'看清每个现象对应的条件和结果。':m.hint}</p>${button('继续探索','modal.close()','gold')}`)
+}
+function journal(){
+ const n=lessons.filter(l=>stars(l)===3).length
+ popup('探索日志',`<div class="stats"><b>${n} / 72 关满星</b><b>${total()} / 216 颗星</b><b>寻踪最高 ${state.record} 分</b></div>
+ <div class="ach">${islands.map(([s,,c,x,y,color,award],i)=>{
+ const ls=part(i),f=total(ls),max=ls.length*3
+ return button(`<div class="medal ${f===max?'':'locked'}" style="--tone:${color}">${ic(f===max?'star':'compass',38)}</div><b>${award}</b><span>${s} · ${f} / ${max} 星</span><progress value="${f}" max="${max}"></progress>`,'catalog('+i+')')
+ }).join('')}</div>
+ <details><summary>单元宝箱　${state.keys?.length||0} / 6</summary><div class="chests">${chapters.map((name,i)=>button((state.keys?.includes(i)?'✓ ':'')+i+'. '+name,'treasure('+i+')')).join('')}</div></details><p>每关有一个动手任务和两道挑战。集齐岛上所有星星，就能点亮对应勋章。进度保存在本机当前浏览器。</p>
+ <div class="row">${button('错题重练（'+state.mistakes.length+'）',state.mistakes.length?"catalog('review')":"toast('还没有错题，继续探索吧！')",'gold')}${button('导出存档','downloadSave()')}${button('导入存档',"$('#restore').click()")}<input hidden id="restore" type="file" accept=".json" onchange="restoreSave(this.files[0])"></div>`)
+}
+function downloadSave(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='生命奇旅-进度.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+async function restoreSave(file){
+ if(!file)return
+ try{
+ const data=JSON.parse(await file.text())
+ if(data.game!=="bio-v1"||!data.stars||!Array.isArray(data.mistakes)||!Number.isInteger(data.last)||!lessons[data.last])throw Error()
+ const incoming=initial()
+ for(let l of lessons)if([1,2,3].includes(data.stars[l.id]))incoming.stars[l.id]=data.stars[l.id]
+ incoming.mistakes=[...new Set(data.mistakes.filter(x=>typeof x==='string'&&/^\d{1,2}:[12]$/.test(x)&&lessons[x.split(':')[0]]))]
+ incoming.keys=[...new Set((data.keys||[]).filter(n=>Number.isInteger(n)&&n>0&&n<7))];incoming.arcade={};for(let i=1;i<6;i++){const n=data.arcade?.[i];if(Number.isInteger(n)&&n>=0&&n<=500)incoming.arcade[i]=n}
+ incoming.last=data.last;incoming.sound=!!data.sound;incoming.record=Number.isSafeInteger(data.record)&&data.record>=0&&data.record<=500?data.record:0
+ if(confirm('用这份存档（'+Object.values(incoming.stars).reduce((a,b)=>a+b,0)+' 星）替换当前进度吗？')){state=incoming;save();home();journal()}
+ }catch{toast('存档格式不正确，请选择游戏导出的 JSON 文件。')}
+}
+function start(id,index=0){
+ cleanup();view='lesson';current=lessons[id];model=task(current);logs=[];values=model.controls?.map(c=>c.val)||[]
+ if(!teacher){state.last=id;save()}
+ document.body.className='playing'+(teacher?' teaching':'')
+ main.innerHTML=`<div class="board"><div class="row top">
+ ${button(ic('back',21)+'地图','home()','paper')} ${button(ic('book',22)+'选关','catalog()','paper')}
+ <div class="trail">${current.book}　${current.code}　${current.name}</div>
+ ${teacher?button('退出课堂','toggleTeacher()','gold'):'<div id="earned">'+starrow(stars(current))+'</div>'}${tools()}</div>
+ ${teacher?classBar():''}<section id="desk"></section></div>`
+ go(index)
+}
+function classBar(){
+ return `<div class="classBar row"><b>课堂讨论</b>${button('计时 60 s','timer()','timer')}${iconBtn('refresh','resetTimer()','计时复位')}
+ ${[0,1].map(i=>button('队伍','addScore('+i+')','team')).join('')}${button('清分','score=[0,0];drawScores()')}${button('打印学习单','worksheet()')}</div>`
+}
+function drawScores(){document.querySelectorAll('.team').forEach((e,i)=>e.textContent=(i?'蓝':'红')+'队 '+score[i]+' ＋')}
+function drawTimer(){$('.timer').textContent=remaining?(clockId?'暂停 ':remaining===60?'计时 ':'继续 ')+remaining+' s':'重新计时'}
+function resetTimer(){clearInterval(clockId);clockId=null;remaining=60;drawTimer()}
+function timer(){
+ if(clockId){clearInterval(clockId);clockId=null}
+ else {if(!remaining)remaining=60;clockId=setInterval(()=>{remaining--;if(!remaining){clearInterval(clockId);clockId=null;play([660,880]);toast('讨论时间到！')}drawTimer()},1000)}
+ drawTimer()
+}
+function addScore(i){score[i]++;drawScores()}
+function go(i){
+ if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
+ stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
+ if(teacher)drawScores()
+ const m=model
+ let t=i?(i===1?'现象推理':'迁移挑战'):m.title
+ let g=i?current.qs[i-1][0]:m.goal
+ $('#desk').innerHTML=`<div class="steps">${['动手探索','思考挑战','举一反三'].map((s,j)=>button((!teacher&&stars(current)>j?'✓ ':j+1+'　')+s,'go('+j+')',i===j?'on':'')).join('')}</div>
+ <div class="lessonBody"><div class="mission"><div class="eyebrow">${ic('flag',22)}${islands[current.island][0]}　/　${chapters[current.ch]}　/　${current.topic}</div><h1>${t}</h1><p class="goal">${g}</p>
+ <div class="tutor"><img src="${foxURL}" alt=""><div id="feedback" role="status">${i?'先想想依据，再选择答案。':m.tiles?(m.order?'按先后顺序点选，点已选项可撤回。':'先点左栏，再点右栏，找出所有搭档。'):'试试不同选择，观察发生了什么。'}</div></div></div>
+ <div class="activity"></div></div><div class="actions row">
+ ${button(ic('bulb',22)+(teacher?'知识卡':'看提示'),'notes('+current.id+')','help')}
+ ${!i&&!m.tiles?iconBtn('refresh','resetLab()','重置参数'):''}
+ ${teacher&&!i&&!m.tiles?'<button id="curtain" onclick="cloak()">先预测</button>'+button('记录数据','addLog()','')+button('对比 ( '+logs.length+' )','showLogs()','logsBtn'):''}
+ ${(current.practice||current.experiment)?button('探究工坊','showProject()','projectBtn'):''}
+ ${button(ic('chest',24),'treasure('+current.ch+')','bonusBtn','单元宝箱')}
+ ${button(ic('leaf',24),'atlasBook()','bonusBtn','生命图鉴')}<div class="stretch"></div><div id="proceed"></div></div>`
+ if(i)quiz()
+ else if(m.tiles) puzzle()
+ else renderLab()
+ nextBtn()
+ window.scrollTo(0,0)
+}
+function nextBtn(){
+ let act=cleared?(stage===2?'finish()':'go('+(stage+1)+')'):stage?'judge()':model.tiles?'checkPuzzle()':'checkLab()'
+ let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):'检查任务'
+ $('#proceed').innerHTML=button(txt+ic('next',22),act,'gold silent')
+}
+function renderLab(){
+ $('.activity').innerHTML=`<div id="figure"></div><div id="read" aria-live="polite"></div>
+ <div class="controls">${model.controls.map((c,i)=>`<div class="control"><b>${c.t}</b>${c.options?'<div class="picks">'+c.options.map((s,j)=>button(s,'change('+i+','+j+')','p'+i)).join('')+'</div>':
+ `<div class="range">${button('−','stepBy('+i+',-1)','','减小'+c.t)}<input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${values[i]}" aria-label="${c.t}" oninput="change(${i},+this.value)" id="v${i}">${button('＋','stepBy('+i+',1)','','增大'+c.t)}<output id="out${i}"></output></div>`}</div>`).join('')}</div>`
+ drawLab();attachHands()
+}
+function stepBy(i,d){const c=model.controls[i];change(i,Math.max(c.min,Math.min(c.max,fmt(values[i]+d*c.step))))}
+function resetLab(){values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
+function change(i,n){
+ values[i]=n;drawLab()
+ if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
+}
+function drawLab(){
+ model.controls.forEach((c,i)=>{
+ const v=values[i]
+ if(c.options)document.querySelectorAll('.p'+i).forEach((el,j)=>{el.classList.toggle('on',v===j);el.setAttribute('aria-pressed',v===j)})
+ else{$('#v'+i).value=v;$('#out'+i).textContent=v+' '+c.u}
+ })
+ const [s,r]=model.run(...values)
+ $('#figure').innerHTML=svg(s)
+ $('#read').textContent=r
+}
+function checkLab(){
+ if($('.activity').classList.contains('conceal'))cloak()
+ const [,r,ok,hint]=model.run(...values)
+ if(ok)win('任务达成！'+r)
+ else fail(hint||model.hint)
+}
+function addLog(){
+ logs.push([...values.map((v,i)=>{let c=model.controls[i];return c.options?c.options[v]:v+' '+c.u}),model.run(...values)[1]])
+ $('.logsBtn').textContent='对比 ( '+logs.length+' )';toast('已记录第 '+logs.length+' 组')
+}
+function showLogs(){
+ if(!logs.length)return toast('调整参数后，用“记录数据”保存一组读数。')
+ const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ popup('实验记录 · '+current.name,'<div class="scroll"><table>'+row([...model.controls.map(c=>c.t),'结果'])+logs.map(row).join('')+'</table></div>'+button('清空本节记录',"logs=[];modal.close();document.querySelector('.logsBtn').textContent='对比 ( 0 )'")+button('继续实验','modal.close()','gold'),'big')
+}
+
+</script>
+<script>
+function puzzle(){
+ tileOrder=shuffle(model.tiles.map((_,i)=>i))
+ if(tileOrder.every((v,i)=>v===i))tileOrder.push(tileOrder.shift())
+ paintTiles()
+}
+function paintTiles(){
+ const {order,tiles}=model
+ const opts=tileOrder.map(i=>button((!order&&linked.includes(i)?(i+1)+' · ':'')+tiles[i][order?0:1],'pickTile('+i+')',linked.includes(i)?'done':'')).join('')
+ if(order){
+ $('.activity').innerHTML='<div class="order">'+tiles.map((_,i)=>button((i+1)+'　'+(linked[i]===undefined?'…':tiles[linked[i]][0]),'undoTile('+i+')',linked[i]===undefined?'slot':'on')).join('')+'</div><div class="choices">'+opts+'</div>'
+ }else{
+ $('.activity').innerHTML='<div class="pairs"><div>'+tiles.map(([s],i)=>button((linked.includes(i)?(i+1)+' · ':'')+s,'selectLeft('+i+')',linked.includes(i)?'done':chosen===i?'on':'')).join('')+'</div><div>'+opts+'</div></div>'
+ }
+}
+function undoTile(i){if(!cleared){linked.splice(i,1);paintTiles()}}
+function selectLeft(i){if(!cleared&&!linked.includes(i)){chosen=i;paintTiles()}}
+function pickTile(i){
+ if(cleared||linked.includes(i))return
+ if(!model.order){
+ if(chosen<0)return say('先点左边的一张卡片。')
+ if(chosen!==i)return fail('这两张卡片对不上，再想想“'+model.tiles[chosen][0]+'”。')
+ say('配对成功！'+model.tiles[i].join(' · '),'good')
+ chosen=-1
+ }
+ linked.push(i);paintTiles();play([392+linked.length*82])
+ if(!model.order&&linked.length===model.tiles.length)checkPuzzle()
+}
+function checkPuzzle(){
+ if(linked.length!==model.tiles.length)return say('还有 '+(model.tiles.length-linked.length)+' 项待完成。')
+ const err=linked.findIndex((v,i)=>v!==i)
+ if(model.order&&err!==-1)return fail('从第 '+(err+1)+' 步开始需要调整，点上方已选的步骤可撤回。')
+ win(model.order?'顺序正确，线索串起来了！':'所有线索都配对了！')
+}
+function quiz(){
+ const q=current.qs[stage-1]
+ roundQ=shuffle([1,2,3])
+ $('.activity').innerHTML='<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+}
+function choose(i){
+ if(cleared)return
+ chosen=i
+ document.querySelectorAll('.quiz button').forEach((e,j)=>e.classList.toggle('on',i===j))
+}
+function judge(){
+ const key=current.id+':'+stage,q=current.qs[stage-1]
+ if(!teacher&&chosen<0)return say('请先选择一个答案。')
+ if(!teacher&&roundQ[chosen]!==1){
+ if(!state.mistakes.includes(key))state.mistakes.push(key)
+ save()
+ const wrong=document.querySelectorAll('.quiz button')[chosen]
+ wrong.className='wrong';wrong.disabled=true;chosen=-1
+ return fail(q[4]+' 再选一次试试。')
+ }
+ if(!teacher&&!attempt)state.mistakes=state.mistakes.filter(k=>k!==key)
+ document.querySelectorAll('.quiz button').forEach((e,i)=>{e.className=roundQ[i]===1?'done':chosen===i?'wrong':'';e.disabled=true})
+ win(q[4])
+}
+function say(s,c=''){
+ const f=$('#feedback');f.textContent=s;f.className=c
+}
+function fail(s){attempt++;say(s,'oops');play([292,230],.13)}
+function win(s){
+ cleared=true
+ if(!teacher){
+ state.stars[current.id]=Math.max(stars(current),stage+1);save()
+ $('#earned').innerHTML=starrow(stars(current))
+ }
+ say(s,'good');nextBtn();play([523,659,784],.13)
+ const e=document.createElement('div');e.className='spark';e.innerHTML=many(8,i=>'<i style="--i:'+i+'">'+ic('star',24)+'</i>')
+ $('#desk').append(e);setTimeout(()=>e.remove(),1000)
+}
+function finish(){
+ const id=current.id,ls=part(current.island),master=total(ls)===ls.length*3
+ const next=teacher?lessons[(id+1)%72]:nextLesson(id+1)
+ const done=!teacher&&total()===216
+ if(!teacher){state.last=next.id;save()}
+ popup(teacher?'本节小结':done?'全地图满星！':master?'获得勋章 · '+islands[current.island][6]:'本站完成！',`<div class="finish"><img src="${foxURL}" alt="">${teacher?'':starrow(stars(current))}<h3>${current.code}　${current.name}</h3><p>${current.note}</p></div>
+ <div class="row">${button('回到地图','home()')}${button('重新挑战','start('+id+')')}${done?button('查看日志','journal()','gold'):button('下一关 · '+next.name,'start('+next.id+')','gold')}</div>`)
+ play([523,659,784,1046],.19)
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||modal.open||view!=='lesson'||e.target.tagName==='INPUT')return
+ if(e.key==='Escape')home()
+ if(stage&&'abcABC123'.includes(e.key))choose('abc123'.indexOf(e.key.toLowerCase())%3)
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#proceed button')?.click()}
+})
+
+</script>
+<script>
+function cloak(){
+ const activity=$('.activity')
+ const hide=activity.classList.toggle('conceal')
+ $('#curtain').textContent=hide?'看结果':'先预测'
+ if(hide)say('先预测接下来会发生什么，再点“看结果”。')
+ else say('把看到的变化和预测对照，找出原因。')
+}
+function worksheet(){
+ const {name,code,qs,book}=current
+ const m=model
+ document.querySelectorAll("#worksheet").forEach(el=>el.remove())
+ const form=document.createElement('article')
+ form.id='worksheet'
+ const cells=m.tiles?shuffle(m.tiles.map((t,i)=>m.order?t[0]:t[1])).map((s,i)=>'<li>'+s+'</li>').join(''):''
+ const randomQs=qs.map(([q,...rest],i)=>'<div class="prompt"><b>'+(i+1)+'. '+q+'</b><div>'+shuffle(rest.slice(0,3)).map((s,i)=>'　'+'ABC'[i]+'. '+s).join('　')+'</div><div class="writing">理由</div></div>').join('')
+ const tableHead=m.tiles?'':m.controls.map(c=>'<td>'+c.t+(c.u?'（'+c.u+'）':'')+'</td>').join('')
+ form.innerHTML=`<header>生命奇旅　/　${book}　/　${code}　　　　　　　 姓名 ____________　组别 _______</header>
+ <h1>${name}</h1><h3>一　${m.title}</h3><p>${m.goal}</p>
+ ${m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>先预测，再写下你的理由。<div class="writing"></div><div class="writing"></div></div></div>
+ <h3>二　记录三次尝试</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
+ <h3>${m.tiles?'二':'三'}　用证据解释</h3><div class="writing">我发现</div><div class="writing">依据是</div>
+ <h3>${m.tiles?'三':'四'}　换个情境</h3>${randomQs}
+ <footer>${current.practice?'根据模拟数据陈述结论，并说明还需要哪些证据。':'观察时尊重生命，图中模型只用于解释生物学现象。'}　·　生命奇旅</footer>`
+ document.body.append(form)
+ window.addEventListener('afterprint',()=>form.remove(),{once:true})
+ window.print()
+}
+
+</script>
+<script>
+const projects={
+ '1.11':['细胞模型展','用三种颜色区分细胞膜、细胞质和细胞核，再为模型添加细胞壁和大液泡。','哪一处颜色或比例只是示意？哪些结构能帮助区分细胞类型？'],
+ '2.9':['整理食品标签','查找两种食品的包装资料，记录配料、每份质量和蛋白质含量。无需制作或品尝。','换算到每 100 g 再比较。哪些信息无法从配料表确定？'],
+ '3.8':['一份公平的种植计划','任选光照或水分为变量，设计两组观察计划，列出相同条件与每日记录项目。','某一株长得特别高，能代表一组吗？怎样展示全部结果？'],
+ '4.12':['循环路线模型','用纸箭头画出两条循环路线，在血液含氧状况明显变化的位置换色。','哪一处应加单向瓣膜？颜色为什么不能用来判断动脉或静脉？'],
+ '4.21':['匿名问卷展演','把题中 40 人的调查结果画成比例图，写出调查范围、人数和局限。','可以说全校的比例也是如此吗？还需要哪些证据？'],
+ '5.4':['模拟生态瓶','记录光照 6、10、14 小时的日变化量，试画氧气收支图。','模型忽略了哪些可能变化的因素？用模拟结果代替实物密封试验。'],
+ '6.2':['苗圃调查','用三组模拟记录算出各组成活率，比较合并样本与单组的差异。','若各组枝条数不同，可以直接取三个百分比的平均值吗？'],
+ '6.4':['观察箱设计图','用纸笔为一种熟悉的动物绘制观察箱，标出遮蔽处、通气处和观察点。','查阅动物习性资料检验设计。用公开影像分析，不捕捉动物。']
+}
+function showProject(){
+ const [t,a,b]=projects[current.code]
+ popup('探究工坊 · '+t,'<h3>小组任务</h3><p>'+a+'</p><h3>讨论与证据</h3><p>'+b+'</p>'+button('返回任务','modal.close()','gold'))
+}
+let bonus
+function chestTask(ch,n){
+ return [null,
+ ['1 个细胞连续同步分裂 '+n+' 轮，最后有多少个细胞？',2**n,'个','每一轮都将上一轮总数乘以 2。'],
+ ['样方记录 '+n+' 只蜘蛛和 2 只成体蝗虫。若足均完整，它们共有多少条步行足（含跳跃足）？',8*n+12,'条','蜘蛛有 4 对步足，蝗虫有 3 对足。'],
+ ['50 粒种子中有 '+(50-n)+' 粒萌发。发芽率是多少？',100-2*n,'%','萌发粒数除以总粒数，写成百分数。'],
+ ['虚拟记录中，心脏每次泵出 70 mL 血液。左心室连续泵出 '+n+' 次，合计多少？',70*n,'mL','每次的量乘以次数。'],
+ ['能量沿食物链传递一级。若模型中传递比例为 10%，生产者固定 '+100*n+' 格，初级消费者得到多少格？',10*n,'格','能量乘以题设的传递比例。'],
+ ['豌豆 Aa 与 Aa 杂交，在完全显性模型中，'+n*20+' 株后代里隐性植株的理论期望数是多少？',n*5,'株','四种等可能组合中只有一种是 aa。实际数量可能有偏差。']
+ ][ch]
+}
+function treasure(ch){
+ bonus=chestTask(ch,2+Math.floor(Math.random()*6))
+ popup('单元宝箱 · '+chapters[ch],`<p class="note">${bonus[0]}</p>
+ <form class="row" onsubmit="openChest(${ch});return false"><input autofocus type="number" id="guess" step="any" required placeholder="输入数值" aria-label="数值">${bonus[2]}
+ <button class="gold">打开宝箱</button></form><p id="clue" role="status"></p>
+ ${button('看思路',"$('#clue').textContent=bonus[3]")}${button('换一题','treasure('+ch+')')}${button('返回任务','modal.close()')}`)
+}
+function openChest(ch){
+ if(Math.abs($('#guess').valueAsNumber-bonus[1])<.00001){
+ if(!teacher){state.keys||=[];if(!state.keys.includes(ch))state.keys.push(ch);save()}
+ $('#clue').textContent='宝箱已打开！'+bonus[3]
+ play([523,784,1046],.17)
+ }else{$('#clue').textContent='再核对一下单位和计算。'+bonus[3];play([330,220])}
+}
+function atlasBook(i=view==='lesson'?current.island:0){
+ popup('生命图鉴','<div class="row bioTabs">'+islands.map(([name],j)=>button(name,'atlasBook('+j+')',i===j?'on':'')).join('')+'</div><div class="album">'+part(i).map(l=>{
+ const m=task(l)
+ return button((m.tiles?'<span>'+ic(m.order?'compass':'book',53)+'</span>':svg(m.run(...m.controls.map(c=>c.val))[0]))+'<b>'+l.code+'　'+l.name+'</b>','atlasEntry('+l.id+')')
+ }).join('')+'</div>','big')
+}
+function atlasEntry(id){
+ const l=lessons[id],m=task(l)
+ const content=m.tiles?'<ol>'+m.tiles.map(t=>'<li>'+t.join(' · ')+'</li>').join('')+'</ol>':'<div id="atlasFig"></div><div class="row" id="atlasSwitch"></div>'
+ popup(l.code+'　'+l.name,content+'<p>'+l.note+'</p><div class="row">'+button('回到图鉴','atlasBook('+l.island+')')+button('关闭','modal.close()')+button('进入关卡','start('+id+')','gold')+'</div>','big')
+ if(m.tiles)return
+ const v=m.controls.map(c=>c.val)
+ function draw(){
+ const [s,r]=m.run(...v)
+ $('#atlasFig').innerHTML=svg(s)+'<p>'+r+'</p>'
+ $('#atlasSwitch').innerHTML=m.controls.map((c,i)=>button(c.t+' · '+(c.options?c.options[v[i]]:v[i]+c.u)+' ↻','')).join('')
+ modal.querySelectorAll('#atlasSwitch button').forEach((e,i)=>e.onclick=()=>{
+ const c=m.controls[i];v[i]=c.options?(v[i]+1)%c.options.length:v[i]>=c.max?c.min:fmt(v[i]+c.step);draw()
+ })
+ }
+ draw()
+}
+
+</script>
+<script>
+const miniGames=[
+ ['雨林寻踪','🐾','找出藏在同伴中的不同生物'],
+ ['翻牌搭档','🦋','把生物和对应的类群配成对'],
+ ['叶片收支','🌱','改变日照，让一天的积累量达标'],
+ ['红细胞旅行','🫀','沿血流方向走到指定站点'],
+ ['食物链接龙','🐸','从生产者出发，按线索排列食物链'],
+ ['豌豆竞猜','🫛','根据遗传棋盘计算隐性概率']
+]
+const twins=[['🐝','🪰'],['🦆','🦢'],['🦎','🐊'],['🐬','🐟'],['🐅','🐆']]
+const pairsPool=[['青蛙','两栖类'],['麻雀','鸟类'],['鲸','哺乳类'],['眼镜蛇','爬行类'],['鲤鱼','鱼类'],['蝗虫','昆虫'],['蜗牛','软体动物'],['蚯蚓','环节动物'],['海葵','刺胞动物'],['涡虫','扁形动物']]
+const menus=[
+ ['青草','蚱蜢','青蛙','蛇'],['浮游植物','浮游动物','小鱼','大鱼'],['水稻','田鼠','蛇','鹰'],['树叶','毛虫','山雀','鹰'],['小麦','蝗虫','麻雀','隼']
+]
+let game
+const high=i=>i?(state.arcade?.[i]||0):state.record
+function arcade(){
+ popup('探险乐园','<p>每项 5 轮，每轮 100 分。试错扣本轮 10 分，可反复尝试。'+(teacher?'课堂练习不保存成绩。':'')+'</p><div class="gameList">'+miniGames.map(([t,icon,desc],i)=>button('<span>'+icon+'</span><b>'+t+'</b><small>'+desc+'</small><em>最高 '+high(i)+' 分</em>','miniStart('+i+')')).join('')+'</div>','big')
+}
+function miniStart(i){
+ cleanup();view='arc';document.body.className='playing'
+ game={i,n:0,score:0}
+ main.innerHTML='<div class="board mini"><div class="row top">'+button('地图','home()','paper')+button('探险乐园','arcade()','paper')+'<div class="trail">'+miniGames[i][0]+(teacher?' · 课堂练习':'')+'</div>'+tools()+'</div><section id="desk"></section></div>'
+ newTurn()
+}
+function newTurn(){
+ const g=game,{n}=g
+ Object.assign(g,{value:100,won:false,reply:'',odd:Math.floor(Math.random()*20),pool:shuffle(pairsPool).slice(0,4),order:shuffle([0,1,2,3,4,5,6,7]),done:[],faces:[],sun:6,goal:[9,11,8,12,10][n],rate:[2,3,5,4,6][n],pos:[0,3,6,8,5][n],target:[3,5,8,1,0][n],walk:0,chain:shuffle(menus[n]),parents:[['AA','aa'],['Aa','aa'],['Aa','Aa'],['aa','aa'],['AA','Aa']][n]})
+ drawTurn()
+}
+function drawTurn(){
+ const g=game,{n,i,won}=g
+ let field='',text=miniGames[i][2]
+ const tap=(t,j,c='')=>button(t,'moveGame('+j+')',c)
+ const controls=(a)=>'<div class="row">'+a.join('')+'</div>'
+ if(i===0){
+ text='找出唯一的 '+twins[n][1]+'。'
+ field='<div class="wildGrid">'+many(20,j=>tap(twins[n][+(g.odd===j)],j,g.done.includes(j)?'wrong':won&&g.odd===j?'on':''))+'</div>'
+ }
+ if(i===1){
+ field='<div class="wildGrid flipGrid">'+g.order.map(j=>tap(g.done.includes(j)||g.faces.includes(j)?g.pool[Math.floor(j/2)][j%2]:'?',j,g.done.includes(j)?'done':g.faces.includes(j)?'on':'')).join('')+'</div>'
+ }
+ if(i===2){
+ text='每小时光照制造 '+g.rate+' 格，全天呼吸消耗 12 格。净积累目标为 '+(g.goal*g.rate-12)+' 格。'
+ field=svg(bars([['制造',g.sun*g.rate,'格'],['消耗',12,'格']],16*g.rate))+controls([tap('−',-1),'光照 '+g.sun+' h',tap('＋',1),tap('检查',0,'gold')])
+ }
+ if(i===3){
+ text='从'+route[g.pos]+'出发，走到'+route[g.target]+'。只沿箭头走，不绕圈。'
+ field=svg(circuit((g.pos+g.walk)%10))+controls([tap('退一步',-1),'已走 '+g.walk+' 步',tap('向前',1),tap('到站',0,'gold')])
+ }
+ if(i===4){
+ text='按食物到取食者的顺序，串起四个环节。'
+ field='<h2>'+(g.done.map(j=>g.chain[j]).join(' → ')||'先找到生产者')+'</h2>'+controls(g.chain.map((name,j)=>g.done.includes(j)?'':tap(name,j)))
+ }
+ if(i===5){
+ text='A 对 a 完全显性。子代出现隐性性状的理论概率是？'
+ field=svg(square(...g.parents))+controls([0,25,50,75,100].map(n=>tap(n+'%',n)))
+ }
+ $('#desk').innerHTML='<div class="arcNum">第 '+(n+1)+' / 5 轮　·　累计 '+g.score+' 分</div><h1>'+text+'</h1><div class="zone" '+(won?'inert':'')+'>'+field+'</div><p role="status">'+g.reply+'</p>'+(won?button(n===4?'查看成绩':'下一轮','nextTurn()','gold'):'')
+}
+function moveGame(j){
+ const g=game,{i,n}=g
+ if(g.won)return
+ const miss=t=>{g.value=Math.max(0,g.value-10);g.reply=t;play([320,240])}
+ const pass=t=>{
+ g.score+=g.value;g.won=true;g.reply=t+'　＋'+g.value+' 分';play([512,666,811])
+ if(n===4&&!teacher){
+ if(!i)state.record=Math.max(high(0),g.score)
+ else{state.arcade??={};state.arcade[i]=Math.max(high(i),g.score)}
+ save()
+ }}
+ g.reply=''
+ if(i===0){
+ if(g.odd===j)pass('找到目标了！分类前先仔细观察。')
+ else if(!g.done.includes(j)){g.done.push(j);miss('留意身体、头部或花纹的差异。')}
+ }
+ if(i===1){
+ if(g.done.includes(j))return
+ if(g.faces.length===2)g.faces=[]
+ if(g.faces.includes(j))return
+ g.faces.push(j)
+ if(g.faces.length===2){
+ if(g.faces.every(v=>Math.floor(v/2)===Math.floor(j/2))){g.done.push(...g.faces);g.faces=[];if(g.done.length===8)pass('四对都找到了！')}
+ else miss('组合不对，记住位置，翻下一张继续。')
+ }}
+ if(i===2){
+ if(j)g.sun=Math.max(1,Math.min(16,g.sun+j))
+ else if(g.sun===g.goal)pass('收支平衡表核对无误。')
+ else miss('当前净积累 '+(g.sun*g.rate-12)+' 格，再调整光照。')
+ }
+ if(i===3){
+ if(j)g.walk=Math.max(0,Math.min(9,g.walk+j))
+ else if((g.pos+g.walk)%10===g.target)pass('顺利到达'+route[g.target]+'！')
+ else miss('当前位于'+route[(g.pos+g.walk)%10]+'。对照箭头继续。')
+ }
+ if(i===4){
+ if(g.chain[j]===menus[n][g.done.length]){g.done.push(j);if(g.done.length===4)pass('食物链连接成功。')}
+ else miss('找出能取食上一步生物的下一环，别漏掉中间环节。')
+ }
+ if(i===5){
+ if(j===cross(...g.parents).filter(x=>x==='aa').length*25)pass('每格代表四分之一的概率。')
+ else miss('只数 aa 组合，再除以四。')
+ }
+ drawTurn()
+}
+function nextTurn(){
+ if(game.n<4){game.n++;newTurn();return}
+ popup('挑战完成','<h1>'+game.score+' / 500 分</h1><div class="row">'+button('再玩一次','miniStart('+game.i+')')+button('其他游戏','arcade()','gold')+button('返回地图','home()')+'</div>')
+}
+
+</script><script>home()</script></body></html>
