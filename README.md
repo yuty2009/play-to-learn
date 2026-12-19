@@ -4,6 +4,8 @@
 
 **[在线开始游戏](https://yuty2009.github.io/science-isles/)**
 
+想在地图上探索历史与地理？前往 [时空奇旅 · Chrono Atlas](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
+
 用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 
 <img src="qr.png" alt="科学探险站首页二维码" width="205">
