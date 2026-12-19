@@ -1,31 +1,50 @@
-// 从三个离线单文件生成 GitHub Pages 轻量版。运行 node publish.cjs，需要 FFmpeg 的 libwebp 编码器。
-const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process')
-for(const [folder,title,pet] of [['physics','物理奇航','cat'],['chemistry','化学奇境','fox'],['biology','生命奇旅','fox']]){
- if(process.argv[3]&&folder!==process.argv[3])continue
- const dest=path.join(__dirname,folder)
- const src=path.join(process.argv[2]||__dirname,title+'-单文件版.html')
- const raw=fs.readFileSync(src,'utf8')
- const assets=[...raw.matchAll(/installMap\('--(map|portrait)-art','([A-Za-z0-9+/=]+)'\)/g)]
- const mascot=raw.match(/const (?:cat|fox)URL="data:image\/png;base64,([A-Za-z0-9+/=]+)"/)
- if(assets.length!==2||!mascot)throw Error('单文件结构发生变化，请核对资源标记')
- fs.mkdirSync(dest,{recursive:true})
- function encode(s,name,width,quality){
-  const args=['-loglevel','error','-i','pipe:0']
-  if(width)args.push('-vf','scale='+width+':-2:flags=lanczos')
-  execFileSync('ffmpeg',[...args,'-frames:v','1','-c:v','libwebp','-quality',''+quality,'-y',path.join(dest,name+'.webp')],{input:Buffer.from(s,'base64'),windowsHide:true})
- }
- for(const [,name,b64] of assets)encode(b64,name,0,88)
- encode(assets[0][2],'cover',880,82)
- encode(mascot[1],'guide',480,90)
- const start=raw.indexOf('<script>\nfunction installMap(')
- const stop=raw.indexOf('</script>',start)
- if(start<0||stop<0)throw Error('不能定位内嵌图片')
- const app=(raw.slice(0,start)+'<link rel="icon" href="guide.webp"><script>const '+pet+'URL="guide.webp"</script>'+raw.slice(stop+9))
- .replace('</head>',process.env.EDU_PLAYER_IDS==='server'?'<meta name="server-player-id"></head>':'</head>')
- .replaceAll('var(--map-art)','url(map.webp)').replaceAll('var(--portrait-art)','url(portrait.webp)')
- .replace('<div class="logo">','<a href="../" aria-label="返回科学探险站" title="返回科学探险站" class="logo" style="text-decoration:none">')
- .replace(title+'</b></div>',title+'</b></a>')
- if(app.includes(';base64,')||!app.includes('href="../"')||!app.includes('</b></a>'))throw Error('生成失败')
- fs.writeFileSync(path.join(dest,'index.html'),app)
+// Run from the repository root with Node.js. Only --images requires FFmpeg.
+const fs = require('node:fs')
+const path = require('node:path')
+const {execFileSync} = require('node:child_process')
+const subjects = ['physics', 'chemistry', 'biology']
+const args = process.argv.slice(2)
+const selected = args.filter(x => x !== '--images')
+if (selected.some(x => !subjects.includes(x))) {
+  throw Error('用法：node publish.cjs [physics|chemistry|biology] [--images]')
 }
-fs.writeFileSync(path.join(__dirname,'.nojekyll'),'')
+
+function convert(dir, source, target, width, quality) {
+  const options = width ? ['-vf', 'scale=' + width + ':-2:flags=lanczos'] : []
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-i', source, ...options,
+    '-frames:v', '1', '-c:v', 'libwebp', '-quality', String(quality), '-y', target],
+    {cwd: dir, windowsHide: true})
+}
+
+for (const subject of selected.length ? new Set(selected) : subjects) {
+  const dir = path.join(__dirname, subject)
+  const read = file => fs.readFileSync(path.join(dir, file), 'utf8').replace(/\r\n/g, '\n')
+  const mascot = subject === 'physics' ? 'cat.png' : 'fox.png'
+  const assets = [
+    ['sea.png', 'map.webp', 0, 88], ['portrait.png', 'portrait.webp', 0, 88],
+    ['sea.png', 'cover.webp', 880, 82], [mascot, 'guide.webp', 480, 90]
+  ]
+  for (const [src, out, width, quality] of assets) {
+    if (args.includes('--images')) convert(dir, src, out, width, quality)
+    if (!fs.existsSync(path.join(dir, out))) throw Error('图片缺失，请运行 node publish.cjs --images')
+  }
+
+  require(path.join(dir, 'check.cjs'))
+  require(path.join(dir, 'build.cjs'))
+  // A file:// image taints the score canvas. Embed the small mascot once for PNG export.
+  const guide = fs.readFileSync(path.join(dir, 'guide.webp')).toString('base64')
+  const page = read('source.html')
+    .replace('<link rel="icon" href="' + mascot + '">', () =>
+      '<link rel="icon" href="guide.webp"><script>const guideURL="data:image/webp;base64,' + guide + '"</script>')
+    .replace('</head>', process.env.EDU_PLAYER_IDS === 'server' ? '<meta name="server-player-id"></head>' : '</head>')
+    .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, file) => '<style>' + read(file) + '</style>')
+    .replace(/<script src="([^"]+)"><\/script>/g, (_, file) => '<script>\n' + read(file) + '\n</script>')
+    .replaceAll('url(sea.png)', 'url(map.webp)')
+    .replaceAll('url(portrait.png)', 'url(portrait.webp)')
+    .replaceAll('"' + mascot + '"', '"${guideURL}"')
+  if (page.includes('<script src=') || page.includes('rel="stylesheet"') || !page.includes('class="logo"')) {
+    throw Error(subject + ' 页面结构异常，请核对 source.html')
+  }
+  fs.writeFileSync(path.join(dir, 'index.html'), page)
+  console.log(subject + '/index.html')
+}

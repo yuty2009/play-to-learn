@@ -1,0 +1,42 @@
+:root{--ink:#163d36;--blue:#146b64;--paper:#fffcf0;--deep:#18453c;--shade:0 4px 0 #133a31,0 7px 12px #023b3944;background:#186e61}
+.logo b:before{-webkit-text-stroke-color:#163d36}
+.coins,.iscore,.classBar,#read{background:#133e37f5}
+.playing{background:linear-gradient(#063b37bf,#084335bf),url(sea.png) center/cover fixed}
+.on,button.on,.steps .on{background:#146b5a;border-color:#104e48;color:#fff}
+#figure{background:linear-gradient(#c9f3ed,#f4ffed);border-color:#91c8ba}
+.shortcut:first-child span{background:linear-gradient(#fffad7,#bfe581);box-shadow:inset 0 3px white,inset 0 -4px #7fb768,var(--shade)}
+.bioTabs,.mini .row{justify-content:center;gap:9px}
+.bioTabs button{padding:8px 12px}
+.album,.gameList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.album button{display:grid;padding:7px;background:#f1fbed}
+.album svg{width:100%;max-height:126px}
+.album span{padding:18px}
+#atlasFig{margin:12px auto;text-align:center}
+#atlasFig svg{width:100%;background:#def6f2;max-height:37vh;border-radius:18px}
+#atlasSwitch{justify-content:center;margin-bottom:12px}
+.gameList button{display:grid;grid-template-columns:60px 1fr;text-align:left;gap:4px 13px;box-shadow:0 3px #9fbdb3;background:#f1fbed}
+.gameList span{grid-row:1/4;font-size:42px;text-align:center}
+.gameList b{font-size:19px}.gameList small{font-size:14px}
+.mini{max-width:980px;text-align:center}
+.mini #desk{padding-top:18px}
+.mini h1{font-size:clamp(19px,2vw,28px);margin:12px 0 20px}
+.mini p{margin:15px 0 6px;min-height:30px;font-weight:bold}
+.zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:linear-gradient(#ceeee3,#e7f8fa);border-radius:20px;padding:16px 8px;min-height:320px}
+.zone svg{width:100%;max-height:38vh}
+.zone h2{font-size:clamp(18px,2.5vw,29px)}
+.wildGrid{display:grid;width:min(100%,570px);grid-template-columns:repeat(5,1fr);gap:10px}
+.wildGrid button{height:clamp(58px,10vh,104px);font-size:clamp(26px,4vw,44px);padding:0}
+.wildGrid .wrong{opacity:.4}
+.flipGrid{grid-template-columns:repeat(4,1fr);width:min(100%,710px)}
+.flipGrid button{height:clamp(90px,14vh,128px);font-size:clamp(16px,1.8vw,24px);padding:3px}
+.flipGrid .done:before{display:none}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ nav{gap:5vw}.gameList{grid-template-columns:1fr}.gameList button{padding:10px}
+ .album,.wildGrid{gap:5px}.album b{font-size:13px}.zone button{padding:8px}
+ .wildGrid button{padding:1px;height:66px}.flipGrid button{height:108px}
+ #tabs{gap:4px}#tabs button{font-size:14px;padding:8px}
+ .bioTabs{gap:4px}.bioTabs button{font-size:13px;padding:7px}
+}
+@media(max-height:540px) and (orientation:landscape){nav{gap:2vw}}
+@media(max-width:370px){nav{gap:4vw}.shortcut{font-size:13px}}
+#figure .animal{cursor:pointer}#figure .animal.tagged text{paint-order:stroke;stroke:#ffe824;stroke-width:6px;filter:drop-shadow(0 0 7px #ff7e13)}#figure .animal.tagged{outline:3px dashed #964c10;outline-offset:0px;border-radius:20%}

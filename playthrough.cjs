@@ -19,6 +19,13 @@ await p.route(root+'**',route=>{
 await p.goto(root)
 const origin='https://yuty2009.github.io/edu-game/'
 assert.equal(await p.locator('.starLink').getAttribute('href'),'https://github.com/yuty2009/edu-game')
+const downloads=p.locator('article .small')
+assert.equal(await downloads.count(),3)
+for(const a of await downloads.all()){
+ assert.equal(await a.getAttribute('href'),'https://github.com/yuty2009/edu-game')
+ assert.equal(await a.getAttribute('download'),null)
+ assert.equal(await a.getAttribute('target'),'_blank')
+}
 await p.tap('button.share')
 assert.equal(await p.locator('#link').getAttribute('href'),origin)
 await p.tap('.close')

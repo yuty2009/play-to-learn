@@ -1,32 +1,33 @@
 # 科学探险站
 
-**[打开游戏首页](https://yuty2009.github.io/edu-game/)**，或用手机扫描下方二维码。无需安装和登录。
+**[在线开始游戏](https://yuty2009.github.io/edu-game/)**
+
+用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 
 <img src="qr.png" alt="科学探险站首页二维码" width="205">
 
-| 游戏 | 适用年级 | 离线单文件 |
+## 选择学科，在线闯关
+
+| 游戏 | 适用年级 | 使用说明 |
 | --- | --- | --- |
-| [物理奇航 · 92 关](https://yuty2009.github.io/edu-game/physics/) | 八、九年级 | [下载物理奇航](https://github.com/yuty2009/edu-game/raw/refs/heads/main/物理奇航-单文件版.html) |
-| [化学奇境 · 47 关](https://yuty2009.github.io/edu-game/chemistry/) | 九年级 | [下载化学奇境](https://github.com/yuty2009/edu-game/raw/refs/heads/main/化学奇境-单文件版.html) |
-| [生命奇旅 · 72 关](https://yuty2009.github.io/edu-game/biology/) | 七、八年级 | [下载生命奇旅](https://github.com/yuty2009/edu-game/raw/refs/heads/main/生命奇旅-单文件版.html) |
+| [物理奇航 · 92 关](https://yuty2009.github.io/edu-game/physics/) | 八、九年级 | [使用说明](physics/使用说明.md) |
+| [化学奇境 · 47 关](https://yuty2009.github.io/edu-game/chemistry/) | 九年级 | [使用说明](chemistry/使用说明.md) |
+| [生命奇旅 · 72 关](https://yuty2009.github.io/edu-game/biology/) | 七、八年级 | [使用说明](biology/使用说明.md) |
 
 - 学生可以直接开始冒险，也可以按教材选关。老师可以在游戏地图右上角进入课堂模式。
-- 进度保存在当前浏览器中。换设备、换浏览器或切换到离线版前，请先在游戏日志中导出存档，再到新环境导入。
-- 教室网络不稳定时，提前下载离线单文件，用电脑浏览器打开。
+- 进度保存在当前浏览器中。换设备、换浏览器或清除网站数据前，请先在游戏日志中导出存档，再到新环境导入。
 
 ## 探险护照
 
 首次进入任一学科时，填写 1 至 10 个字的昵称，也可以点“换一个”随机生成。请使用代号，避免填写真实姓名。到游戏日志查看玩家 ID 或修改昵称，改名不会重置进度。共用同一浏览器配置的玩家会共用一份资料和存档，公用电脑请使用独立浏览器配置。
 
-三科网页版在同一浏览器、同一站点共用昵称和随机 UUID。GitHub Pages 和离线版由浏览器生成 ID。不同浏览器、清除网站数据或离线文件可能得到不同 ID。玩家 ID 仅作本机标识，无法用于登录或恢复进度。导出的学科存档不包含玩家资料。
-
-如需在自己的服务器签发 UUID，可启动 `node server/player-id.mjs`，将同源 POST /edu-game/player-id 反向代理到 http://127.0.0.1:8791/edu-game/player-id，并在生成网页版时设置环境变量 `EDU_PLAYER_IDS=server`。接口不接收昵称或进度，不建库。接口不可用时改由本机生成。默认发布不启用此接口。
+在同一浏览器里，三科共用一个昵称和由浏览器生成的随机 ID。换浏览器或清除网站数据后会生成新的 ID。玩家 ID 仅作本机标识，无法用于登录或恢复进度。导出的学科存档不包含玩家资料。
 
 ## 和同学一起玩
 
 在首页点“分享项目”可扫码或复制游戏大厅链接。点 Star 会前往 GitHub 仓库，可在那里登录并点亮 Star。
 
-点游戏地图上的星数可以切换项目分享和成绩分享。过关后、日志和满星证书中也可分享成绩。可以复制链接、保存带二维码的 PNG 成绩卡，支持系统分享的设备还能直接选择应用发送。离线版生成的链接指向在线游戏。
+点游戏地图上的星数可以切换项目分享和成绩分享。过关后、日志和满星证书中也可分享成绩。可以复制链接、保存带二维码的 PNG 成绩卡，支持系统分享的设备还能直接选择应用发送。好友扫码即可查看成绩并在线挑战。
 
 分享成绩默认带上昵称，取消勾选后新生成的链接、二维码和图片只展示该科的星数和满星关数。已发出的旧链接或图片不会随改名更新。打开链接后可和本机进度对照，不会导入存档。任何拿到链接的人都能查看和转发。昵称和数字均可手动修改，适合同学互相鼓励，请勿用作正式评分。
 
@@ -36,7 +37,11 @@
 
 ## 更新网页版
 
-站点由 GitHub Pages 从 main 分支根目录发布。更新根目录的单文件 HTML 后，用 Node.js 和支持 libwebp 的 FFmpeg 运行 `node publish.cjs`。检查三个游戏目录下生成的页面及资源，再一同提交并推送。首页关卡数、下载大小和二维码为静态内容，变动时请同步更新。
+在 `edu-game` 根目录工作。学科源码、素材和测试分别放在 `physics/`、`chemistry/`、`biology/`。各科的 `source.html` 指定脚本和样式的加载顺序。修改源文件后，运行 `node publish.cjs` 检查关卡、生成教材对照表并更新各科 `index.html`。也可用 `node publish.cjs physics` 只更新物理。
+
+替换 PNG 原图后，安装支持 libwebp 的 FFmpeg，运行 `node publish.cjs --images` 更新 WebP。日常修改题目、脚本和样式只需要 Node.js。将源文件和生成的页面一起提交，GitHub Pages 从 main 分支根目录发布。
+
+如需在自己的服务器签发 UUID，可启动 `node server/player-id.mjs`，将同源 POST /edu-game/player-id 反向代理到 http://127.0.0.1:8791/edu-game/player-id，并在生成网页版时设置环境变量 `EDU_PLAYER_IDS=server`。接口不接收昵称或进度，不建库。接口不可用时改由本机生成。默认发布不启用此接口。
 
 ## 检查通关流程
 
