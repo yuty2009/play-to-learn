@@ -27,20 +27,41 @@ async function checkShare(name,len){
  await p.tap('#sheet .shareScore')
  await p.waitForSelector('#sharing .report[src]')
  const expected=origin+name+'/#score='+len*3+'-'+len
- assert.equal(await p.inputValue('#sharing input'),expected)
+ const withName=expected+'&name='+encodeURIComponent('星空水獭')
+ assert.equal(await p.inputValue('#sharing input[type=text]'),withName)
+ await p.tap('.shareName input')
+ await p.waitForSelector('#sharing .report[src]')
+ assert.equal(await p.inputValue('#sharing input[type=text]'),expected)
  await ev(()=>document.querySelector('.report').decode())
  assert.equal(await ev(()=>document.querySelector('.report').naturalWidth),1000)
+ await p.tap('.shareName input')
+ await p.waitForSelector('#sharing .report[src]')
+ assert.equal(await p.inputValue('#sharing input[type=text]'),withName)
  await p.tap('#sharing header button')
  assert(await p.isVisible('#sheet[open]'))
  assert.equal(await ev(()=>localStorage.getItem(key)),snapshot)
 }
 
+let id
 // Move through the visible controls, matching quiz text against the authored key.
 // Model search tests whether each numerical task can be completed from the interface.
 for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]]){
  await size(375,812)
  await p.locator('.play').nth(ix).tap()
  await p.waitForSelector('.launch')
+ if(!ix){
+  await p.fill('#playerName','  ')
+  await p.tap('#passport [type=submit]')
+  assert(await p.innerText('#nameError'))
+  await p.fill('#playerName','星空水獭')
+  await p.tap('#passport [type=submit]')
+  await p.waitForSelector('#passport',{state:'detached'})
+ }
+ const user=await ev(()=>JSON.parse(localStorage.getItem('edu-game.player.v1')))
+ assert.equal(user.name,'星空水獭')
+ if(ix===0)id=user.id
+ assert(id&&id===user.id)
+ assert.equal(await p.locator('#passport').count(),0)
  assert.equal(await ev(()=>total()),0)
  await p.tap('.launch')
  const at=await ev(()=>lessons.length)
@@ -125,9 +146,15 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  await p.tap('nav button:last-child')
  await p.tap('.diplomaBtn')
  assert((await p.innerText('.diploma')).includes(String(len*3)))
+ assert((await p.innerText('.diploma')).includes('星空水獭'))
  await checkShare(name,len)
  await p.tap('#sheet header button')
  const before=await ev(()=>localStorage.getItem(key))
+ await p.goto(root+name+'/#score=3-1&name='+encodeURIComponent('好奇海豚'))
+ await p.waitForSelector('.report[src]')
+ assert.equal(await p.innerText('#shareHeading'),'好奇海豚的成绩单')
+ assert.equal(await ev(()=>player.name),'星空水獭')
+ await p.tap('#sharing header button')
  await p.goto(root+name+'/#score=3-1')
  await p.waitForSelector('#sharing .report[src]')
  assert((await p.locator('.report').getAttribute('alt')).includes('3 / '+len*3))

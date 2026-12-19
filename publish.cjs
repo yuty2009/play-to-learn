@@ -21,6 +21,7 @@ for(const [folder,title,pet] of [['physics','物理奇航','cat'],['chemistry','
  const stop=raw.indexOf('</script>',start)
  if(start<0||stop<0)throw Error('不能定位内嵌图片')
  const app=(raw.slice(0,start)+'<link rel="icon" href="guide.webp"><script>const '+pet+'URL="guide.webp"</script>'+raw.slice(stop+9))
+ .replace('</head>',process.env.EDU_PLAYER_IDS==='server'?'<meta name="server-player-id"></head>':'</head>')
  .replaceAll('var(--map-art)','url(map.webp)').replaceAll('var(--portrait-art)','url(portrait.webp)')
  .replace('<div class="logo">','<a href="../" aria-label="返回科学探险站" title="返回科学探险站" class="logo" style="text-decoration:none">')
  .replace(title+'</b></div>',title+'</b></a>')

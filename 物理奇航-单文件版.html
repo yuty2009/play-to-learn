@@ -458,6 +458,38 @@ summary{cursor:pointer;font-weight:800;padding-bottom:12px}
  .shareBody p{font-size:13px}
 }
 @media print{#sharing{display:none!important}}
+</style><style>#passport{width:min(436px,93vw);max-height:94dvh}
+#passport form{margin:0}
+.passportArt{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(112deg,var(--deep),var(--blue));color:white;padding:30px 6% 26px;border-bottom:var(--edge)}
+.passportArt::before{content:'';position:absolute;inset:0;background:radial-gradient(#ffffff28 1.5px,transparent 2px) 0 0/17px 17px;z-index:-1}
+.passportArt span{font-size:13px;font-weight:700;color:#ffdf81}
+.passportArt h2{margin:9px 0 0;font-size:clamp(23px,6.5vw,31px);letter-spacing:.03em}
+.passportArt img{position:absolute;right:1%;bottom:-12%;max-width:36%;height:107%;object-fit:contain;object-position:bottom}
+.passportForm{padding:21px 6% 19px}
+.passportForm label{display:block;font-size:17px;font-weight:900}
+.nameLine,.passportActions,.playerRow,.shareName{display:flex;align-items:center;gap:9px}
+.nameLine{margin:9px 0}
+#playerName{border:2px solid #90b8c7;background:white;border-radius:13px;padding:11px 10px;min-width:0;width:100%;font-size:16px}
+#playerName[aria-invalid]{border-color:#c84224}
+.rollName,.playerRow .rename{font-size:14px;padding:11px 10px;white-space:nowrap;gap:4px}
+.passportForm p,.passportForm small{font-size:13px;line-height:1.6;color:#495f72}
+#nameError:not(:empty){margin-top:7px;color:#a1341a}
+.passportActions{margin:20px 0 17px}
+.passportActions button{flex:auto}
+.passportForm small{display:block;text-align:center;font-size:12px}
+.playerRow{padding:12px;background:#e5f5f2;border-radius:14px;margin-bottom:15px}
+.playerRow div{min-width:0;flex:1}
+.playerRow small{display:block;overflow-wrap:anywhere;font:12px/1.5 monospace;color:#355b69;user-select:text}
+.playerRow b{overflow-wrap:anywhere}
+.guide .intro{min-width:0}
+.guide .intro b{max-width:15em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.shareName{justify-content:center;cursor:pointer;font-size:15px;margin:12px auto 3px;overflow-wrap:anywhere}
+.shareName input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--blue);padding:0}
+#sharing .shareName+p{margin:5px 0;font-size:13px}
+#sharing h2{overflow-wrap:anywhere}
+@media(max-width:760px),(max-aspect-ratio:9/10){.guide .intro b{max-width:100%}.guide .launch{flex:none}}
+@media(max-width:400px){.playerRow>svg{display:none}.playerRow{padding:9px}.nameLine{gap:6px}.rollName{padding:10px 7px}}
+@media(max-height:500px){.passportArt{padding-block:11px}.passportArt h2{font-size:22px;margin:3px 0}.passportForm{padding-block:10px}.passportActions{margin:9px 0 12px}}
 </style>
 </head>
 <body>
@@ -1170,6 +1202,7 @@ function home(){
  ${button(ic('play',22)+(teacher?'选择课程':all?'再玩一次':total()?'继续冒险':'开始冒险'),teacher?'catalog()':'start('+l.id+','+(all?0:stars(l))+')','gold launch')}</div>
  <nav>${[['book','教材目录','catalog()'],['game','探险乐园','arcade()'],['chest','航海日志','journal()']].map(([n,t,f])=>button('<span>'+ic(n,44)+'</span>'+t,f,'shortcut')).join('')}</nav></div>
  </div>`
+ player.refresh()
  if(!localOK)toast('当前浏览器限制了存储，进度仅在本次有效。')
 }
 function toggleTeacher(){
@@ -1213,7 +1246,7 @@ function notes(id,fromList=false){
 }
 function journal(){
  const n=lessons.filter(l=>stars(l)===3).length
- popup('航海日志',`<div class="stats"><b>${n} / 92 节满星</b><b>${total()} / 276 颗星</b><b>救援最高 ${state.record} 分</b></div>
+ popup('航海日志',`${player.journalRow()}<div class="stats"><b>${n} / 92 节满星</b><b>${total()} / 276 颗星</b><b>救援最高 ${state.record} 分</b></div>
  ${social.shareButton()}${n===lessons.length?button(ic('star',22)+'查看通关证书','diploma()','gold diplomaBtn'):''}<div class="ach">${islands.map(([s,,c,x,y,color,award],i)=>{
  const ls=part(i),f=total(ls),max=ls.length*3
  return button(`<div class="medal ${f===max?'':'locked'}" style="--tone:${color}">${ic(f===max?'star':'compass',38)}</div><b>${award}</b><span>${s} · ${f} / ${max} 星</span><progress value="${f}" max="${max}"></progress>`,'catalog('+i+')')
@@ -1347,7 +1380,7 @@ function diploma(){
  <h1>物理奇航 · 满星证书</h1>
  <p>已完成全部 ${lessons.length} 关，获得 ${total()} 颗星</p>
  <div class="badges">${islands.map(([s,,,,,color,name])=>'<b style="border-color:'+color+'">'+name+'<small>'+s+'</small></b>').join('')}</div>
- <p>探险者　________________　</p>
+ <p>探险者　${player.name}</p>
  <small>科学探险站　·　制证日期 ${now.toLocaleDateString('zh-CN')}</small>
  </section><div class="row">${button('返回日志','journal()')}${social.shareButton()}${button('打印或另存为 PDF','window.print()','gold')}</div>`,'big')
 }
@@ -3526,7 +3559,7 @@ const social=(()=>{
   c.fillStyle='#ffffff33';c.beginPath();c.arc(796,292,228,0,Math.PI*2);c.fill()
   c.beginPath();c.setLineDash([12,13]);c.strokeStyle='#ffffffab';c.lineWidth=4
   c.moveTo(0,312);c.bezierCurveTo(430,190,422,465,605,85);c.stroke();c.setLineDash([])
-  text('科学探险站   /   探险成绩单',56,80,34,'#ffffff')
+  text(s.name?'探险家  '+s.name:'科学探险站   /   探险成绩单',56,80,s.name&&[...s.name].length<=7?42:31,'#ffffff')
   text(title,48,191,92,'#fff7d5',900)
   text(s.full===max?'全图满星，挑战成功！':'这次，换你来挑战！',56,266,41,'#fff',700)
   star(544,134,39);star(940,70,27);star(495,46,17)
@@ -3550,7 +3583,7 @@ const social=(()=>{
   c.lineWidth=22;c.lineCap='round'
   function bar(ratio,color){if(!ratio)return;c.beginPath();c.moveTo(64,584);c.lineTo(64+526*ratio,584);c.strokeStyle=color;c.stroke()}
   bar(1,'#e5e7df');bar(s.points/(max*3),sky)
-  text('扫码查看成绩，一起闯关',51,691,38,ink)
+  text('科学探险站  ·  扫码一起闯关',51,691,36,ink)
   qr(c,url,652,392,328)
   if(version!==turn)return
   const img=get('.report'),save=get('.saveCard')
@@ -3560,10 +3593,11 @@ const social=(()=>{
  function open(personal=total()>0,friend=null){
   const turn=++version
   const s=friend||(personal&&!teacher?mine():null)
-  const url=s?game+'#score='+s.points+'-'+s.full:root
-  const heading=friend?'好友的成绩单':s?'分享成绩':'分享项目'
-  const result=s?title+' · '+s.points+' / '+max*3+' 颗星，'+s.full+' / '+max+' 关满星':''
-  const message=s?'我在《'+title+'》集齐了 '+s.points+' 颗星，已有 '+s.full+' 关满星。来挑战吧！':'一起玩物理奇航、化学奇境和生命奇旅！'
+  if(s&&!friend&&player.showName)s.name=player.name
+  const url=s?game+'#score='+s.points+'-'+s.full+(s.name?'&name='+encodeURIComponent(s.name):''):root
+  const heading=friend?(friend.name||'好友')+'的成绩单':s?'分享成绩':'分享项目'
+  const result=s?(s.name?s.name+' · ':'')+title+' · '+s.points+' / '+max*3+' 颗星，'+s.full+' / '+max+' 关满星':''
+  const message=s?(s.name||'我')+'在《'+title+'》集齐了 '+s.points+' 颗星，已有 '+s.full+' 关满星。来挑战吧！':'一起玩物理奇航、化学奇境和生命奇旅！'
   const data={title:s?title+' · 探险成绩单':'科学探险站',text:message,url}
   const native=typeof navigator.share==='function'
   box.innerHTML=`<header><h2 id="shareHeading">${heading}</h2>${iconBtn('close',"this.closest('dialog').close()",'关闭')}</header>
@@ -3572,7 +3606,8 @@ const social=(()=>{
   ${friend?`<p class="compare">我的进度　${total()} 颗星 · ${mine().full} 关满星</p>
   <p>好友分享的成绩不会改变你的存档。</p>
   <div class="shareActions"><button class="gold challenge">${view==='home'?(total()?'继续我的冒险':'我也来挑战'):'返回游戏'}</button></div>`:
-  `<p>${s?'只分享星数和满星关数，好友可扫码挑战。':'把链接发给同学，手机和电脑都能玩。'}</p>
+  `${s?'<label class="shareName"><input type="checkbox" '+(s.name?'checked':'')+'>带上昵称「'+player.name+'」</label>':''}
+  <p>${s?(s.name?'收到链接或图片的人都能看到昵称和成绩。':'只分享星数和满星关数。'):'把链接发给同学，手机和电脑都能玩。'}</p>
   <div class="shareActions">
   ${native?'<button class="gold sendLink">'+icon+'分享给好友</button>':''}
   <button class="copyLink ${native?'':'gold'}">复制${s?'成绩':'项目'}链接</button>
@@ -3587,11 +3622,16 @@ const social=(()=>{
   if(s)card(url,s,turn)
   else qr(get('canvas').getContext('2d'),url,0,0,410)
   if(friend){
-   get('.challenge').onclick=()=>{box.close();if(view==='home')$('.launch').click()}
+   get('.challenge').onclick=()=>{box.close();if(view==='home')player.challenge()}
    return
   }
-  const status=get('[role=status]'),field=get('input')
+  const status=get('[role=status]'),field=get('input[type=text]')
   field.value=url
+  if(s)get('.shareName input').onchange=e=>{
+   const top=box.scrollTop
+   player.showName=e.target.checked;open(true)
+   get('.shareName input').focus({preventScroll:true});box.scrollTop=top
+  }
   function manual(){
    field.hidden=false;field.focus();field.select();field.setSelectionRange(0,url.length)
    status.textContent='请长按链接，或按 Ctrl+C 复制。'
@@ -3613,18 +3653,140 @@ const social=(()=>{
  }
  function receive(){
   if(!location.hash.startsWith('#score='))return
-  const match=/^#score=(0|[1-9]\d{0,2})-(0|[1-9]\d{0,2})$/.exec(location.hash)
+  const match=/^#score=(0|[1-9]\d{0,2})-(0|[1-9]\d{0,2})(?:&name=([^&]{1,150}))?$/.exec(location.hash)
   try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
   const points=Number(match?.[1]),full=Number(match?.[2])
   // A non-full lesson can contribute at most two stars.
   if(!match||full>max||points<3*full||points>2*max+full){
    toast('成绩链接无效，请让好友重新分享。');return
   }
-  open(false,{points,full})
+  let name=''
+  try{const n=decodeURIComponent(match[3]||'');if(player.valid(n))name=n}catch{}
+  open(false,{points,full,name})
  }
  window.addEventListener('hashchange',receive)
  return {hud,shareButton,open,receive}
 })()
 
-</script><script>home();social.receive()</script>
+</script><script>
+// One browser profile for the three games, separate from exported game saves.
+const player=(()=>{
+ const storageKey='edu-game.player.v1'
+ const validID=id=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
+ const valid=name=>typeof name==='string'&&/^[\p{L}\p{N}][\p{L}\p{N}_-]{0,9}$/u.test(name)
+ function read(){
+  try{
+   const p=JSON.parse(localStorage.getItem(storageKey))
+   if(p&&validID(p.id)&&valid(p.name))return {id:p.id,name:p.name,showName:p.showName!==false}
+  }catch{}
+ }
+ let user=read(),playNext=false
+ function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(user));return true}catch{return false}
+ }
+ async function createID(){
+  // Only self-hosted builds opt into the stateless ID issuer.
+  if(document.querySelector('meta[name="server-player-id"]')){
+   try{
+    const r=await fetch('../player-id',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(4000)})
+    if(r.ok){const {id}=await r.json();if(validID(id))return id}
+   }catch{}
+  }
+  if(crypto.randomUUID)return crypto.randomUUID()
+  const bytes=crypto.getRandomValues(new Uint8Array(16))
+  bytes[6]=bytes[6]&15|64;bytes[8]=bytes[8]&63|128
+  return [...bytes].map((b,i)=>([4,6,8,10].includes(i)?'-':'')+b.toString(16).padStart(2,'0')).join('')
+ }
+ function refresh(){
+  const greeting=document.querySelector('.intro b')
+  if(!user||teacher)return
+  if(greeting&&total()<lessons.length*3){
+   greeting.textContent=[...user.name].length>6?user.name:total()?'欢迎回来，'+user.name+'！':user.name+'，出发吧！'
+   greeting.title=greeting.textContent
+  }
+  const n=document.querySelector('.playerName')
+  if(n)n.textContent=user.name
+ }
+ function journalRow(){
+  if(teacher||!user)return ''
+  return `<div class="playerRow">${ic('compass',34)}<div><b class="playerName">${user.name}</b><small>玩家 ID　${user.id}</small></div>${button('改昵称','player.edit()','rename')}</div>`
+ }
+ function edit(){
+  const first=!user
+  const box=document.createElement('dialog')
+  box.id='passport'
+  box.setAttribute('aria-labelledby','playerHeading')
+  box.innerHTML=`<form novalidate>
+   <div class="passportArt"><span>科学探险站　/　探险护照</span>
+    <h2 id="playerHeading">${first?'怎么称呼你？':'换个昵称'}</h2><img alt="">
+   </div>
+   <div class="passportForm">
+    <label for="playerName">你的探险昵称</label>
+    <div class="nameLine"><input id="playerName" type="text" autocomplete="off" placeholder="例如 小小星航员" aria-describedby="nameHelp nameError" required>
+    <button type="button" class="rollName">${ic('refresh',18)}换一个</button></div>
+    <p id="nameHelp">1 至 10 个字，建议用代号，别填真实姓名。</p>
+    <p id="nameError" role="alert"></p>
+    <div class="passportActions">${first?'':'<button type="button" class="cancelName">取消</button>'}<button type="submit" class="gold">${first?'领取探险护照':'保存昵称'}${ic('next',20)}</button></div>
+    <small>${first?'昵称和进度保存在本机。分享成绩时可隐藏昵称。':'改名后，玩家 ID 和游戏进度不变。'}</small>
+   </div></form>`
+  const form=box.querySelector('form'),field=box.querySelector('input'),error=box.querySelector('#nameError')
+  box.querySelector('img').src=document.querySelector('.guide img,.tutor img')?.src||''
+  field.value=user?.name||''
+  box.addEventListener('cancel',e=>{if(first)e.preventDefault()})
+  box.addEventListener('close',()=>box.remove(),{once:true})
+  box.querySelector('.cancelName')?.addEventListener('click',()=>box.close())
+  field.oninput=()=>{error.textContent='';field.removeAttribute('aria-invalid')}
+  box.querySelector('.rollName').onclick=()=>{
+   const pick=a=>a[Math.floor(Math.random()*a.length)]
+   let n
+   do{n=pick(['星际','闪电','彩虹','追风','月光','好奇','极光','奇妙'])+pick(['水獭','海豚','小鹿','雪狐','船长','飞鱼','熊猫','松鼠'])}while(n===field.value)
+   field.value=n;field.oninput()
+  }
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   const submit=form.querySelector('[type=submit]')
+   if(submit.disabled)return
+   const name=field.value.trim().normalize('NFC')
+   if(!valid(name)){
+    error.textContent='请用 1 至 10 个汉字、字母或数字，可在首字后加入 - 或 _。'
+    field.setAttribute('aria-invalid','true');field.focus();return
+   }
+   submit.disabled=true
+   try{
+    const saved=read()||user
+    const id=saved?.id||await createID()
+    user={id:read()?.id||id,name,showName:saved?.showName!==false}
+    const ok=persist()
+    box.close();refresh()
+    if(playNext){playNext=false;document.querySelector('.launch')?.click()}
+    if(!ok)toast('浏览器限制了存储，本次昵称只在当前页面有效。')
+   }catch{
+    submit.disabled=false
+    error.textContent='无法创建玩家 ID，请用最新版浏览器重试。'
+   }
+  }
+  document.body.append(box)
+  box.showModal()
+  if(matchMedia('(pointer:fine)').matches)field.focus()
+ }
+ function sync(){
+  const saved=read()
+  if(!saved)return
+  const wasNew=!user
+  user=saved;refresh()
+  if(wasNew)document.getElementById('passport')?.close()
+ }
+ window.addEventListener('storage',e=>{if(e.key===storageKey)sync()})
+ window.addEventListener('pageshow',sync)
+ return {
+  valid,edit,refresh,journalRow,
+  get name(){return user?.name||''},
+  get showName(){return !!user?.showName},
+  set showName(value){if(user){user.showName=value;persist()}},
+  welcome(){if(!user)edit()},
+  challenge(){if(user)document.querySelector('.launch')?.click();else playNext=true}
+ }
+})()
+
+</script><script>home();player.welcome();social.receive()</script>
 </body></html>
