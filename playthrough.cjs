@@ -17,6 +17,23 @@ await p.route(root+'**',route=>{
  return route.fulfill({path:baseDir+pathname+(!pathname||pathname.endsWith('/')?'index.html':'')})
 })
 await p.goto(root)
+const origin='https://yuty2009.github.io/edu-game/'
+assert.equal(await p.locator('.starLink').getAttribute('href'),'https://github.com/yuty2009/edu-game')
+await p.tap('button.share')
+assert.equal(await p.locator('#link').getAttribute('href'),origin)
+await p.tap('.close')
+async function checkShare(name,len){
+ const snapshot=await ev(()=>localStorage.getItem(key))
+ await p.tap('#sheet .shareScore')
+ await p.waitForSelector('#sharing .report[src]')
+ const expected=origin+name+'/#score='+len*3+'-'+len
+ assert.equal(await p.inputValue('#sharing input'),expected)
+ await ev(()=>document.querySelector('.report').decode())
+ assert.equal(await ev(()=>document.querySelector('.report').naturalWidth),1000)
+ await p.tap('#sharing header button')
+ assert(await p.isVisible('#sheet[open]'))
+ assert.equal(await ev(()=>localStorage.getItem(key)),snapshot)
+}
 
 // Move through the visible controls, matching quiz text against the authored key.
 // Model search tests whether each numerical task can be completed from the interface.
@@ -101,13 +118,21 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  if(s.heading.includes('勋章'))markers.push(s.code)
  }
  console.log(name,JSON.stringify(stats),markers,await p.innerText('dialog h2'))
-  await p.reload()
+ await checkShare(name,len)
+ await p.reload()
  assert.equal(await ev(()=>total()),3*len)
  assert.deepEqual(stats.issues,[])
  await p.tap('nav button:last-child')
  await p.tap('.diplomaBtn')
  assert((await p.innerText('.diploma')).includes(String(len*3)))
- await p.tap('dialog header button')
+ await checkShare(name,len)
+ await p.tap('#sheet header button')
+ const before=await ev(()=>localStorage.getItem(key))
+ await p.goto(root+name+'/#score=3-1')
+ await p.waitForSelector('#sharing .report[src]')
+ assert((await p.locator('.report').getAttribute('alt')).includes('3 / '+len*3))
+ assert.equal(await ev(()=>localStorage.getItem(key)),before)
+ await p.tap('#sharing header button')
  await p.tap('a.logo');await p.waitForSelector('.games')
 }
 assert.deepEqual(errors,[]);console.log('all passed')
