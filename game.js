@@ -6,6 +6,7 @@ const projectLink=localHub?'<a href="../index.html">返回学游记 →</a>':'<a
 const brand=$('.brand')
 if(localHub){
  brand.href='../index.html'
+ $('.nextProject').href=location.protocol==='file:'?'../science-isles/index.html':'../science-isles/'
  brand.title='返回学游记'
 }else{
  brand.onclick=e=>{e.preventDefault();library()}

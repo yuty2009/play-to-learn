@@ -2,6 +2,8 @@
 
 [**在线开始探索**](https://yuty2009.github.io/chrono-atlas/)　·　[历史长河](https://yuty2009.github.io/chrono-atlas/history/)　·　[地理探险](https://yuty2009.github.io/chrono-atlas/geography/)
 
+想挑战物理、化学和生物？前往 [科学探险站 · Science Isles](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
+
 学游记的历史与地理子项目。玩家根据线索在地图上寻找地点，串起一段历史或一组地理现象，最后用找到的证据回答问题。首页先展示“驼铃越过河西”，时间轴的任一关都可直接进入。
 
 当前内容是初中阶段的主题选编，包含 64 关、187 次地点判断、64 道推理题和 34 组中外对照。还没有按教材版次逐节核对覆盖范围。
