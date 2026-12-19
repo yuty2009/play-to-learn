@@ -1,0 +1,1563 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a567c"><title>化学奇境 · 云岛实验室</title>
+<link rel="icon" href="guide.webp"><script>const foxURL="guide.webp"</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#133653;--deep:#103853;--blue:#1269ac;--paper:#fffcf1;--edge:3px solid var(--ink);--shade:0 4px 0 #102f4f,0 7px 12px #06385c44;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;font-weight:600;background:#087db7}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{appearance:none;cursor:pointer;touch-action:manipulation;display:inline-flex;justify-content:center;align-items:center;gap:7px;background:#fffef8;border:2px solid #bbd5db;border-radius:15px;padding:10px 16px;font-weight:800;line-height:1.35;transition:transform .13s,filter .13s,background .13s}
+button:focus-visible,input:focus-visible{outline:4px solid #f29a21;outline-offset:3px}
+button:disabled{cursor:default}
+button:hover:enabled{filter:brightness(1.045);transform:translateY(-2px)}
+button:active:enabled{transform:translateY(2px)}
+button svg{flex:none}
+h1{font-size:clamp(24px,2.3vw,36px);letter-spacing:.02em;margin:.4em 0}
+h2{font-size:1.38em;letter-spacing:.03em}
+p{line-height:1.8;font-weight:500}
+small{font-size:.78em}
+.row,.hud,.tools,.logo,.dock,.guide,nav,.coins,.place,.iscore,.filter,.actions,.control,.range,.picks,.course,.starrow,.eyebrow{display:flex;align-items:center}
+.row{gap:12px;flex-wrap:wrap}
+.round,.paper,.teacherBtn,.coins{color:var(--ink);background:linear-gradient(#fff,#fff7dd);border:var(--edge);border-radius:40px;box-shadow:inset 0 -3px #efdcbc,var(--shade);font-size:17px;padding:0 18px;height:48px;white-space:nowrap;flex-shrink:0}
+.round{width:48px;padding:0}
+.gold{border:var(--edge);color:#512c13;background:linear-gradient(#ffe474,#ffb521 75%);box-shadow:inset 0 3px #fff6a6,inset 0 -4px #ef8915,0 4px 0 #16334a,0 7px 9px #11345530;font-weight:900;text-shadow:0 1px #ffe9a9;padding:12px 22px}
+.ocean{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:560px;user-select:none}
+.atlas,.sea{position:absolute;inset:0}
+.sea{background:linear-gradient(0deg,#00417766,transparent 23%),url(map.webp) center / 100% 100% no-repeat}
+.hud{position:absolute;top:clamp(12px,2.5vh,36px);left:3%;right:3%;justify-content:space-between;gap:15px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.tools{gap:12px}
+.coins{background:#123c5ce8;color:white;border-color:#fff5d3;box-shadow:0 3px 0 #0d3659;padding:0 18px 0 9px;gap:7px;font-size:21px;font-weight:900;margin-right:5px}
+.coins small{color:#c3efff;font-size:15px}
+.logo{gap:7px;transform:rotate(-4deg);filter:drop-shadow(0 3px 0 #14344b) drop-shadow(0 4px 5px #113b5466)}
+.logo b{position:relative;font-size:clamp(33px,3.25vw,62px);font-family:"Microsoft YaHei",sans-serif;letter-spacing:.04em;font-weight:1000;line-height:1.2;color:#fff7d6;transform:skew(-8deg);-webkit-text-stroke:1px #fff9d6;white-space:nowrap}
+.logo b:before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:10px #103753}
+.logo svg{width:clamp(47px,4.4vw,80px);height:auto;transform:rotate(-10deg)}
+.island{position:absolute;top:var(--y);left:var(--x);translate:-50% -25%;flex-direction:column;padding:0;gap:0;background:none;border:0;isolation:isolate;filter:drop-shadow(0 5px 4px #04284766);font-size:clamp(18px,1.52vw,32px)}
+.island:before{content:"";width:19vw;height:21vh;bottom:70%;position:absolute;border-radius:100%}
+.island:hover:enabled{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 0 9px #fff4ae)}
+.place{border:var(--edge);box-shadow:inset 0 3px white,inset 0 -4px #ecd7ae,0 2px #11375a;border-radius:40px;padding:.33em 1em .36em .38em;gap:.45em;background:linear-gradient(#fffef4,#fff3cf);min-width:7.4em;white-space:nowrap;letter-spacing:.04em}
+.place i,.quiz i{display:grid;place-items:center;width:1.55em;height:1.55em;color:white;background:var(--tone);border-radius:50%;border:2px solid #11355338;box-shadow:inset 0 2px #ffffff50;font:900 .88em Arial,sans-serif;text-shadow:0 1px 1px #112c4d99}
+.iscore{background:#103452f7;color:white;font:bold .74em Arial,sans-serif;gap:5px;padding:6px 16px 5px;border-radius:0 0 19px 19px;margin-top:-4px;z-index:-1;min-width:5.8em;justify-content:center}
+.iscore small{font-size:.9em;color:#c0e7fc}
+.active .place{background:linear-gradient(#ffe676,#ffb827);box-shadow:inset 0 3px #fff7bc,inset 0 -4px #ef8915,0 2px #11375a}
+.active:after{content:"";position:absolute;bottom:calc(100% + 14px);width:24px;height:24px;transform:rotate(45deg);background:#ffcf2e;border:4px solid var(--ink);border-radius:5px;clip-path:polygon(0 100%,100% 0,100% 100%);animation:bob 1.3s ease-in-out infinite;box-shadow:inset -3px -3px #ffeb88}
+@keyframes bob{50%{translate:0 -7px}}
+.dock{position:absolute;left:4%;right:4%;bottom:4%;justify-content:space-between;gap:22px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.guide{position:relative;min-height:clamp(80px,10.8vh,119px);border:var(--edge);border-radius:26px;background:linear-gradient(105deg,#fff1bd,#fffefa 55%,#fffae2);box-shadow:inset 0 -5px #f1d6a1,var(--shade);gap:clamp(15px,2.2vw,45px);padding:10px 15px 12px clamp(107px,10vw,200px);margin-left:1vw}
+.guide img{width:clamp(128px,11.4vw,222px);position:absolute;bottom:0;left:-2vw;filter:drop-shadow(1px 2px 0 #5b3014)}
+.intro{display:grid;gap:.32em;font-size:clamp(16px,1.33vw,26px)}
+.intro b{font-weight:900}
+.intro span{font-size:.79em;color:#45637c;max-width:23vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.launch{font-size:clamp(18px,1.45vw,28px);border-radius:19px;min-height:2.85em;white-space:nowrap;padding:10px 1.18em;letter-spacing:.025em}
+nav{gap:clamp(16px,2.3vw,55px)}
+.shortcut{flex-direction:column;background:none;border:0;padding:0;color:white;text-shadow:0 2px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink),0 3px 4px #082e4e;font-size:clamp(15px,1.15vw,22px);gap:8px}
+.shortcut span{display:grid;place-items:center;background:linear-gradient(155deg,#fffcee,#ffda80);border:var(--edge);width:clamp(58px,4.8vw,88px);aspect-ratio:1;border-radius:30%;box-shadow:inset 0 3px white,inset 0 -4px #e9aa52,var(--shade)}
+.shortcut span svg{width:75%;height:auto;transform:rotate(-7deg)}
+.shortcut:nth-child(2) span{background:linear-gradient(#edfffa,#85eedc);box-shadow:inset 0 3px white,inset 0 -4px #3ab5b1,var(--shade)}
+.shortcut:nth-child(3) span{background:linear-gradient(#fff9ea,#ffbb83);box-shadow:inset 0 3px white,inset 0 -4px #ec9350,var(--shade)}
+dialog{width:min(670px,94vw);max-height:90dvh;color:var(--ink);background:var(--paper);border:var(--edge);border-radius:27px;box-shadow:0 7px #0c334e,0 23px 80px #00223955;padding:0;overscroll-behavior:contain}
+dialog[open]{animation:rise .2s ease-out}
+@keyframes rise{from{opacity:.5;transform:translateY(10px)}}
+dialog.big{width:min(890px,95vw)}
+dialog::backdrop{background:#042c49a3;backdrop-filter:blur(5px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;padding:14px 23px;background:#ffda72;border-bottom:var(--edge);position:sticky;top:0;z-index:3}
+dialog .round,.actions .round{height:38px;width:38px;box-shadow:none;border-width:2px}
+.sheetBody{padding:22px 26px 28px}
+.sheetBody p{margin-bottom:18px}
+.sheetBody h3{margin:13px 0 8px}
+.filter{gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+#tabs{display:flex;gap:6px}
+#tabs button{padding:9px 14px}
+.on,button.on{background:#1765a2;border-color:#16486d;color:#fff}
+#search{padding:10px 14px;border-radius:15px;border:2px solid #bbd5db;background:white;width:min(280px,100%)}
+#list{overflow:auto;max-height:54dvh;scrollbar-width:thin;padding:0 8px 6px 0}
+#list h3{font-size:16px;color:#176090;margin:15px 0 8px}
+.course{margin:5px 0;gap:7px}
+.courseBtn{justify-content:flex-start;flex:1;text-align:left;min-height:50px}
+.courseBtn span:nth-child(2){flex:1}
+.courseBtn small,.banner{color:#12675c;background:#d4f6e6;padding:3px 8px;margin-left:8px;border-radius:10px;white-space:nowrap}
+.banner{white-space:normal;padding:10px 14px;margin:0 0 15px;font-size:.94em;line-height:1.6}
+.course .round{border-color:#bdd0cc}
+em{font-style:normal;color:#33708b;min-width:40px;font-size:.93em}
+.starrow span{display:flex}
+.empty{filter:grayscale(1);opacity:.32}
+.subnote{position:absolute;inset:0;z-index:5;background:var(--paper);padding:30px;overflow:auto}
+.subnote p,.note{font-size:1.15em;line-height:2;margin:20px 0}
+.stats,.ach{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:10px;margin-bottom:20px}
+.ach button{flex-direction:column;padding:12px 5px}
+.ach button span{font-weight:500;font-size:.85em}
+progress{width:80%;height:9px;accent-color:#149675}
+.medal{border-radius:50%;background:var(--tone);padding:6px;display:flex}
+.locked{filter:grayscale(1);opacity:.5}
+#toast{position:fixed;z-index:30;pointer-events:none;color:white;background:#123552f4;border-radius:18px;padding:15px 24px;bottom:9vh;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+.playing{background:linear-gradient(#07587f8f,#03486ac9),url(map.webp) center/cover fixed}
+.board{width:min(1280px,94%);margin:auto;padding:clamp(12px,2.7vh,32px) 0 35px}
+.top{margin-bottom:22px;flex-wrap:nowrap}
+.trail{flex:auto;text-align:center;font-size:clamp(17px,1.55vw,26px);color:white;text-shadow:0 2px 3px #102f46}
+#earned{padding:7px 13px;background:#133650d9;border-radius:30px}
+#earned .empty{opacity:.55}
+.classBar{background:#123653f0;color:white;justify-content:center;padding:10px;border-radius:18px;margin-bottom:12px}
+.classBar button{color:var(--ink);padding:6px 14px}
+.classBar .team{background:#ffd6be}
+.classBar .team+.team{background:#beecff}
+.classBar .round{width:36px;height:36px;box-shadow:none}
+#desk{position:relative;background:var(--paper);border:var(--edge);border-radius:28px;box-shadow:var(--shade);padding:0 2.4% 20px;animation:rise .25s}
+.steps{display:flex;margin:0 auto 1.8%;width:76%;background:#e8e9dd;border-radius:0 0 20px 20px;overflow:hidden}
+.steps button{flex:1;background:none;padding:13px 0;border:none;border-radius:0;color:#536778}
+.steps button.on{background:#13689d;color:white}
+.lessonBody{display:grid;grid-template-columns:36% minmax(0,1fr);gap:3%;align-items:stretch}
+.mission{display:flex;flex-direction:column;padding:10px 0}
+.eyebrow{gap:6px;font-size:.94em;color:#206095}
+.goal{font-size:clamp(18px,1.44vw,24px);font-weight:700;line-height:1.72;margin-bottom:22px}
+.tutor{margin-top:auto;display:flex;align-items:flex-end}
+.tutor img{width:25%;margin-right:-3%;z-index:1}
+#feedback{background:#dfefef;border-radius:21px 21px 21px 0;padding:14px 17px 14px 6%;font-size:1em;line-height:1.68}
+#feedback.good,button.done{background:#d1f5df;color:#08674f;border-color:#39ae83}
+#feedback.oops,button.wrong{background:#ffe3cc;color:#993a15;border-color:#ee9057}
+.activity{min-width:0;align-content:center}
+#figure{background:linear-gradient(#c2ebfe,#f6ffff);border:2px solid #9bc6db;border-radius:20px 20px 0 0;overflow:hidden}
+#figure svg{display:block;width:100%;max-height:36vh;min-height:180px;margin:auto}
+#read{font-size:1.06em;text-align:center;background:#174569;border-radius:0 0 16px 16px;color:white;padding:10px}
+.control{margin-top:10px;gap:10px;font-size:.97em}
+.control b{width:22%;min-width:82px}
+.range,.picks{flex:1;gap:7px}
+.picks button{flex:auto;padding:8px 10px;font-size:.96em}
+.range button{padding:4px;min-width:36px;min-height:36px;border-radius:12px}
+input[type=range]{min-width:35px;flex:1;width:100%;accent-color:#087db5;height:30px;margin:0;cursor:pointer}
+output{width:105px;text-align:right;color:#116590;font-variant-numeric:tabular-nums}
+.actions{border-top:2px dashed #c5d4cb;margin-top:1.8%;padding-top:17px;gap:9px}
+.actions .gold{min-width:160px;font-size:1.12em}
+.stretch{flex:auto}
+.pairs,.choices,.order{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pairs>div,.quiz{display:grid;grid-auto-rows:1fr;gap:13px}
+.pairs button,.order button,.choices button{font-size:1.04em;min-height:62px;width:100%}
+.done:before{content:'✓';font-weight:bold}
+.choices{margin-top:24px}
+.choices .done{opacity:.4}
+.slot{border-style:dashed;background:#eeeade}
+.quiz{min-height:350px;align-content:center;padding:18px 0;gap:18px}
+.quiz button{justify-content:flex-start;text-align:left;font-size:1.16em;gap:15px;padding:20px}
+.quiz i{background:#2278a6;font-size:1em;flex-shrink:0;width:2em;height:2em}
+.quiz .on i{background:#fff;color:var(--ink)}
+.finish{text-align:center}
+.finish img{width:130px;display:block;margin:auto}
+.finish .starrow{justify-content:center}
+.finish svg{width:44px;height:44px}
+.finish p{text-align:left}
+.scroll{overflow:auto}
+table{border-collapse:collapse;margin:12px 0 25px;width:100%}
+td{border:2px solid #bed6d6;padding:12px}
+tr:first-child{background:#d3f3f2}
+.teaching .board{width:96%;max-width:1580px}
+.teaching #desk,.teaching dialog{font-size:clamp(17px,1.45vw,27px)}
+.teaching .goal{font-size:1.18em}
+.teaching .tutor img{width:18%}
+.rescue{max-width:1090px}
+.flightInfo{justify-content:space-evenly;padding:14px 0;gap:7px;font-size:clamp(14px,1.4vw,23px)}
+#flightSky{border-radius:20px;border:2px solid #688ea0;display:block;margin:auto;width:100%;max-height:62vh;background:#c8efff}
+.flightActions{margin-top:15px}
+#message{flex:1;min-width:220px;line-height:1.65}
+.fly{min-width:120px}
+@media(max-width:700px){.flightInfo strong{width:46%;text-align:center}.flightActions{justify-content:center;gap:7px}#message{flex-basis:100%}.flightActions button{padding:10px}.fly{min-width:90px}}
+.spark{position:absolute;left:72%;top:50%;pointer-events:none}
+.spark i{position:absolute;animation:spark .9s both}
+@keyframes spark{0%{transform:rotate(calc(45deg * var(--i))) translateY(0)}100%{opacity:0;transform:rotate(calc(45deg * var(--i))) translateY(-170px)}}
+</style><style>@media(max-width:1060px){
+ .dock{left:3%;right:3%}.guide{gap:12px;padding-left:95px}.guide img{width:111px}.launch{padding:8px 12px}
+ .intro{font-size:15px}.intro span{max-width:21vw}.shortcut{font-size:14px}.shortcut span{width:55px}
+ .tools,.top{gap:8px}.hud .round,.teacherBtn,.coins,.top .round,.paper{height:42px;font-size:15px;padding:0 12px}
+ .hud .round,.top .round{width:42px;padding:0}.coins{gap:4px}.coins svg{width:25px}
+ .lessonBody{grid-template-columns:34% minmax(0,1fr)}.control{gap:6px}.range{gap:5px}.range output{width:86px}
+ .tutor img{width:22%}.goal{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-height:825px) and (min-width:761px){
+ .guide{min-height:70px;padding-block:7px 9px}.guide img{width:min(15vh,125px)}.guide{padding-left:min(14vh,112px)}
+ .shortcut span{width:54px}.shortcut{gap:6px}.dock{bottom:3%}
+ .board{padding:10px 0}.top{margin-bottom:13px}.steps button{padding:8px}.steps{margin-bottom:12px}
+ .classBar{padding:5px}.mission{padding:0}.actions{margin-top:12px;padding-top:12px}
+ .teaching #figure svg{max-height:31vh}.teaching #read{padding:5px}.teaching .control{margin-top:6px}
+ .quiz{min-height:270px}.quiz button{padding:13px}.classBar{margin-bottom:8px}
+ .teaching #desk{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-width:850px){
+ .intro{display:none}.guide{margin-left:12px}.top .paper{font-size:14px}
+ .place{font-size:16px}.iscore{font-size:13px}.actions{gap:6px}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ .ocean{height:100dvh;min-height:635px;background:#0879ad}
+ .hud{top:12px;left:4%;right:4%;align-items:center;gap:7px}
+ .logo{gap:3px}.logo b{font-size:clamp(23px,5vw,32px)}.logo svg{width:36px}
+ .logo b:before{-webkit-text-stroke:7px #123651}
+ .hud .round,.teacherBtn,.coins{height:37px;font-size:14px;border-width:2px}.hud .round{width:37px}.tools{gap:6px}
+ .coins{position:absolute;top:48px;left:0;padding:0 12px 0 6px}.coins small{font-size:12px}.teacherBtn{padding:0 10px;gap:4px}
+ .tools .round:last-child{display:none}
+ .atlas{height:65%;top:3%;width:100%;overflow:hidden}
+ .sea{background:linear-gradient(#3baff700 70%,#0879ad),url(map.webp) center/100% 100% no-repeat}
+ .island{font-size:14px;top:calc(var(--y) + 3%)}.place{font-size:14px;padding:.28em .58em .34em .27em;gap:.25em;min-width:6.2em;border-width:2px}
+ .place i{font-size:.82em}.iscore{font-size:11px;padding:6px 8px 3px;gap:3px}.iscore svg{width:14px;height:14px}
+ .island:before{height:12vh}
+ .active:after{width:16px;height:16px;bottom:calc(100% + 8px)}
+ .dock{bottom:4%;flex-direction:column;left:3%;right:3%;gap:clamp(18px,3vh,40px)}
+ .guide{gap:4px;justify-content:space-between;width:min(96%,480px);padding:10px 8px 12px min(22vw,102px);border-radius:21px;margin:0}
+ .guide img{width:min(23vw,105px);left:-4%}
+ .intro{display:grid;font-size:14px}.intro span{max-width:34vw;font-size:12px}.launch{font-size:15px;gap:2px;padding:7px 9px;border-radius:14px}.launch svg{width:15px}
+ nav{gap:12vw}.shortcut span{width:52px}
+ .board{width:95%;padding:10px 0 22px}
+ .top{flex-wrap:wrap;margin-bottom:10px;gap:7px}
+ .trail{order:5;flex-basis:100%;padding-top:4px;font-size:16px}
+ .top .round,.top .paper,.top .gold{height:37px;padding:5px 10px;font-size:14px;border-width:2px}
+ .top .round{width:37px}.top .round:last-child{display:none}
+ #earned,.top .gold{margin-left:auto}
+ .starrow svg{width:20px;height:20px}
+ .lessonBody{display:flex;flex-direction:column;gap:12px}
+ .steps{width:100%;margin-bottom:8px}.steps button{font-size:14px;padding:10px 0}
+ .mission{padding:0}.mission h1{font-size:22px;margin:3px 0 6px}
+ .eyebrow{display:none}
+ .goal,.teaching .goal{font-size:16px;line-height:1.6;margin-bottom:8px}
+ .tutor img{width:47px!important}.tutor #feedback{font-size:14px;padding:9px 13px 9px 19px;line-height:1.5}
+ #desk{padding:0 12px 15px;border-radius:20px}
+ #figure svg{max-height:30vh;min-height:unset}
+ #read{font-size:14px;padding:8px}
+ .range output{font-size:13px;width:76px}.control{font-size:14px;flex-wrap:wrap}
+ .control b{min-width:58px}.range button{min-width:30px;min-height:34px}
+ .picks{gap:4px}.picks button{padding:8px 4px}
+ .actions{margin-top:12px;padding-top:10px;flex-wrap:wrap}.actions button,.actions .gold{font-size:14px;min-width:auto;padding:9px}
+ .quiz{padding:4px 0;min-height:225px;gap:10px}.quiz button,.pairs button,.choices button,.order button{font-size:16px;padding:11px;min-height:49px}
+ .classBar{gap:6px;padding:8px;font-size:14px}.classBar button{padding:6px}.classBar b{display:none}
+ .sheetBody{padding:13px 12px 18px}dialog header{padding:9px 15px}h2{font-size:1.15em}
+ #list{max-height:48dvh}.course{gap:4px}.courseBtn{padding:9px 6px;font-size:14px;gap:3px}em{min-width:30px}
+ .courseBtn small{margin-left:3px;padding:2px 4px}.courseBtn svg{width:16px}
+ .sheetBody .row{gap:8px}.sheetBody button{font-size:14px;padding:10px}
+ .sheetBody #tabs button{padding:8px 10px}#search{width:100%}.stats,.ach{gap:5px;font-size:14px}
+}
+@media(max-aspect-ratio: 9/13) {
+ .ocean{background:linear-gradient(#40affc,#0789c5 20%,#007dae 61%,#025583)}
+ .atlas{top:9%;height:54%;overflow:visible}
+ .sea{mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+ .dock{bottom:6%}
+}
+@media(max-width:370px){
+ .guide{padding-left:5%;justify-content:space-around}.guide img{display:none}
+ .place{font-size:13px}.hud{left:2%;right:2%}.teacherBtn svg{display:none}.intro{font-size:13px}
+ .intro span{max-width:40vw}.control b{font-size:12px}.range output{width:65px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .ocean{height:100dvh;min-height:350px}
+ .atlas{top:0;height:100%}.sea{background:url(map.webp) center/100% 100%}
+ .island{top:var(--y)}.place{font-size:13px}.iscore{display:none}
+ .hud{top:6px}.hud .round,.teacherBtn,.coins{height:33px;font-size:13px}.coins{position:static}
+ .intro{display:none}.guide,.launch{min-height:0;width:auto}.guide{padding:4px 7px 6px 55px;margin-left:12px}.guide img{width:68px;left:-16px}
+ .launch{font-size:14px;padding:5px 10px}.dock{flex-direction:row;bottom:3%;gap:0}
+ nav{gap:18px}.shortcut{font-size:12px;gap:5px}.shortcut span{width:37px}
+ .logo b{font-size:22px}.logo svg{width:34px}
+}
+@media(max-aspect-ratio: 9/10) and (min-height:541px){
+ .atlas{top:0;height:100%;overflow:hidden}
+ .sea{background:linear-gradient(0deg,#00508c88,transparent 24%),url(portrait.webp) center/100% 100% no-repeat;mask-image:none}
+ .island{left:25%;top:27.5%;font-size:clamp(14px,2.35vw,20px)}
+ .island:nth-of-type(even){left:75%}
+ .island:nth-of-type(3),.island:nth-of-type(4){top:48%}
+ .island:nth-of-type(5),.island:nth-of-type(6){top:68%}
+ .island:before{width:36vw;height:12vh}
+ .island .place{font-size:1.1em;padding:.32em .84em .4em .36em}
+ .island .iscore{font-size:.84em}
+ .dock{bottom:2.4%;gap:2vh}
+ .guide{min-height:0;padding-block:6px 9px}
+ .guide img{width:min(22vw,98px)}
+ .shortcut span{width:clamp(40px,6vh,64px)}
+ .shortcut{gap:4px}
+}
+@media(max-aspect-ratio: 9/10) and (max-height:755px){
+ .atlas{height:94%}.sea{mask-image:linear-gradient(#000 78%,transparent)}
+ .guide img{width:68px}.guide{padding-left:65px}.dock{gap:11px;bottom:2%}
+ .island .place{font-size:14px}
+ .island .iscore{font-size:11px}
+ .coins{top:40px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+</style><style>#worksheet{display:none}
+#desk.arcBody{padding-top:2%}
+.introBtn{background:#d8f6ef;color:#155f63;border-color:#86c6c3;width:100%;margin-top:6px;justify-content:flex-start}
+#rationale{margin-top:18px}
+.bonusBtn{padding:8px 10px}
+.projectBtn{color:#0a6456;background:#ddf6e3;border-color:#92d4b7}
+#guess{max-width:45%;padding:12px;border-radius:10px;border:2px solid #91c6da}
+#clue{margin:18px 0;color:#166658}
+summary{cursor:pointer;font-weight:800;padding-bottom:12px}
+.chests{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:18px}
+.chests button{font-size:14px}
+@media (min-width:761px) and (max-width:1300px){
+.teaching .actions button{font-size:15px;padding:8px 10px}
+.teaching .actions .gold{min-width:126px}
+}
+#figure.movable{cursor:grab;touch-action:none;user-select:none}
+#figure.movable:active{cursor:grabbing}
+.conceal #figure,.conceal #read{filter:blur(20px);visibility:hidden}
+.conceal{position:relative}
+.conceal:before{content:'先做预测，再看实验';position:absolute;inset:0 0 auto;height:51%;border-radius:18px;display:grid;place-items:center;background:#d8eef5;color:#345f79;font-size:1.25em}
+.arcade .coins,.rescue .coins{position:static;margin-left:auto}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root,body{color:#131e29;background:white!important;font-size:11pt;min-height:0}
+ body:has(#worksheet)>:not(#worksheet){display:none!important}
+ #worksheet{display:block!important;line-height:1.55;font-weight:400;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #worksheet header{font-size:10pt;border-bottom:1pt solid #153e5b;padding-bottom:6pt}
+ #worksheet h1{font-size:20pt;margin:8pt 0}
+ #worksheet h3{font-size:12pt;color:#10587b;margin:10pt 0 4pt}
+ #worksheet p{line-height:1.5}
+ #worksheet table{margin:4pt 0;font-size:10pt}
+ #worksheet td{border:1pt solid #899fa8;padding:4pt;height:25pt}
+ #worksheet td:first-child{width:36pt;text-align:center}
+ #worksheet .writing{border-bottom:.7pt solid #849ba8;height:27pt;padding-top:6pt;color:#53677b;font-size:10pt}
+ #worksheet .onPaper{display:flex;gap:12pt;align-items:center;margin-top:6pt}
+ #worksheet svg{width:54%;height:116pt;background:#edf8ff}
+ #worksheet .onPaper div{flex:1}
+ #worksheet ol{margin:0}
+ #worksheet .prompt{margin:5pt 0}
+ #worksheet footer{margin-top:13pt;color:#53677b;font-size:9pt}
+}
+</style><style>:root{--ink:#282851;--deep:#25224c;--blue:#5045a1;--paper:#fffdf5;--shade:0 4px 0 #29294d,0 8px 13px #35216040}
+.logo b:before{-webkit-text-stroke-color:#282851}
+.iscore,.coins{background:#272550f7}
+.shortcut:first-child span{background:linear-gradient(#f5eeff,#c5aaff);box-shadow:inset 0 3px white,inset 0 -4px #9778ce,var(--shade)}
+.playing{background:linear-gradient(#251f55be,#213453a8),url(map.webp) center/cover fixed}
+.on,button.on{background:#5552a9;border-color:#3e357b}
+.introBtn{width:100%;background:#e3f7ec}
+.introChoices{margin:12px auto}
+.libnav{gap:6px;margin-bottom:12px}
+#elSearch,#formulaText{width:min(100%,255px);border:2px solid #acc3db;padding:10px;border-radius:12px}
+#formulaText{font:bold 22px Arial}
+.periodic{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;min-width:714px;margin:2px 0 10px;align-items:center}
+.periodic .el{border-radius:7px;border:1px solid #cdcdea;display:grid;gap:0;font:bold 17px Arial;min-height:41px;padding:2px;background:#ececfa}
+.el small{font-size:11px;opacity:.78}
+.periodic .el.common{border-color:#63b6b4;background:#cdf5ef}
+.periodic .el.activeEl{background:#ffda62;border:2px solid #b87513}
+#elInfo{padding:13px;border-radius:14px;background:#e4eeff;line-height:1.7;margin:10px 0}
+#elInfo strong{font-size:1.25em}
+.examples{gap:6px;margin:12px 0}.examples button{padding:8px}
+.miniList{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.miniList button{display:grid;grid-template-columns:58px 1fr;text-align:left;background:linear-gradient(130deg,#f2efff,#fff);gap:5px 12px;box-shadow:0 3px #cdcadf;border-color:#c3c3e5;padding:16px}
+.miniList b{font-size:1.2em}
+.miniList span{grid-row:1/4;display:grid;place-items:center;background:#fed775;border-radius:18px;font:bold 30px Arial;height:58px}
+.miniList button:nth-child(2n) span{background:#a1ebde}
+.miniList button:nth-child(3n) span{background:#c4b9f6}
+.miniList small{font-weight:600;font-size:.9em}
+.mini{max-width:1040px}
+.mini #desk{text-align:center;padding-top:22px}
+.mini h1{font-size:clamp(19px,2vw,26px);margin:18px auto}
+.miniStats{color:#554098;letter-spacing:.04em}
+.playzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 10%,#f7ffff,#dcedf8);border:2px solid #bcd5e2;border-radius:22px;min-height:clamp(280px,45vh,520px);padding:26px 6px}
+.miniFoot{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;min-height:53px}
+.miniFoot p{font-weight:700}.miniFoot button{flex:none}
+.equation,.tally,.atomBin,.belt,.samples{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.equation{font-size:clamp(19px,3vw,34px);gap:clamp(6px,2vw,27px)}
+.equation>div{display:grid;place-items:center;gap:10px}
+.equation button{font-size:22px;width:58px;height:44px}
+.equation em{color:#6150c6;padding-right:3px}
+.equation b{position:relative;font-size:1.2em}
+.equation small{position:absolute;bottom:80%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.47em}
+.tally>div,.belt strong{padding:12px 18px;border-radius:15px;font-size:1.18em;background:#ffdf8e}
+.tally .equal{background:#9fedd7}
+.atomBin,.samples,.belt{width:95%;padding:24px 10px;min-height:124px;background:#ffffffab;border:2px dashed #84a7bd;border-radius:28px}
+.bead{background:radial-gradient(circle at 30% 25%,white,var(--bead) 60%,#0002);border-radius:50%;width:58px;height:58px;font-size:22px;border:2px solid #24345466;box-shadow:0 5px 0 #15334f30}
+.bead.C{--bead:#8f99b1}.bead.H{--bead:#fff}.bead.O{--bead:#ff877e}.bead.N{--bead:#71bfff}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);width:min(98%,550px);gap:14px}
+.flips button{font-size:clamp(20px,3vw,30px);height:clamp(80px,12vh,138px);padding:4px}
+.flips button:before{display:none}
+.flip{background:repeating-linear-gradient(45deg,#6658a9,#6658a9 8px,#7767bd 8px,#7767bd 16px);color:white;border-color:white;box-shadow:0 4px 0 #383667}
+.tank{position:relative;width:210px;height:175px;border:4px solid #455b84;border-top:none;border-radius:0 0 26px 26px;overflow:hidden;background:#fff9;display:grid;place-items:center}
+.tank span{position:absolute;inset:auto 0 0;background:linear-gradient(#88e8ea,#51becf)}
+.tank b{z-index:1;font-size:20px;line-height:1.8}
+.samples span{display:block;margin:0 auto 8px;border:3px solid #586184;border-radius:5px 5px 28px 28px;height:80px;width:48px;box-shadow:inset 0 23px #fff}
+.belt strong{background:#e5e7f5;font-size:clamp(14px,2vw,22px)}
+.belt .passed{background:#d4f5de;color:#0c6741}
+.belt .now{background:#ffdd6b;box-shadow:0 4px #ecad35;animation:bob 1.6s infinite}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ nav{gap:5vw}
+ .miniList{grid-template-columns:1fr;gap:10px}
+ .miniList button{padding:10px;gap:2px 10px}
+ .miniFoot{font-size:15px;flex-wrap:wrap}
+ .tally,.atomBin,.belt,.samples{gap:7px}
+ .atomBin{font-size:14px}
+ .bead{width:44px;height:44px;padding:0}
+ .tally button:not(.bead),.tally>div,.belt strong{padding:9px;font-size:14px}
+ .equation{gap:4px;font-size:clamp(14px,4.4vw,21px)}
+ .equation button{width:43px;height:44px}
+ .libnav button,#counts td{font-size:14px;padding:8px}
+ #counts td{padding:6px}
+}
+@media(max-width:370px){nav{gap:4vw}.shortcut{font-size:13px}}
+@media(max-height:540px) and (orientation:landscape){nav{gap:2vw}}
+.replays{gap:6px;justify-content:center}
+.replays button{padding:8px 12px}
+.trackHead{margin:14px auto;text-align:center;line-height:1.6}
+#stageView{background:linear-gradient(#cceffe,#effef9);border-radius:20px}
+#stageView svg{display:block;width:100%;max-height:38vh}
+.scrub{margin:18px 0}
+.scrub input{flex:1;min-width:55px;accent-color:#5552aa}
+.scrub button{font-size:16px;min-width:84px}
+.bubbles circle{animation:riseBubble 1.65s linear infinite}
+.bubbles circle:nth-child(2n){animation-delay:-.7s}
+.bubbles circle:nth-child(3n){animation-delay:-1.2s}
+.fire{animation:flicker 1s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes riseBubble{0%{opacity:0;transform:translateY(15px)}50%{opacity:1}100%{opacity:0;transform:translateY(-21px)}}
+@keyframes flicker{from{transform:skewX(-3deg) scaleY(.92)}to{transform:skewX(3deg) scaleY(1.03)}}
+@media(max-width:600px){
+ .replays button,.scrub button{font-size:14px;padding:8px;min-width:60px}
+ .trackHead h2{font-size:16px;letter-spacing:0}
+ .scrub{gap:6px}
+ .equation:has(>div:nth-of-type(4)){font-size:clamp(12px,3.65vw,17px);gap:2px}
+ .equation:has(>div:nth-of-type(4)) button{width:39px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.bubbles circle,.fire,.belt .now{animation:none}}
+</style>
+</head><body>
+<main id="game"></main><dialog id="sheet"></dialog><div id="toast" role="status"></div>
+<script>
+const islands=[
+ ['云瓶岛','空气与实验',[1,2],18,35,'#128b81','实验先锋'],
+ ['微粒泉','微观世界与水',[3,4],50,35,'#347ac4','分子侦探'],
+ ['熔岩城','化学计量、碳和能源',[5,6,7],82,35,'#d45832','反应大师'],
+ ['晶矿谷','金属与溶液',[8,9],18,69,'#7950bc','晶体工匠'],
+ ['绯花园','酸、碱、盐',[10],50,69,'#ca4281','鉴定专家'],
+ ['森光港','化学与社会',[11],82,69,'#32874e','绿色先驱']
+]
+const lessons=[],chapters=[]
+function addBook(book,data){
+ const lines=data.trim().split('\n').map(s=>s.trim())
+ let ch,k
+ while(lines.length){
+ const s=lines.shift()
+ if(s.startsWith('#')){
+ const i=s.indexOf(' ')
+ ch=Number(s.slice(1,i)); chapters[ch]=s.slice(i+1);k=0
+ continue
+ }
+ const [name,model,note]=s.split('|')
+ const qs=[lines.shift().split('|'),lines.shift().split('|')]
+ const island=islands.findIndex(a=>a[2].includes(ch))
+ lessons.push({id:lessons.length,code:ch+'.'+(++k),ch,k,book,name,model,note,qs,island,practice:name.startsWith('实践'),experiment:name.startsWith('实验')})
+ }
+}
+function shuffle(src){
+ const a=[...src]
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function task(l){
+ if(labs[l.model])return labs[l.model]
+ const order=l.model.startsWith('!')
+ const [goal,...parts]=l.model.slice(1).split('/')
+ const tiles=parts.map(s=>s.split('＝'))
+ return {title:order?'重排工序':'配对解谜',goal,tiles,order,hint:l.note}
+}
+
+</script><script>
+addBook('九上',`
+#1 走进化学世界
+物质的变化和性质|change|判断物理变化与化学变化，关键看有没有生成其他物质。颜色、状态、气味、熔点、溶解性等属于物理性质，可燃性、稳定性等要通过化学变化来表现。性质决定用途，用途体现性质。
+冬日窗玻璃上结冰花，发生了什么？|物理变化|化学变化|生成了新元素|水蒸气凝华为冰，状态变了，物质仍是水。铁生锈则会生成新物质。
+“纸能燃烧”和“纸正在燃烧”依次描述什么？|化学性质、化学变化|物理性质、化学变化|两者都是化学变化|“能”表示具有这种性质，“正在”表示变化的过程。发光、放热、冒泡等现象只能作为线索。
+化学实验与科学探究|volume|科学探究从问题和猜想开始，设计对照、记录证据、分析并交流。读量筒时放平，视线与凹液面最低处相平。实验戴护目镜，药品不尝、不直接闻，废液按老师要求收集。
+量筒里的水量固定，从上向下俯视刻度，读数如何？|偏大|偏小|一定等于真实值|量筒刻度向上增大，俯视时视线与前壁刻度的交点偏高。若按目标数俯视量取，实际取到的水偏少。
+探究水温对糖溶解快慢的影响，怎样设计？|只改变水温，其他条件相同|热水里用糖粉，冷水里用糖块|只观察一杯热水|保持水量、糖的质量、颗粒大小和搅拌方式相同。记录完全溶解所需时间，多次比较。
+#2 空气和氧气
+我们周围的空气|air|干燥空气按体积约含氮气 78%、氧气 21%，其余主要是稀有气体、二氧化碳等。混合物由多种物质组成，纯净物只含一种物质。氮气常作保护气，稀有气体能用于电光源。
+密闭模型中消耗全部氧气，生成物为固体。为何要冷却到原温度再读体积？|排除温度对气体体积的影响|让氮气也燃烧|让氧气重新生成|气体受热膨胀。恢复原温、内外压强相同后，气体体积减少量才近似对应被消耗的氧气体积。
+哪一种样品属于纯净物？|只装有 O₂ 的液氧|洁净空气|澄清的食盐水|澄清、均匀不等于纯净。液氧只有一种物质，另外两种都含多种物质。
+氧气|oxygen|氧气通常是无色无味的气体，不易溶于水，能支持燃烧和供给呼吸。物质与氧发生的反应属于氧化反应。由两种或两种以上物质生成一种物质的反应是化合反应。
+铁丝在氧气中燃烧的典型现象是哪一组？|火星四射，出现黑色固体|产生大量白烟|只有冰花出现|模拟的是铁在氧气中剧烈燃烧，生成四氧化三铁。“黑色固体”是可见现象，产物名称是解释。
+下列对氧气的判断哪项正确？|能支持燃烧，本身通常不作燃料|氧气本身很容易点燃|所有氧化反应都发光|呼吸等缓慢氧化也会释放能量，通常看不到火焰。
+制取氧气|catalyst|一种物质生成两种或两种以上其他物质的反应是分解反应。催化剂改变反应速率，自身质量和化学性质在反应前后不变。工业上分离液态空气主要利用沸点差异。
+同样多的过氧化氢完全分解，加入合适催化剂后，最终氧气总量怎样？|不变|一定更多|一定更少|2H₂O₂ → 2H₂O＋O₂↑。其他条件相同，催化剂改变反应快慢，完全反应的理论产量仍由反应物决定。
+模拟中看到加某粉末后反应加快，能直接认定它是催化剂吗？|还要验证反应前后质量与化学性质|一定能|只需看颜色|仅凭加快反应不能排除粉末参与反应被消耗。需要补充质量及化学性质的证据。
+实验 1 · 氧气的实验室制取与性质|collect|选择发生装置要考虑反应物状态和反应条件，选择收集方式要看气体密度、溶解性和与水的反应。药品放入前要检查气密性。带火星木条复燃是氧气的典型检验现象。
+虚拟排水集气刚开始时，第一段气体为什么不宜计入纯氧样本？|可能混有装置内原有的空气|氧气还没有颜色|水会把氧变成氮|装置内原有空气会先被排出，过早收集会影响样品纯度。
+模拟向上排空气收集氧气，验满证据应取自哪里？|集气瓶口|集气瓶底部|发生装置外壁|瓶底检出氧气不能说明瓶口也已充满。题目区分验满和检验气体种类。
+实践 1 · 微型空气质量检测站|station|空气监测要说明污染物、单位、采样时间和位置。PM₂.₅、PM₁₀ 是按空气动力学当量直径划分的颗粒物类别。单个传感器不能代表全部空气质量。
+想比较校门和操场的颗粒物水平，优先选择哪种记录？|校准后在相同时间段多次测量|只测校门一次|用两张不同天气的照片|控制采样高度和时间，记录天气、风及车流等因素，再比较多次数据。
+路边读数高于校园，就能锁定污染来自汽车吗？|不能，还需要来源证据|能，来源已经唯一|说明仪器一定坏了|扬尘、风向和附近施工都可能影响读数，浓度差不能单独确定来源。
+#3 物质构成的奥秘
+分子和原子|particles|微粒很小，在不断运动，彼此有间隔。对于由分子构成的物质，分子是保持其化学性质的最小粒子。化学变化中分子可分，原子重新组合。
+密闭注射器中的空气容易压缩，主要改变了什么？|分子间隔|每个分子大小|原子种类|加压时分子之间的距离可缩小。液体和固体内部的微粒通常已较紧密。
+水蒸发和水分解在微观上最重要的区别是什么？|分解时水分子改变|蒸发时氧原子消失|两者都产生氢气|蒸发后仍是水分子，分解时氢、氧原子重新组合成新的分子。
+原子结构|atom|原子核含带正电的质子和不带电的中子，核外有带负电的电子。中性原子质子数等于电子数。失电子成为阳离子，得电子成为阴离子。相对原子质量近似等于质子数与中子数之和。
+钠原子有 11 个质子，失去 1 个电子后是什么粒子？|Na⁺，有 10 个电子|Na⁻，有 12 个电子|Ne 原子|质子数不变，所以仍属于钠元素。少一个负电荷，净电荷为一个单位正电荷。
+一个原子核内有 8 个质子、10 个中子，质量数是多少？|18|8|10|质量数是质子数与中子数之和。元素周期表中的相对原子质量通常是不同同位素的加权平均值。
+元素|element|元素是质子数相同的一类原子的总称。元素周期表按原子序数递增排列，横行叫周期，纵列对应族。单质由同种元素组成，化合物由不同种元素组成，两者都是纯净物。
+O₂ 与 O₃ 混在一起属于什么？|只含一种元素的混合物|纯净的氧气|化合物|两者都由氧元素组成，但分子构成不同，是两种不同的单质。
+2H 和 H₂ 表达的意思有何不同？|两个氢原子与一个氢分子（微观）|都是两个氢分子|都是一个氢原子|前面的系数计数，右下角的小数字表示一个分子中该原子的个数。元素符号第一个字母大写，第二个小写。
+实践 2 · 物质结构模型的演变|!按历史先后复原原子模型展览/道尔顿提出近代原子学说/汤姆孙发现电子/卢瑟福提出核式结构模型/玻尔提出量子化的原子模型|科学模型用来解释证据并作出预测。新证据会推动模型修正。教材的电子层示意图用来表达电子分层排布，不表示电子沿固定圆轨道运行。
+少数 α 粒子发生大角度偏转，支持什么模型？|正电荷集中于很小的原子核|正电荷完全均匀铺开|原子没有内部结构|多数粒子穿过，极少数大幅偏转，表明原子内部有很小、质量集中且带正电的核心。
+球棍模型中不同颜色通常用来区分什么？|原子种类|原子的真实颜色|物质真实温度|模型的颜色、球体尺寸和连接棒都是表达约定，不能当作真实外观。
+#4 自然界的水
+水资源及其利用|purify|沉降和过滤能分离难溶杂质，活性炭能吸附部分色素和异味物质。蒸馏可用于分离水和难挥发的溶质。硬水含较多可溶性钙、镁化合物。清澈与可饮用是不同指标。
+同体积两份水加入等量肥皂水振荡，哪份更可能是硬水？|泡沫少、浮渣多的|泡沫多的|毫无差别|钙、镁离子能与肥皂中的某些成分形成难溶物。煮沸可降低部分硬水的硬度。
+下列哪项能从食盐水中回收较纯的水？|蒸馏并收集冷凝液|只用滤纸过滤|静置一晚|食盐溶于水后可以透过滤纸，蒸馏利用挥发性差异使水与食盐分离。
+水的组成|water|水是由氢、氧元素组成的化合物，属于氧化物。水通电分解为氢气和氧气，同温同压下体积比约为 2∶1。水中氢、氧元素质量比为 1∶8。
+水分解时正极收集到 6 mL 气体，负极约有多少？|12 mL 氢气|3 mL 氢气|12 mL 氧气|负极得到氢气，正极得到氧气。在相同条件下，前者体积约是后者两倍。
+一个水分子由什么构成？|两个氢原子和一个氧原子|氢气与氧气|两个氢元素和一个氧元素|宏观物质用元素描述组成，微观分子用原子描述构成。元素只讲种类。
+物质组成的表示|formula|化学式用元素符号和数字表示组成。化合物中正、负化合价代数和为零。相对分子质量为分子中各原子相对原子质量之和，元素质量分数等于该元素的质量贡献除以总质量。
+CaCO₃ 中 Ca 为 +2 价，O 为 −2 价，C 为几价？|+4|+2|−4|设 C 为 x 价，2＋x＋3×(−2)＝0，得 x＝+4。
+CO₂ 中碳元素的质量分数约为多少？取 C＝12，O＝16。|27.3%|33.3%|42.9%|12÷(12＋16×2)×100%≈27.3%。原子个数比与质量比不同。
+实验 2 · 水的组成及变化的探究|electro|化学反应前后元素种类不变。通过鉴定电解水的两种产物，可以反推水含氢、氧元素。气体体积比较需在相同温度、压强下进行。
+实测两种气体的体积比略偏离 2∶1，先检查什么？|气体溶解、漏气及读数条件|直接改写水的化学式|认定质量不守恒|气体溶解程度不同、装置漏气或读数条件不一致都可能影响测量结果。
+氢气和氧气生成水的反应，按反应物和生成物种类可归为哪类？|化合反应|分解反应|复分解反应|两种物质生成一种物质。水的电解是相反方向的分解过程，所需条件不同。
+实践 3 · 水质检测及自制净水器|@为水样问题选择合适的处理或检测/去除悬浮泥沙＝过滤/减轻部分异味＝活性炭吸附/比较水样硬度＝肥皂水法/判断酸碱性＝pH 试纸|评价净水器可以比较浊度、颜色、流量和成本。不同污染物需要不同处理方式。自制过滤装置不能保证去除病原体和溶解性污染物，所得水不可饮用。
+把滤层加厚后水更清但流得更慢，该如何比较？|同时记录浊度与单位时间出水量|只看颜色|只看装置高度|设计要同时满足净化效果和供水速度。用相同原水和相同体积比较更公平。
+滤液仍含可溶性色素，哪一项最值得继续测试？|增加合适的吸附层|再用同一张滤纸过滤|去掉所有滤层|普通滤纸难以截留溶解的小分子，吸附材料可减少部分色素，但要实测效果。
+`)
+
+</script><script>
+addBook('九上',`
+#5 化学反应的定量关系
+质量守恒定律|mass|参加化学反应的各物质质量总和等于生成物质量总和。微观上，原子的种类、数目和质量不变，分子种类和数目可能变化。比较时要把气体也计入。
+敞口容器中反应生成的气体逸出，天平读数减小，如何解释？|部分产物离开了称量范围|质量守恒失效|气体没有质量|把逸出气体的质量也计入，就能核对物质总质量。不要将产生气体的反应随意密封。
+某反应只消耗 A 和 B，生成 C 和 D。消耗 5 g A、9 g B，得到 10 g C，D 有多少？|4 g|14 g|24 g|生成物总质量为 5＋9＝14 g，扣掉 10 g C 后是 4 g。
+化学方程式|balance|化学方程式按客观事实写出反应物、生成物、反应条件并配平。只改化学式前系数，不改下标。化学计量数表示微粒数之比，乘以对应相对质量后得到物质质量比。
+2Mg＋O₂ 在点燃条件下生成 2MgO。若 12 g 镁完全反应，消耗多少氧气？取 Mg＝24，O＝16。|8 g|6 g|16 g|镁和氧气的质量比为 48∶32＝3∶2，所以 12 g 镁需 8 g 氧气，生成 20 g 氧化镁。
+反应 2X＋O₂ → 2CO₂，X 是什么？|CO|C|CO₂|右边有 2 个碳原子、4 个氧原子。扣去左边的 O₂，两个 X 共有 2 个碳原子、2 个氧原子。
+实践 4 · 基于需求设计简易供氧器|supply|设计时需根据需求计算总量、单位时间供给量和可持续时间。相同总量，供给过快或过慢都可能不合要求。本关只模拟纸面供需，不用于真实供氧。
+模型规定每分钟供应 3 格，连续 8 分钟，至少要多少格？|24 格|11 格|5 格|供给总量等于每分钟的供给量乘持续时间。还要逐分钟核对是否满足最低需求。
+只靠加快反应速度，能让同样原料的理论产量翻倍吗？|不能|一定能|只要缩短时间就能|没有改变原料用量和反应关系时，提高速率只改变达到相同产量所需的时间。
+#6 碳和碳的氧化物
+碳单质的多样性|@把碳材料送到合适的岗位/金刚石＝高硬度切削工具/石墨＝导电的电极材料/活性炭＝多孔吸附材料/C₆₀ 分子＝由 60 个碳原子构成的笼状结构|金刚石、石墨和 C₆₀ 都由碳元素组成，原子排列或结合方式不同，性质也不同。碳在常温下化学性质较稳定，在一定条件下可燃烧或作还原剂。
+石墨转变为金刚石属于哪一类变化？|化学变化|物理变化|核变化|生成了性质和结构不同的新物质。即使元素种类相同，也能发生化学变化。
+活性炭使用一段时间后除味能力变弱，可能是什么原因？|可用吸附位置减少|碳元素消失|吸附没有容量限制|活性炭表面能吸附一些物质，吸附容量有限。吸附通常不意味着污染物已经分解。
+碳的氧化物|oxide|CO₂ 与 CO 的分子构成不同，性质差异显著。CO₂ 通常不支持燃烧，能溶于水并与水反应。CO 有毒、无色无味，有可燃性和还原性，不能靠嗅觉判断。
+向澄清石灰水中通入适量 CO₂，浑浊源于什么？|产生碳酸钙沉淀|气体变成了碳粉|水结冰|CO₂＋Ca(OH)₂ → CaCO₃↓＋H₂O。描述现象时说变浑浊，解释时指出沉淀成分。
+CO 使氧化铜转化成铜，CO 在这个反应中起什么作用？|还原剂|酸碱指示剂|催化剂|CO 得到氧变成 CO₂，氧化铜失去氧变为铜。此处只分析方程式，不做真实操作。
+二氧化碳的实验室制取|gas|课堂模型中，碳酸钙与稀盐酸反应生成氯化钙、水和二氧化碳。CO₂ 能溶于水且能与水反应，密度比空气大，常用向上排空气法收集。
+实验模型中为什么不优先选碳酸钙与稀硫酸？|生成的微溶硫酸钙可能覆盖固体表面|不会发生任何反应|产生氧气|硫酸钙可能阻碍酸与内部固体继续接触，反应难以持续。
+10 g 纯 CaCO₃ 与足量稀盐酸完全反应，理论生成 CO₂ 多少克？取相对质量 100、44。|4.4 g|10 g|2.2 g|CaCO₃＋2HCl → CaCl₂＋H₂O＋CO₂↑，100 份质量的碳酸钙对应 44 份质量的二氧化碳。
+实验 3 · 二氧化碳的实验室制取与性质|carbonic|二氧化碳与水反应形成碳酸，CO₂＋H₂O ⇌ H₂CO₃。比较干、湿石蕊纸及氮气对照，判断变红需要哪些条件。二氧化碳能使燃着的木条熄灭，但其他气体也可能有同样表现。
+要检验“水本身使紫色石蕊变红”的说法，选哪个对照？|只接触中性纯水|同时接触水和 CO₂|只用干燥 CO₂|只加中性纯水时石蕊不变红。实验组还需对比干燥条件。
+一瓶气体能使火焰熄灭，能直接认定是 CO₂ 吗？|不能，还要补充检验证据|一定是|一定是氧气|氮气也不支持普通燃烧。可在给定候选气体中结合澄清石灰水的现象判断。
+实践 5 · 基于碳中和理念设计低碳行动方案|carbon|碳中和要求在一定边界和时期内，排放与移除相抵。用活动量乘排放因子估算排放，比较方案时保持服务量和核算范围一致。
+同一教室改灯后每月少用 30 度电，模拟排放因子 0.5 kg CO₂/度，少排多少？|15 kg|60 kg|30 kg|30×0.5＝15 kg。这是按题设系数估算的用电阶段差值。
+只统计校园内排放，遗漏外购电力，会发生什么？|可能低估用能相关排放|一定高估|不影响任何结论|发电过程可能在校园外产生排放，必须注明统计边界。
+#7 能源的合理利用与开发
+燃料的燃烧|burn|通常燃烧需要可燃物、与氧气接触并达到着火点。灭火可隔离可燃物、隔绝氧气或降温到着火点以下。燃烧通常放热，化学反应也可能吸热。
+在燃烧模型中，降温灭火改变了什么？|可燃物温度|物质着火点本身|氧原子种类|降温是使温度低于着火点，不能说降低了着火点。
+为什么要关注可燃粉尘在空气中的分散状态？|接触面积增大，燃烧可能很快|粉尘不再可燃|空气变成纯氧|粉尘分散时与空气接触充分，在特定条件下存在爆炸风险。只分析现象，不做点燃试验。
+化石能源的合理利用|fuel|煤、石油、天然气是不可再生的化石能源。石油分馏利用沸点差，煤的干馏涉及化学变化。天然气主要成分为甲烷。含碳燃料不充分燃烧可能产生 CO。
+甲烷完全燃烧的主要产物是哪一组？|二氧化碳和水|只有二氧化碳|碳和氢气|CH₄＋2O₂ 在点燃条件下生成 CO₂ 和 2H₂O，反应前后的碳、氢、氧原子都守恒。
+哪组气体与酸雨形成密切相关？|二氧化硫和氮氧化物|氢气和氧气|氦气和氖气|硫、氮的某些氧化物在大气中转化形成酸性物质。节约能源、控制排放都有助于减少污染。
+实验 4 · 燃烧条件的探究|control|对照实验应只改变一个关键因素。比较相同可燃物在相同温度、不同氧气条件下的表现，可研究氧气的作用。不同可燃物的着火点一般不同。
+探究温度影响时，应该怎样选择两组？|相同材料、相同供氧，不同温度|材料和供氧都变|只换材料|研究哪一个变量就只改变它。如果两个条件一起变，结果无法区分是哪一个造成的。
+温度足够高、氧气充足，石英砂也一定会燃烧吗？|不会，它不属于普通可燃物|一定会|温度足够就不需要可燃物|燃烧的三个条件要同时满足。模型只讨论普通可燃物在空气中的燃烧。
+实践 6 · 调查家用燃料的变迁与合理使用|@把家庭用能调查资料归档/煤、天然气＝化石燃料/电能＝二次能源/太阳能＝可再生能源/相同供热量下的燃料费用＝经济性指标|比较燃料不能只比较每千克售价，还要考虑热值、设备效率、排放、使用条件和统计年份。供热任务相同，才适合比较单位服务成本。
+相同输入能量下，效率由 40% 升到 60%，有效利用的能量变为原来多少倍？|1.5 倍|1.2 倍|0.67 倍|有效能量之比为 60%÷40%＝1.5。效率提高了 20 个百分点。
+只调查同一个小区的 5 户，能代表全国燃料变化吗？|不能，需要更有代表性的样本|能，家庭数量不重要|只采访一家更好|地域、收入和基础设施会影响燃料选择。应扩大样本并结合公开统计数据。
+`)
+
+</script><script>
+addBook('九下',`
+#8 金属和金属材料
+金属材料|alloy|金属一般有光泽，能导电、导热并具有延展性。金属材料包括纯金属和合金。合金是金属与其他金属或非金属熔合而成、具有金属特性的材料。许多合金硬度比组成它们的纯金属大，熔点较低。
+为什么架空输电线常用铝而不是银？|要兼顾导电性、密度和成本|铝一定比银导电性强|银不能导电|选材要考虑用途、价格、质量、强度和耐腐蚀性。导电能力只是其中一项。
+钢和生铁主要区别是什么？|含碳量不同|钢是纯铁，生铁是合金|生铁不含铁|两者都是铁合金，生铁通常含碳更多。组成差异会改变硬度、韧性等性质。
+金属的化学性质|activity|常见金属活动性依次减弱，K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au。一般来说，氢前的金属可置换稀盐酸中的氢。适用条件下，较活泼金属可从盐溶液中置换较不活泼金属。
+铁与硫酸铜溶液反应，哪一描述符合现象？|表面出现红色固体，蓝色变浅|出现黑色沉淀和紫色气体|没有变化|Fe＋CuSO₄ → FeSO₄＋Cu。铁比铜活泼，生成硫酸亚铁和铜，这是置换反应。
+铝比铁活泼，为什么有的铝制品却很耐腐蚀？|表面形成致密氧化膜|铝完全不与氧气反应|铝的活动性比金弱|致密的氧化铝膜能隔离内部铝与空气。铁锈相对疏松，不能很好地保护内部金属。
+金属资源的利用和保护|ore|矿石中含有能用于提取金属的成分。高炉炼铁主要利用一氧化碳还原铁的氧化物。铁生锈通常需要水和氧气，涂层、镀层、合金化与回收利用都能减少资源损失。
+把同样的铁片分别置于干燥空气、隔绝氧气的水和湿润空气中，哪组更易生锈？|湿润空气|干燥空气|隔绝氧气的水|水和氧气共同作用使铁容易锈蚀。盐分等还能改变锈蚀速度。
+Fe₂O₃ 中铁的质量分数是多少？取 Fe＝56，O＝16。|70%|56%|30%|相对质量为 2×56＋3×16＝160，铁占 112÷160＝70%。计算矿石产量时还要考虑纯度和回收率。
+实验 5 · 常见金属的物理性质和化学性质|metalTest|金属导电性、硬度等属于物理性质。比较金属与同种稀酸的反应快慢，需要控制酸浓度、接触面积、温度和表面状态。不能只用最终气体体积判断活动性。
+等质量镁、锌都与足量稀盐酸完全反应，哪一个产生氢气质量更大？取 Mg＝24，Zn＝65。|镁|锌|两者一样|每 24 g 镁与每 65 g 锌理论上都对应 2 g 氢气。等质量下镁对应的氢气更多。
+用锌片和铜粉分别与相同的稀盐酸反应。比较金属活动性时，哪个条件没有控制好？|接触面积不同|试管都透明|金属都能导电|金属形状不同会改变有效接触面积。设计对照实验要尽量保持相同形状和表面状况。
+实践 7 · 垃圾的分类与回收利用|recycle|分类便于回收有用物质，减少资源和能源消耗。回收率要说明分母是产生量、收集量还是投入加工的量。分类投放遵照当地规则。
+回收站收到 80 kg 金属包装，分选后可利用 60 kg，本批可利用比例是多少？|75%|25%|约 133%|60÷80＝75%。分选后仍要考虑后续加工中的损耗。
+废铝和废铁混在一起，哪种物理性质有助于初步分离普通铁片？|铁能被磁铁明显吸引|两者都有金属光泽|两者都导电|普通铁片和铝片对磁铁的响应不同。磁选不能分离所有种类的金属。
+#9 溶液
+溶液及其应用|solution|溶液是均一、稳定的混合物，由溶质和溶剂组成。油与水混合形成的乳浊液可用乳化剂稳定。溶解时可能吸热或放热，温度变化本身不能证明生成了新物质。
+长期静置一杯未饱和的蔗糖溶液，水不蒸发且温度不变，上层和下层甜度对应的浓度怎样？|相同|下层一定较大|上层一定较大|均匀性是溶液的特征。判断浓度用数据，实验室禁止尝药品。
+洗涤剂帮助去除盘子上的油，主要作用是什么？|使油分散成小液滴，发生乳化|油一定变成了水|油全部蒸发|油滴被分散后容易随水带走，乳化和形成真正的溶液不同。
+溶解度|solubility|一定温度下，某固体在 100 g 溶剂中达到饱和状态时溶解的质量叫它在该溶剂中的溶解度。饱和与否要指定温度和溶质。气体溶解度通常随温度升高而减小、随压强增大而增大。
+某温度下溶解度为 36 g，50 g 水最多能溶解多少克这种物质？|18 g|36 g|68 g|溶解能力与水的质量成正比，50 g 水正好是基准水量的一半。
+打开汽水瓶后冒出许多气泡，主要原因是什么？|压强下降，气体溶解度减小|水立刻沸腾|二氧化碳完全不溶于水|瓶口打开后液面上方 CO₂ 分压降低，原来溶解的一部分 CO₂ 逸出。
+溶质的质量分数|percent|溶质质量分数＝溶质质量÷溶液质量×100%。溶液质量是已溶溶质与溶剂质量之和。加水稀释时，溶质质量不变。反应后计算溶液质量要排除沉淀、逸出气体等。
+100 g 质量分数 20% 的盐水稀释到 10%，需要加水多少？|100 g|10 g|200 g|盐有 20 g，目标总质量为 20÷10%＝200 g，因此还需加 100 g 水。
+一定温度下，向已有未溶固体的饱和溶液继续加入同种固体，溶质质量分数如何？|不变|一定增大|一定减小|新加入的固体不能继续溶解，不能把未溶部分算入溶液质量。
+实验 6 · 配制氯化钠溶液|mix|由固体配制指定质量分数溶液的基本环节包括计算、称量、量取、溶解、装瓶和贴标签。稀溶液配制中常取水密度约为 1 g/mL。标签要写物质名称和质量分数。
+称好的盐有一部分未转移进去，水量正确，所得浓度怎样？|偏低|偏高|不变|相对于目标配方，水量不变而溶质减少，盐的质量分数变小。
+把已经完全混匀的溶液倒入试剂瓶，少量溶液留在烧杯中，瓶中浓度怎样？|不变|偏高|偏低|均一溶液各部分组成相同。损失部分成品会减少总量，不会单独改变质量分数。
+实验 7 · 粗盐中难溶性杂质的去除|!还原粗盐分离的课堂流程/用水溶解粗盐中的可溶物/过滤分出难溶杂质/由滤液蒸发结晶/收集、称量并计算回收结果|过滤时滤纸贴紧漏斗，滤纸边缘低于漏斗口，液面低于滤纸边缘。玻璃棒可用于搅拌、引流及转移。除去难溶杂质后，产品仍可能含可溶性杂质。
+模拟过滤后，滤液仍浑浊，先检查什么？|滤纸是否破损或液面过高|所有盐是否消失|是否多加了食盐|液体绕过滤纸或滤纸有破口，固体颗粒就可能进入滤液，需要查明原因再过滤。
+称得产品质量偏高，哪一项可能是原因？|晶体表面残留水分|晶体洒落|部分盐未溶解就滤掉|未干燥完全的晶体会把水的质量也算进去。回收质量高不能单独说明纯度高。
+实践 8 · 海洋资源的综合利用与制盐|evap|海水晒盐利用水分蒸发使氯化钠结晶。不同物质的溶解度随温度变化的程度不同，可据此选择蒸发结晶或降温结晶。海水和制盐母液还有其他资源。
+哪种天气更有利于露天盐田蒸发浓缩？|晴朗、干燥、有风|持续降雨|空气接近饱和且无风|温度、空气湿度和空气流动都会影响蒸发速度，降雨还会稀释卤水。
+怎样判断“得到的晶体全是氯化钠”这个结论？|需进一步分析杂质|只要白色就能确定|只要结晶就能确定|海水含多种盐，晶体中可能夹有其他盐或母液，颜色无法判定纯度。
+#10 常见的酸、碱、盐
+溶液的酸碱性|ph|常温下，pH 小于 7 呈酸性，等于 7 呈中性，大于 7 呈碱性。酸性溶液使紫色石蕊变红，碱性溶液使其变蓝。酚酞在酸性、中性及弱碱性的一部分范围内均可无色。
+一份样品使酚酞保持无色，可以直接认定它是酸性吗？|不可以，中性也会无色|可以|一定是强碱性|指示剂有变色范围。可结合石蕊或 pH 测量进一步区分。
+用广泛 pH 试纸测未知溶液，哪个做法更合适？|取样滴到干燥试纸上，及时对照色卡|先用水润湿试纸|把整本试纸放入原液|预先润湿会稀释样品，可能改变结果。广泛 pH 试纸只能作近似判断。
+常见的酸和碱|neutral|盐酸、硫酸等酸的溶液中有 H⁺，氢氧化钠和氢氧化钙等碱的溶液中有 OH⁻。酸和碱反应生成盐和水，称为中和反应。酸碱溶液有腐蚀风险，本关只用虚拟粒子。
+胃酸主要成分之一是盐酸，氢氧化镁与盐酸反应属于什么？|中和反应|单质化合|物理溶解|Mg(OH)₂＋2HCl → MgCl₂＋2H₂O，酸和碱生成盐和水。这里考察反应类型。
+氢氧化钠长期接触空气为什么可能变质？|与空气中的二氧化碳反应|逐渐变成金属钠|只因颜色改变|2NaOH＋CO₂ → Na₂CO₃＋H₂O。氢氧化钠还容易吸收水分而潮解。
+常见的盐|salt|盐由金属阳离子或铵根离子与酸根离子构成。两种化合物交换成分生成另两种化合物属于复分解反应。水溶液中生成沉淀、气体或水等时，常能发生复分解反应。
+纯碱、小苏打和熟石灰的化学式依次是？|Na₂CO₃、NaHCO₃、Ca(OH)₂|NaOH、NaCl、CaO|NaCl、Na₂CO₃、CaCO₃|纯碱是碳酸钠，虽名为碱却属于盐。小苏打是碳酸氢钠，熟石灰是碱。
+如何在含氯化钠或碳酸钠两种候选的模拟样本中鉴别碳酸钠？|加稀盐酸，观察是否放出 CO₂|只看白色外观|只看是否溶于水|碳酸盐与酸反应可放出二氧化碳。仅有这两种候选时，有明显气泡的一份是碳酸钠。
+实验 8 · 常见酸、碱的化学性质|react|酸可与某些金属、金属氧化物、碱及某些盐反应。碱可与某些非金属氧化物、酸及某些盐反应。实验要区分现象和解释。没有明显现象也可能发生反应。
+氧化铁与足量稀盐酸反应，红棕色固体逐渐减少，生成什么？|氯化铁和水|氯化亚铁和氢气|金属铁和氧气|Fe₂O₃＋6HCl → 2FeCl₃＋3H₂O。这是金属氧化物与酸的反应，不同于金属单质与酸的反应。
+模拟氢氧化钠溶液与硫酸铜溶液相遇，有什么现象？|出现蓝色沉淀|只有无色气泡|析出红色铜单质|CuSO₄＋2NaOH → Cu(OH)₂↓＋Na₂SO₄。生成的氢氧化铜难溶于水。
+实践 9 · 土壤酸碱性与植物生长|soil|研究土壤酸碱性时需控制植物品种、光照、水分、温度和养分，设置多组重复。不同植物适宜的土壤酸碱度可能不同。氮、磷、钾是植物常需的营养元素。
+某种苗在 pH 6 的一组平均长得最高，能说所有植物最适 pH 都是 6 吗？|不能，还受品种和实验范围限制|可以|所有植物都适合强酸土壤|目前只有这一品种、这些 pH 组和本次环境的数据。组间差异还要结合重复测量判断。
+硝酸钾 KNO₃ 含有哪两种常用肥料营养元素？|氮和钾|氮和磷|磷和钾|KNO₃ 同时提供 K 和 N，是复合肥料。施肥也要关注用量与环境影响。
+#11 化学与社会
+化学与人体健康|@给营养站的四类物质找到代表作用/蛋白质＝构建和修复组织的材料/糖类＝人体主要供能物质/油脂＝重要的储能物质/维生素＝需要量小，参与调节生理过程|通常把蛋白质、糖类、油脂、维生素、无机盐和水归为六大基本营养素。钙是常量元素，铁、锌、碘等属于微量元素。元素的存在形式和摄入量都会影响作用。
+淀粉、葡萄糖、蔗糖同属哪类营养物质？|糖类|油脂|无机盐|糖类不一定都有明显甜味，淀粉就是例子。糖类、蛋白质、油脂都是常见有机物。
+营养标签中“每 100 g 含钙 120 mg”的钙指什么？|钙元素|金属钙块|只指碳酸钙|这里只说明钙元素的含量，没有指定它在食物中的全部化学形态。
+化学与可持续发展|@把材料归入合适的类别/纯棉纤维＝天然有机高分子材料/聚乙烯塑料＝有机合成材料/普通玻璃和陶瓷＝无机非金属材料/玻璃纤维增强塑料＝复合材料|有机化合物通常含碳，CO、CO₂ 和碳酸盐等按惯例属于无机物。合成材料包括塑料、合成纤维和合成橡胶。绿色化学强调从源头减少危险物质和废物。
+评价一种新包装是否更环保，比较时应包括什么？|生产、运输、使用、回收等环节|只看颜色|只看包装上有没有树叶图案|要在提供同样功能的前提下比较资源消耗、使用次数及废弃处理方式。
+为何不能把所有含碳物质都称为有机物？|二氧化碳、碳酸钙等属于无机物|有机物都不含碳|所有含碳物质都是单质|含碳是识别有机物的线索，还要看组成与分类惯例。
+实践 10 · 航天科技中的新材料与新能源|space|航天器选材要兼顾强度、密度、耐温性和可靠性。太阳能电池把光能转化为电能，蓄电池充放电涉及化学能和电能之间的转化。选型要说明工况和证据来源。
+同样体积的两块结构材料都达到强度要求，想减轻负载，先比较什么？|密度|颜色|名称长短|相同体积下密度越小，质量越小。真实选材还要比较温度变化、疲劳和耐久性。
+太阳能电池板在飞行器进入阴影时输出下降，为什么要有储能设备？|在缺少光照时提供电能|使太阳永远可见|让化学能凭空增加|有光照时部分电能用于充电，阴影期储能装置放电。设计中还要留出损耗余量。
+`)
+
+</script>
+<script>
+// Each model returns [scene, live measurement, target reached, optional feedback].
+const labs = {}, D='#233c5d', B='#147bbc', Y='#ffbc35', R='#e65839', G='#0c9679', W='#fff'
+const fmt=n=>Number(n.toFixed(3)), rad=n=>n*Math.PI/180
+const box=(x,y,w,h,f=W,r=8,s=D)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" stroke="${s}" stroke-width="2"/>`
+const line=(a,b,c,d,s=D,w=3,dash='')=>`<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}"/>`
+const dot=(x,y,r,f=Y,s=D)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${s}" stroke-width="2" fill="${f}"/>`
+const label=(x,y,t,c=D,z=17)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="bold" fill="${c}" text-anchor="middle">${t}</text>`
+const path=(d,f='none',s=D,w=3)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const group=(x,y,s,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle})">${s}</g>`
+const arr=(a,b,c,d,s=R,w=4)=>line(a,b,c,d,s,w)+group(c,d,path('M0 0L-11 -6V6Z',s,s,1),Math.atan2(d-b,c-a)*180/Math.PI)
+const mark=(x,y,t,f=Y,w=94)=>box(x-w/2,y-19,w,31,f,14,'none')+label(x,y+3,t,f===D?W:D,16)
+const svg=s=>`<svg viewBox="0 0 580 260" aria-hidden="true"><defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#60dcee"/><stop offset="1" stop-color="#1984c7"/></linearGradient></defs>${s}</svg>`
+const grid=(x=44,y=221,n=10,step=49,by=1)=>line(x,y,x+step*n,y)+many(n+1,i=>line(x+i*step,y,x+i*step,y+6)+label(x+i*step,y+25,fmt(by*i),D,15))
+const dial=(t,u,min,max,val,step=1)=>({t,u,min,max,val,step})
+const pick=(t,options,val=0)=>({t,options:options.split('｜'),val})
+function lab(id,title,goal,controls,run,hint){labs[id]={title,goal,controls,run,hint}}
+function badges(a,b){return mark(165,36,a,W,197)+mark(430,36,b,W,223)}
+function bars(data,max){
+ const span=520/data.length
+ return line(30,210,550,210)+many(data.length,i=>{
+ let [t,v,u,c]=data[i],x=30+span*(i+.5),h=158*v/max
+ return box(x-span*.29,210-h,span*.58,Math.max(0,h),c||[Y,'#48caca','#ffa388'][i%3],7)+label(x,197-h,fmt(v)+' '+u)+label(x,237,t)
+ })
+}
+
+</script><script>
+const jade='#18ab95',violet='#9957da',sky='#67ceeb',rose='#ec6097',dark='#2b335e'
+const cap=(x,y,msg,color=D,size=17)=>label(x,y,msg,color,size)
+const chip=(x,y,msg,c='#ffffff',w=196)=>mark(x,y,msg,c,w)
+const atoms={H:'#fff',C:'#54617b',O:'#ff6564',N:'#61aaff',Cu:'#ef9156',Fe:'#a6b4c0',S:'#ffcd47',Cl:'#65d581',Na:'#ba94e8',Mg:'#b8dec9',Al:'#cccff0'}
+function bead(x,y,t,r=19,c=atoms[t]||Y){
+ return dot(x,y,r,c,dark)+dot(x-r*.35,y-r*.47,r*.25,'#ffffff99','none')+label(x,y+r*.31,t,t==='C'?W:dark,Math.min(19,r*(t.length>1?.76:.97)))
+}
+function mol(x,y,f,s=1){
+ let a=''
+ if(f==='H₂O')a=bead(0,0,'O',23)+bead(-23,17,'H',14)+bead(23,17,'H',14)
+ else if(f==='CO₂')a=bead(-32,0,'O')+bead(32,0,'O')+bead(0,0,'C')
+ else if(f==='CO')a=bead(-15,0,'C')+bead(15,0,'O')
+ else if(f==='CH₄')a=bead(0,0,'C')+many(4,i=>bead(i%2?20:-20,i>1?19:-19,'H',12))
+ else if(f.endsWith('₂'))a=bead(-15,0,f[0])+bead(15,0,f[0])
+ else a=bead(0,0,f)
+ return group(x,y,'<g transform="scale('+s+')">'+a+'</g>')
+}
+function rack(x,y,f,n,cols=2,s=.78){
+ return many(n,i=>mol(x+(i%cols-(Math.min(cols,n)-1)/2)*93*s,y+Math.floor(i/cols)*74*s,f,s))
+}
+function flask(x,y,c=sky,fill=1){
+ return group(x,y,path('M-23 -137V-80L-69 -9Q-74 4 -58 4H58Q74 4 69 -9L23 -80V-137Z','#ffffffa8')+
+ (fill?path('M-37 -52Q-13 -60 9 -51T39 -51L64 -10Q68 0 54 0H-54Q-68 0 -64 -10Z',c,'none'):'')+
+ box(-29,-142,58,9,W,4)+line(-43,-39,-55,-19,W,5)+many(4,i=>line(31+i*5,-46+9*i,40+i*5,-46+9*i,D,1.6)))
+}
+function glass(x,y,c=sky,h=92,pellets=0){
+ return group(x,y,path('M-69 -133H66V-14Q66 0 51 0H-51Q-66 0 -66 -14V-123Z','#ffffffb0')+
+ (h?box(-63,-h,126,h-2,c,8,'none')+path('M-63 '+(-h+3)+'q63 10 126 0','none',B,2):'')+
+ many(pellets,i=>dot(-52+i%11*10,-8-10*Math.floor(i/11),4,'#fff7cc','#ae7846'))+
+ many(6,i=>line(39,-21-i*18,i%2?61:53,-21-i*18,D,1.5))+line(-52,-111,-52,-28,'#ffffffa0',6))
+}
+function bubbles(x,y,count=6){
+ return '<g class="bubbles">'+many(count,i=>dot(x+(i*17)%37-18,y-i*13,3+i%4,'#ffffffcc',B))+'</g>'
+}
+function fire(x,y,s=1){
+ return group(x,y,'<g class="fire"><g transform="scale('+s+')">'+path('M0 0Q-65 -15 -30 -77L-19 -48Q-3 -80 -3 -111Q57 -48 32 -15Q22 0 0 0','#ff7242','#bd503d')+path('M0 -5Q-24 -18 0 -65Q35 -10 0 -5',Y,'none')+'</g></g>')
+}
+function two(a,b,txt='变化后'){return box(15,18,225,219,'#ffffff91',18,'#a3cce4')+box(340,18,225,219,'#ffffff91',18,'#a3cce4')+arr(253,132,325,132,jade,5)+label(128,49,'变化前')+label(451,49,txt)+a+b}
+lab('change','找出新物质','白狐小沫收到了三份变化记录。找到原子重新组合的一份，判断变化类型。',[pick('记录','冰融化｜水蒸发｜水分解'),pick('你的判断','物理变化｜化学变化')],(k,t)=>{
+ const before=k===0?rack(127,110,'H₂O',4,2,.88):many(4,i=>mol(79+(i%2)*72+(i>1?16:0),106+Math.floor(i/2)*64,'H₂O',.88))
+ const after=[many(4,i=>mol(402+(i%2)*72+(i>1?16:0),106+Math.floor(i/2)*64,'H₂O',.88)),many(4,i=>mol(389+i%2*125,86+Math.floor(i/2)*111,'H₂O',.8)),rack(450,102,'H₂',4,2,.71)+rack(450,198,'O₂',2,2,.7)][k]
+ return [two(before,after,k===2?'通电后':'变化后'),'红球 O　白球 H　·　观察小球如何组合',k===2&&t===1]
+},'先看变化后还有没有原来那种分子。只有分子间隔或排列变化时，没有生成新物质。')
+lab('volume','给飞船量取清水','选择最合适的量筒，在平视位置把水加到 18 mL。',[pick('量程','10 mL｜25 mL｜100 mL',2),dial('加水量','mL',0,25,10),pick('视线','俯视｜平视｜仰视')],(k,v,a)=>{
+ const max=[10,25,100][k],n=[10,25,20][k],h=Math.min(v,max)/max*180
+ return [box(178,21,103,205,'#ffffffa8')+box(150,226,156,12,D)+path('M181 '+(208-h)+'q48 12 97 0V222H181Z',sky,'none')+many(n+1,i=>line(245,214-i*180/n,277,214-i*180/n,D,1.4)+(i%(k===0?2:5)?'':label(313,220-i*180/n,fmt(i*max/n),D,15)))+line(233,214-h,454,214-h+(a-1)*22,R,2,'5 5')+dot(460,214-h+(a-1)*22,10,W)+dot(457,214-h+(a-1)*22,4,D)+label(85,127,max+' mL')+label(525,123,'视线'),v>max?'超量程，请换量筒':'每格 '+max/n+' mL · 对准凹液面最低处',k===1&&v===18&&a===1]
+},'选能一次量完且分度较细的量筒。视线与凹液面最低处相平。')
+lab('air','重建空气舱','在 100 格的干燥空气模型中还原氮气与氧气的近似体积百分比。',[dial('氮气','%',65,83,71),dial('氧气','%',10,25,16)],(n,o)=>{
+ const r=100-n-o
+ return [many(100,i=>dot(85+i%10*23,25+Math.floor(i/10)*23,9,i<n?sky:i<n+o?'#ff836f':Y,'#3b5b75'))+many(3,i=>dot(359,73+i*55,12,[sky,'#ff836f',Y][i])+label(453,80+i*55,['氮气 '+n+'%','氧气 '+o+'%',r<0?'总量超限':'其他 '+r+'%'][i])),r<0?'还需减少 '+(-r)+' 格':'体积百分比 · 每格 1%',n===78&&o===21]
+},'氧气约占 21%，氮气约占 78%，其他气体共约 1%。')
+lab('oxygen','寻回氧气瓶','从三瓶候选气体中找到能使带火星木条复燃的一瓶，选出证据支持的身份。',[pick('样品','甲｜乙｜丙'),pick('身份','氮气｜氧气｜二氧化碳')],(s,i)=>[box(194,58,192,180,'#ffffff99',17)+line(196,58,384,58,W,6)+line(290,16,290,162,'#904e25',13)+(s===1?fire(290,173,.82):dot(290,162,7,'#4e505c'))+chip(94,132,'甲乙丙'[s]+' 瓶',W,102)+label(470,135,s===1?'木条复燃':'火星熄灭'),s===1?'复燃 · 助燃性':'未复燃，仅此不能区分其余两瓶',s===1&&i===1],'氧气有助燃性，在三种候选中寻找让木条再次燃起的记录。仅为模拟。')
+lab('catalyst','催化剂竞速','模拟两组等量原料。切到有催化剂的曲线，找出首次达到 60 mL 的时间。',[pick('反应组','无催化剂｜有催化剂'),dial('时间','s',0,12,2)],(k,t)=>{
+ const q=(a,s)=>Math.min(60,(a?15:5)*s)
+ return [grid(60,207,12,38)+arr(60,207,60,22,D)+label(98,24,'mL')+label(550,211,'s')+many(4,i=>label(34,212-i*52,i*20)+line(60,207-i*52,516,207-i*52,'#98bdce',1,'3 4'))+many(2,i=>path('M60 207L'+(60+38*(i?4:12))+' 51H516','none',i?G:B,4))+dot(60+38*t,207-q(k,t)*2.6,9,Y)+label(369,35,'绿线有催化剂 · 示意数据',D,15),'同一时刻　有 '+q(1,t)+' mL　无 '+q(0,t)+' mL',k&&t===4]
+},'沿绿线找到上升转为平坦的位置。催化剂改变到达平台的时间，不改变平台高度。')
+lab('collect','气体档案员','原料为过氧化氢溶液和二氧化锰，目标用水置换法收集氧气。选匹配的发生条件与收集方式。',[pick('发生条件','固体加热｜固液常温'),pick('收集','排水法｜向上排空气法',1)],(a,b)=>[flask(135,190,a?sky:'#ccc')+(a?bubbles(135,166):fire(135,244,.4))+arr(229,128,334,128,G)+box(379,51,120,146,'#ffffff99')+(b?arr(439,174,439,73,B):box(340,145,202,79,'#65c9ed88')+bubbles(439,186))+label(443,248,b?'排空气':'排水')+label(136,28,a?'固＋液':'固体'),'模拟选型 · 氧气不易溶于水',a===1&&b===0],'反应物有液体，常温即可反应。题目指定利用氧气不易溶于水这一性质。')
+lab('station','布置监测点','选出同一时段两处的模拟 PM₂.₅ 数据，使校门读数比操场高 12 μg/m³。',[pick('校门采样','8 时｜12 时｜16 时',1),pick('操场采样','8 时｜12 时｜16 时',2)],(a,b)=>{
+ const x=[34,18,27][a],y=[22,16,21][b]
+ return [bars([['校门',x,'μg/m³'],['操场',y,'μg/m³']],42),a===b?'差值 '+(x-y)+' μg/m³':'采样时段不同，暂不比较',a===0&&b===0]
+},'两处都选同一时刻再相减，逐个比较不同时间段。')
+lab('particles','给气体留空间','密闭容器内有 8 个氧分子。压缩到原容积的一半，填入这时的氧原子总数。',[dial('相对体积','%',30,100,100,10),dial('氧原子','个',4,24,8)],(v,n)=>{
+ const w=4.2*v
+ return [box(47,45,430,155,'#ffffff99')+box(50+w,50,18,145,'#6b92ac')+line(68+w,122,562,122,D,12)+many(8,i=>mol(50+(i%4+.5)*w/4,85+Math.floor(i/4)*71,'O₂',.43))+label(287,234,'每对红球是一个 O₂ 分子'),'密闭 · 没有化学反应',v===50&&n===16]
+},'气体压缩时微粒间距变小。一个氧分子有两个氧原子。')
+function shell(p,e){
+ const levels=[Math.min(2,e),Math.min(8,Math.max(0,e-2)),Math.max(0,e-10)]
+ return dot(183,130,27,Y)+label(183,136,'+'+p)+levels.map((n,i)=>n?dot(183,130,46+i*30,'none','#80a5c0')+many(n,j=>dot(183+(46+i*30)*Math.cos(6.283*j/n),130+(46+i*30)*Math.sin(6.283*j/n),7,B)):'').join('')+label(413,90,'质子数 '+p)+label(413,134,'电子数 '+e)+chip(413,185,'电子层 '+levels.filter(Boolean).join(' · '),W,210)
+}
+lab('atom','造一枚镁离子','镁的原子序数是 12。调整核内质子和核外电子，组装 Mg²⁺。',[dial('质子数','个',6,18,8),dial('电子数','个',6,18,8)],(p,e)=>[shell(p,e),'净电荷数 '+(p>e?'+':'')+(p-e),p===12&&e===10],'质子数决定元素种类。带两个单位正电荷表示电子比质子少 2 个。')
+lab('element','破译元素坐标','查元素图鉴，找出第三周期、原子序数为 17 的元素，再选出它最常形成的简单离子所带电荷。',[dial('原子序数','',1,20,10),pick('离子电荷','＋1｜−1｜＋2')],(n,i)=>{
+ const a=elementsData[n-1]
+ return [box(205,24,170,213,'#f0fff5',18)+label(238,58,n)+label(290,126,a[1],G,55)+label(290,168,a[0],D,26)+label(290,207,'第 '+a[3]+' 周期'),'核电荷数 '+n,n===17&&i===1]
+},'氯原子最外层有 7 个电子，得到 1 个电子形成 Cl⁻。')
+lab('purify','净水塔改造','水样里有泥沙、色素和食盐。让模型去掉泥沙并吸附色素，保留溶解的盐。',[pick('第一层','空层｜滤纸'),pick('第二层','空层｜活性炭')],(a,b)=>[badges('原水','出水')+glass(151,210,'#dfa951',100,18)+arr(242,143,338,143,G)+glass(430,210,b?sky:'#dfa951',100,a?0:18)+label(290,249,'示意图 · 蓝色表示澄清水样，不可饮用'),[a?'无可见泥沙':'有泥沙',b?'色素减少':'仍有色素','含盐'].join(' · '),a&&b],'用滤纸分离难溶颗粒，活性炭吸附部分色素。这个模型不代表饮水处理合格。')
+lab('water','分子拆装台','让 4 个水分子分解。根据原子数守恒，补齐两种生成物分子。',[dial('H₂ 分子','个',1,6,2),dial('O₂ 分子','个',1,4,1)],(h,o)=>[two(rack(128,103,'H₂O',4,2,.92),rack(452,81,'H₂',h,3,.63)+rack(452,165,'O₂',o,3,.63),'通电后'),'右侧 H 原子 '+h*2+' 个，O 原子 '+o*2+' 个',h===4&&o===2],'4 个水分子共有 8 个 H 原子、4 个 O 原子。氢气和氧气都由双原子分子构成。')
+const sub=n=>n===1?'':String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])
+lab('formula','氧化铝晶片','铝在氧化物中为 +3 价，氧为 −2 价。用最简整数比拼出氧化铝的化学式。',[dial('铝原子数','',1,5,1),dial('氧原子数','',1,6,1)],(a,b)=>[label(290,57,'Al'+sub(a)+'O'+sub(b),dark,38)+many(a,i=>bead(290+(i-(a-1)/2)*50,109,'Al'))+many(b,i=>bead(290+(i-(b-1)/2)*50,169,'O'))+label(290,231,'只表示数量比，不表示实际结构',D,15),'化合价代数和　'+a+'×3 − '+b+'×2 ＝ '+(3*a-2*b),a===2&&b===3],'找 3 和 2 的最小公倍数，再分别除以 3 和 2。')
+lab('electro','双管计量器','模拟电解水。正极生成 12 mL 气体时停下，标记氢气所在的一侧。',[dial('模拟时间','格',1,10,3),pick('氢气在','正极｜负极')],(t,j)=>[many(2,i=>{
+ const x=160+260*i,v=t*(i?4:2)
+ return box(x-42,50,84,162,W)+box(x-40,51+v*3.85,80,159-v*3.85,sky,3,'none')+label(x,33,v+' mL')+label(x,240,i?'负极 −':'正极 ＋')
+ })+box(78,172,424,47,'#4acbef66'), '两管体积比（负∶正）＝ 2∶1',t===6&&j===1],'先看正极读数，氢气收集在体积较大的一侧。')
+
+</script><script>
+lab('mass','消失的质量','反应前称得 150 g，反应后容器和剩余物共 141.2 g。补上逸出气体，恢复质量平衡。',[dial('逸出气体','g',0,16,4,.2)],m=>{
+ const a=m-8.8
+ return [badges('反应前 150 g','反应后 141.2 g ＋ 气体')+path('M290 170l-35 66h70Z',jade)+group(290,170,line(-204,0,204,0,D,9)+box(-201,-71,108,66,Y)+label(-147,-31,'150 g')+box(93,-65,108,60,sky)+label(147,-30,'141.2 g')+box(93,-65-2*m,108,2*m,'#d6a9ff',2),a)+dot(290,170,10,Y),'反应后合计 '+fmt(141.2+m)+' g',m===8.8]
+},'天平右盘要补上反应前后示数之差，气体同样有质量。')
+const coef=n=>n===1?'':n
+lab('balance','修复反应方程式','镁在氧气中燃烧。配平 Mg ＋ O₂ → MgO，系数取最简正整数。',[dial('Mg 系数','',1,4,1),dial('O₂ 系数','',1,3,1),dial('MgO 系数','',1,6,1)],(a,b,c)=>[label(290,56,coef(a)+'Mg ＋ '+coef(b)+'O₂  →  '+coef(c)+'MgO',D,32)+label(350,22,'点燃',R,15)+many(2,j=>{let n=j?b*2:a,y=120+79*j,t=j?'O':'Mg'
+return many(n,i=>bead(240-i*38,y,t,15))+label(290,y+8,n===c?'＝':'≠',n===c?G:R,22)+many(c,i=>bead(340+i*38,y,t,15))}),'原子个数　Mg '+a+'∶'+c+'　O '+b*2+'∶'+c,a===2&&b===1&&c===2],'氧气分子含两个氧原子。先让两边的氧相等，再检查镁。')
+lab('supply','供氧预算','虚拟探测舱每分钟需要 4 格，连续 9 分钟。选择恰好满足需求且无剩余的投放计划。',[dial('每分钟','格',1,6,2),dial('持续时间','min',2,12,5)],(q,t)=>[bars([['需求',36,'格'],['供应',q*t,'格']],72),'供应量 '+q*t+' 格 · 持续 '+t+' min',q===4&&t===9],'总量相同也要核对每分钟的供应量。')
+lab('oxide','气体身份卡','在两个分子中找出相对分子质量为 44 的那个，选出它遇到适量澄清石灰水的现象。',[pick('分子','CO｜CO₂'),pick('石灰水','无明显变化｜变浑浊')],(k,t)=>[mol(156,130,k?'CO₂':'CO',2)+glass(431,194,t?'#fffeee':sky,84,t?14:0)+chip(156,48,'C 取 12 · O 取 16')+label(430,235,'预测现象'),'相对分子质量 '+(28+16*k),k&&t],'氧原子多一个，相对分子质量多 16。二氧化碳可生成碳酸钙沉淀。')
+lab('gas','碳酸钙账本','在稀盐酸足量的虚拟反应中，选择纯碳酸钙质量，使理论 CO₂ 产量为 6.6 g。再选择教材常用的收集方法。',[dial('碳酸钙','g',5,25,10),pick('收集方式','向下排空气｜向上排空气')],(m,a)=>[bars([['CaCO₃',m,'g'],['CO₂',m*.44,'g']],25)+arr(287,a?151:91,287,a?91:151,B),'100 g CaCO₃ 理论对应 44 g CO₂',m===15&&a===1],'二氧化碳密度比空气大，空气会从上方排出。箭头表示空气方向。')
+lab('carbonic','石蕊纸变色谜案','让紫色石蕊纸在气体样品中变红。试着分别改变气体种类和试纸的干湿状态。',[pick('气体','氮气｜二氧化碳'),pick('试纸','干燥｜用中性水润湿')],(g,w)=>[box(153,27,274,205,'#ffffff91',28)+many(12,i=>mol(194+i%3*96,55+45*Math.floor(i/3),g?'CO₂':'N₂',.36))+box(265,43,50,170,g&&w?'#f24e5a':violet,4)+label(80,125,g?'CO₂':'N₂',B,26)+label(506,125,w?'湿纸':'干纸'),g&&w?'试纸变红':'试纸保持紫色',g&&w],'二氧化碳溶于水后形成碳酸。用干纸和湿纸做对照。')
+lab('carbon','云岛减排计划','同等照明条件下，每盏灯每月节电 3 度。按模拟系数 0.5 kg CO₂/度，选择灯数使每月少排放 30 kg CO₂。',[dial('换灯数量','盏',2,32,10,2)],n=>[many(32,i=>bulbAt(62+i%8*65,43+56*Math.floor(i/8),i<n)),'节电 '+3*n+' 度 · 估计减排 '+1.5*n+' kg CO₂',n===20],'每盏每月减少 1.5 kg CO₂。')
+function bulbAt(x,y,on){return dot(x,y,18,on?Y:'#b1c4d4')+box(x-8,y+15,16,9,D,2)+line(x-6,y-7,x-2,y-10,W,4)}
+lab('burn','三把点火钥匙','只在模拟器内，找出使虚拟燃料持续燃烧的三个条件。',[pick('样品','砂石｜可燃物'),pick('氧气','隔绝｜充足'),pick('温度','低于着火点｜达到着火点')],(a,b,c)=>[box(180,185,220,31,a?'#bf7d46':'#979baa')+box(203,151,174,34,a?'#cf9050':'#abbaae')+(a&&b&&c?fire(290,160,1.23):'')+many(5,i=>b?mol(69+109*i,59+(i%2)*30,'O₂',.6):'')+label(290,244,'模拟条件，不做点火实验'),a&&b&&c?'燃烧条件齐全':'未满足全部条件',a&&b&&c],'缺少任意一个条件，普通可燃物都不能维持这里的燃烧。')
+lab('fuel','能量去哪了','模型一次输入 200 kJ。把有效利用率调到 65%，并填出散失的能量。',[dial('利用率','%',30,90,45,5),dial('预计损失','kJ',10,140,40,5)],(r,d)=>[bars([['输入',200,'kJ'],['有效利用',2*r,'kJ'],['预计损失',d,'kJ']],210),'两项合计 '+(r*2+d)+' kJ',r===65&&d===70],'输入能量减去有效利用的能量，就是散失的能量。')
+lab('control','对照组侦探','A 组为达到着火点的可燃物，氧气充足。选择 B 组条件，只检验氧气是否必要。',[pick('B 组氧气','充足｜隔绝'),pick('B 组温度','低于着火点｜与 A 相同')],(ox,h)=>[badges('A 组 · 氧气充足','B 组 · '+(ox?'隔绝氧气':'氧气充足'))+many(2,i=>box(80+280*i,183,137,29,'#c48352')+(!i||(!ox&&h)?fire(148+i*280,183,.98):'')+label(148+i*280,239,i&&!h?'低于着火点':'达到着火点')),'改变了 '+(ox+1-h)+' 个条件',ox&&h],'两组材料、温度相同，只改变是否接触氧气。')
+lab('alloy','为飞船选材料','挑选满足硬度指数至少 7、密度不高于 5 g/cm³ 的模拟合金。',[pick('样品','甲｜乙｜丙')],i=>{
+ const a=[4,9,7][i],b=[3,8,4][i]
+ return [bars([['硬度指数',a,''],['密度数值',b,'']],10),'同体积 10 cm³ 的质量 '+b*10+' g · 模拟数据',i===2]
+},'两项条件都要符合，先排除太重的，再看硬度。')
+lab('activity','铜的归宿','模拟三种金属接触盐溶液。请让铁片表面析出红色的铜。',[pick('金属','Ag｜Cu｜Fe'),pick('盐溶液','ZnSO₄｜CuSO₄')],(m,s)=>{
+ const ok=m===2&&s===1
+ return [glass(290,218,s?ok?'#99dcc4':'#5db8ed':'#c3e9fa',108)+box(270,21,40,175,['#ddd','#eb955c','#aab1ba'][m])+(ok?many(15,i=>dot(274+i%3*15,124+Math.floor(i/3)*14,6,'#cb663a','#9e4930')):'')+label(129,120,['银片','铜片','铁片'][m])+label(451,120,s?'硫酸铜':'硫酸锌'),ok?'析出铜，溶液颜色改变':'未观察到金属置换',ok]
+},'金属活动性 Zn ＞ Fe ＞ Cu ＞ Ag。盐溶液要能提供铜离子。')
+lab('ore','矿石精算师','矿石中 Fe₂O₃ 占 80%，其中铁占 70%。不计损耗，选矿石量使理论铁产量为 56 t。',[dial('矿石质量','t',50,150,75,5)],m=>[bars([['矿石',m,'t'],['Fe₂O₃',m*.8,'t'],['铁',m*.56,'t']],150),'理论产铁 '+fmt(m*.56)+' t',m===100],'先算氧化铁质量，再乘其中铁的质量分数。')
+lab('metalTest','排出活动顺序','比较表面状态相近、接触面积相同的样品。选一个能与稀盐酸反应产生氢气，且能从 ZnSO₄ 溶液中置换锌的金属。',[pick('样品','铜｜铁｜镁')],m=>[badges('稀盐酸','硫酸锌溶液')+glass(150,218)+glass(430,218)+many(2,i=>box(132+i*280,167,35,40,'#a1adb8'))+(m?bubbles(155,154,5):'')+(m===2?many(5,i=>dot(432,169+i*8,5,'#757d91')):''),['均无明显现象','只有左杯有气泡','左杯产生气体，右杯析出金属'][m],m===2],'活动性要同时排在 H 和 Zn 前面。')
+lab('recycle','回收站分选','来料 200 kg，金属占 60%。调整金属回收率，恰好回收 96 kg 金属。',[dial('金属回收率','%',30,100,65,5)],r=>[bars([['总来料',200,'kg'],['其中金属',120,'kg'],['回收金属',1.2*r,'kg']],200),'未回收金属 '+fmt(120-1.2*r)+' kg',r===80],'回收率的分母是来料中金属的质量。')
+lab('solution','均一性观察窗','寻找静置后不分层、含有溶质且无固体残留的一杯。观察时切到静置后。',[pick('加入水中','少量食盐｜食用油｜泥沙',2),pick('观察','刚搅拌｜静置后')],(a,b)=>{
+ let s=glass(290,224,sky,114)
+ if(!a)s+=many(20,i=>dot(240+25*(i%5),133+24*Math.floor(i/5),4,i%2?B:violet,'none'))
+ if(a&&!b)s+=many(17,i=>dot(242+(i*37)%98,121+(i*23)%93,5,a===1?Y:'#ab704c'))
+ if(a&&b)s+=a===1?box(227,93,126,36,Y,4,'none'):box(228,198,124,23,'#b77b48',5,'none')
+ return [s+label(290,48,'粒子示意 · 颜色为区分不同组分'),b?['均匀分散','出现油层','固体沉降'][a]:'等待静置',!a&&b]
+},'溶质溶解后以微粒形式均匀分散。泥沙会沉降，油与水会分层。')
+lab('solubility','温度与晶体','100 g 水中共加了 60 g 某固体。根据示意溶解度曲线调节温度，令 20 g 固体留在杯底。',[dial('温度','℃',0,80,60,10)],t=>{
+ const s=20+t/2,x=Math.min(s,60)
+ return [glass(115,219,sky,112,60-x)+grid(249,194,4,66,20)+arr(249,194,249,33,D)+label(366,26,'溶解度 / g')+line(249,146,513,50,B,4)+dot(249+3.3*t,194-2.4*s,8,Y)+label(414,245,'温度 / ℃')+many(3,i=>label(224,151-48*i,20+i*20)), '溶解度 '+s+' g · 未溶固体 '+(60-x)+' g',t===40]
+},'60 g 中留下 20 g，说明每 100 g 水溶解了 40 g。')
+lab('percent','稀释补给液','现有 80 g 溶质质量分数为 15% 的溶液。只加水，稀释到 10%。',[dial('加水','g',0,100,20,5)],a=>[badges('原溶液 80 g','稀释后 '+(80+a)+' g')+glass(150,224,'#788cdc',70)+arr(244,157,336,157,B)+glass(430,224,'rgba(80,80,220,'+70/(80+a)+')',70+.55*a),'质量分数 '+fmt(1200/(80+a))+'%',a===40],'原溶质质量为 12 g。除以目标质量分数得到新溶液总质量。')
+lab('mix','给溶液贴标签','配出总质量 100 g、质量分数 8% 的模拟氯化钠溶液。水的密度取 1 g/mL。',[dial('氯化钠','g',1,15,4),dial('水','mL',60,110,80)],(a,b)=>[glass(290,213,sky,(a+b)*.9)+chip(290,45,'NaCl 溶液')+label(112,160,'盐 '+a+' g')+label(459,160,'水 '+b+' mL'),'总质量 '+(a+b)+' g · 浓度 '+fmt(100*a/(a+b))+'%',a===8&&b===92],'盐的质量＝总质量×质量分数。用总质量减盐的质量就是所需水量。')
+lab('evap','盐田结晶','模拟卤水含水 100 g、盐 30 g，恒温下每 100 g 水最多溶盐 36 g。蒸发一部分水，析出 12 g 盐。',[dial('蒸发水','g',0,90,10,5)],a=>{
+ const m=Math.max(0,30-(100-a)*.36)
+ return [glass(290,201,sky,Math.max(15,110-a),Math.round(m))+label(290,40,'恒温 · 盐不挥发')+label(290,239,'白点代表晶体，数量仅示意'),'剩水 '+(100-a)+' g · 析出 '+fmt(m)+' g',fmt(m)===12]
+},'剩下的水能溶解 18 g 盐，恰好是基准溶解量的一半。')
+
+</script>
+<script>
+const spectrum=['#c11936','#e13945','#ef5544','#ff8035','#ffaf3a','#e7ce37','#a5cc44','#48ab61','#3caa99','#418dbc','#446cc0','#4a52ab','#59419e','#672f84','#462265']
+lab('ph','指示剂侦探','把样品调到 pH 11，选择一种能从无色变为红色或粉红色的指示剂。',[dial('样品 pH','',1,13,7),pick('指示剂','紫色石蕊｜无色酚酞')],(p,i)=>{
+ const color=i?(p<9?sky:p===9?'#f197b2':'#e63770'):(p<5?'#d43456':p>8?B:violet)
+ return [glass(290,168,color,80)+many(15,j=>box(27+35*j,193,35,22,spectrum[j],2,W)+label(44+35*j,236,j,D,14))+arr(44+p*35,163,44+p*35,187,D)+label(116,90,'常温 pH '+p)+label(459,92,i?'酚酞':'石蕊')+label(92,138,'示意色卡',D,14),['酸性','中性','碱性'][Math.sign(p-7)+1]+' · '+(i?p<9?'近似无色':'粉红至红色':p<5?'红色':p>8?'蓝色':'紫色附近'),p===11&&i]
+},'石蕊在明显碱性溶液中变蓝，酚酞在 pH 11 时显粉红至红色。蓝底透明杯表示无色。')
+lab('neutral','消失的离子','虚拟盐酸中有 8 份 H⁺。调节加入的 NaOH 所提供的 OH⁻ 数量，使其刚好中和。',[dial('加入 OH⁻','份',0,14,3)],n=>{
+ let h=Math.min(n,8)
+ return [chip(290,29,'H⁺ ＋ OH⁻ → H₂O',W,274)+many(8,i=>i<h?mol(78+i%4*142,92+Math.floor(i/4)*64,'H₂O',.7):chip(78+i%4*142,92+Math.floor(i/4)*64,'H⁺','#ffacbd',64))+many(Math.max(0,n-h),i=>chip(68+89*i,210,'OH⁻','#a6cdfb',76))+label(290,250,'仅展示参与反应的离子及新生成的水',D,14),n===8?'恰好中和':n>8?'OH⁻ 剩余 '+(n-8)+' 份':'H⁺ 剩余 '+(8-n)+' 份',n===8]
+},'每一份 H⁺ 恰好消耗一份 OH⁻，Na⁺ 和 Cl⁻ 仍留在溶液中。')
+lab('salt','寻找白色沉淀','选择两种盐的水溶液，让 Ca²⁺ 和 CO₃²⁻ 相遇。看哪组能生成难溶的碳酸钙。',[pick('样本 A','NaCl｜CaCl₂'),pick('样本 B','KNO₃｜Na₂CO₃')],(a,b)=>[badges(a?'CaCl₂':'NaCl',b?'Na₂CO₃':'KNO₃')+glass(290,224,a&&b?'#fffdfa':sky,103,a&&b?22:0)+arr(140,76,203,124,jade)+arr(440,76,377,124,jade),a&&b?'白色沉淀 CaCO₃↓':'未出现沉淀',a&&b],'氯化钙提供钙离子，碳酸钠提供碳酸根离子。')
+lab('react','反应观察室','找到使蓝色硫酸铜溶液出现蓝色沉淀的组合。观察四组模拟现象。',[pick('溶液','稀盐酸｜NaOH 溶液'),pick('样品','氧化铁｜硫酸铜溶液')],(a,b)=>{
+ const k=2*a+b
+ return [glass(290,220,['#f4c06d','#61bde9',sky,'#91ddef'][k],110)+(a?many(18,i=>dot(244+i%9*11,209-13*Math.floor(i/9),6,b?B:'#ad4932',b?'#275fc6':'#893625')):'')+chip(290,46,['红棕色固体溶解','无明显变化','固体未溶解','蓝色沉淀'][k],W,240),['生成氯化铁和水','无明显反应','常温下无明显反应','生成氢氧化铜和硫酸钠'][k],k===3]
+},'Cu²⁺ 与 OH⁻ 结合会得到难溶的 Cu(OH)₂。')
+lab('soil','温室对照实验','相同品种、光照和水分下，比较三组模拟记录。选择平均株高最大的 pH 组，并算出平均值。',[pick('土壤 pH','5｜6｜7'),dial('平均株高','cm',5,16,8)],(i,n)=>{
+ const sets=[[7,9,8],[12,11,13],[9,11,10]]
+ return [bars(sets[i].map((h,j)=>['样本 '+(j+1),h,'cm']),16),'当前三株合计 '+sets[i].reduce((a,b)=>a+b)+' cm',i===1&&n===12]
+},'逐组把三个数相加后除以 3。比较三组的平均数，不只比较最高的一株。')
+lab('space','给卫星配电','阴影期需 120 Wh。模拟电池每块可用 40 Wh、质量 2 kg。选最少块数，且结构件与电池共不超过 10 kg。',[dial('电池块数','块',1,5,2),pick('结构件','钢架 7 kg｜轻合金 4 kg')],(n,i)=>[dot(477,57,39,Y,'#f49c26')+path('M0 200Q300 90 580 200V280H0Z','#87c2fe',B)+box(212,67,156,109,'#ebf6fa')+many(2,j=>box(43+j*330,93,165,57,B)+many(6,k=>line(51+330*j+k*27,95,51+330*j+k*27,148,W,2)))+many(n,j=>box(224+j*27,95,21,53,jade,4))+label(290,222,'模拟选型 · 已扣除充放电损耗'),'可用电量 '+n*40+' Wh · 总质量 '+(n*2+(i?4:7))+' kg',n===3&&i===1]
+,'先算够用的最少电池数，再比较两种结构件组合后的总质量。')
+
+function attachHands(){
+ const drags={
+ volume:(x,y)=>[1,(214-y)*[10,25,100][values[0]]/180],
+ catalyst:x=>[1,(x-60)/38],particles:x=>[0,(x-50)/4.2],
+ electro:(x,y)=>[0,(y-51)/(x<290?7.7:15.4)],
+ carbon:(x,y)=>[0,Math.max(0,Math.min(3,Math.round((y-43)/56)))*8+Math.round((x-62)/65)+1],
+ solubility:x=>[0,(x-249)/3.3],ph:x=>[0,(x-44)/35],
+ mix:(x,y)=>[1,(213-y)/.9-values[0]],percent:(x,y)=>[0,(154-y)/.55],
+ neutral:x=>[0,Math.round((x-24)/38)]
+ }
+ const el=$('#figure'),mapper=drags[current.model]
+ if(!mapper)return
+ el.className='movable'
+ const info={volume:'上下拖动量筒中的水面。',solubility:'在曲线图上左右拖动改变温度。',ph:'直接点选色卡上的刻度。',carbon:'点击最后一盏需要更换的灯。',mix:'上下拖动液面微调水量。',percent:'拖动右边烧杯的液面改变水量。',electro:'拖动试管中的气液分界处。'}
+ say(info[current.model]||'可以直接在图中拖动，再用加减按钮微调。')
+ function move(e){
+ const s=el.querySelector('svg'),p=s.createSVGPoint()
+ p.x=e.clientX;p.y=e.clientY
+ const {x,y}=p.matrixTransform(s.getScreenCTM().inverse())
+ const [i,v]=mapper(x,y),c=model.controls[i]
+ change(i,fmt(Math.max(c.min,Math.min(c.max,c.min+Math.round((v-c.min)/c.step)*c.step))))
+ }
+ el.onpointerdown=e=>{if(e.isPrimary&&e.button===0){el.setPointerCapture(e.pointerId);move(e)}}
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)}
+}
+
+</script><script>
+const shapes={
+ atom:'<circle cx="32" cy="32" r="29" fill="#fff4ac"/><g fill="none" stroke-width="2.9" stroke="#225378"><ellipse cx="32" cy="32" rx="25" ry="10"/><ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="7" fill="#fa7957" stroke-width="2"/><circle cx="45" cy="13" r="5" fill="#46dfd5" stroke-width="2"/>',
+ star:'<path fill="#ffca27" stroke="#a35b18" stroke-width="3" d="M32 4 41 21 60 24 46 38 49 57 32 48 15 57 18 38 4 24 23 21Z"/><path fill="#fff796" stroke="none" d="M32 10 32 33 11 26 26 24Z"/>',
+ compass:'<circle cx="32" cy="32" r="29" fill="#ffbc28"/><circle cx="32" cy="32" r="22" fill="#defaff"/><path d="M31 8v6m0 36v6M8 32h6m36 0h6"/><path d="M50 12 39 39 25 25Z" fill="#ff5a37"/><path d="M14 52 39 39 25 25Z" fill="white"/><circle cx="32" cy="32" r="4" fill="#ffcc4b"/>',
+ book:'<path d="M3 14Q18 9 32 17Q46 9 61 14V54Q46 51 32 58Q18 51 3 54Z" fill="#28b6d4"/><path d="M7 8Q21 5 32 13Q43 5 57 8V47Q43 45 32 52Q21 45 7 47Z" fill="#fff8d7"/><path d="M32 13V51M13 20l12 3m-12 6 12 3m12-10 13-3m-13 12 13-3" stroke="#97572b"/><path d="M42 9v31l5-5 5 3V8Z" fill="#f26445" stroke-width="2"/>',
+ chest:'<path d="M6 29V20Q6 9 17 9H47Q58 9 58 20V29" fill="#c76234"/><path d="M6 27H58V54H6Z" fill="#e67a37"/><path d="M12 11V54H20V9ZM44 9V54H52V11Z" fill="#ffcf48"/><path d="M4 26H60V34H4ZM7 49H57V56H7Z" fill="#ffcf48"/><rect x="24" y="25" width="16" height="17" rx="4" fill="#ffe16c"/><path d="M32 32v4"/>',
+ game:'<path d="M18 16H46Q54 16 57 29L61 47Q62 58 52 55L41 44H23L12 55Q2 58 3 47L7 29Q10 16 18 16Z" fill="#7fdbe8"/><path d="M13 30h13M19.5 23v14" stroke-width="5"/><circle cx="40" cy="34" r="4" fill="#ffbe2a"/><circle cx="48" cy="26" r="4" fill="#f86a48"/><path d="M27 16V9H38"/>',
+ teacher:'<path d="M9 30V8H57V47H37M36 32 48 21M17 55v-6M6 55v-9q0-7 7-7h13l10-10"/><circle cx="20" cy="26" r="7"/>',
+ sound:'<path d="M6 24H17L33 10V54L17 40H6ZM42 23q9 9 0 18M50 13q18 19 0 38"/>',
+ mute:'<path d="M6 24H17L33 10V54L17 40H6ZM43 23l15 18m0-18L43 41"/>',
+ full:'<path d="M8 24V8H24M40 8H56V24M56 40V56H40M24 56H8V40"/>',
+ back:'<path d="M27 12 7 32 27 52M8 32H56"/>',
+ next:'<path d="M37 12 57 32 37 52M56 32H8"/>',
+ close:'<path d="M13 13 51 51M51 13 13 51"/>',
+ play:'<path d="M16 9 54 32 16 55Z" fill="currentColor"/>',
+ check:'<path d="M8 32 24 48 56 15"/>',
+ refresh:'<path d="M13 19a23 23 0 1 1 -3 22M11 6v17h17"/>',
+ bulb:'<path d="M25 46q0-6-7-13a19 19 0 1 1 28 0q-7 7-7 13ZM26 55H38M32 45V28"/>',
+ flag:'<path d="M12 57V7q10-6 21 0t21 0v28q-10 6-21 0t-21 0" fill="#ff7852"/>'
+}
+function ic(name,n=24){
+ const pic=['atom','compass','star','game','book','chest','flag'].includes(name)
+ return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 64 64" fill="none" stroke="${pic?'#173853':'currentColor'}" stroke-width="${pic?3.5:5}" stroke-linecap="round" stroke-linejoin="round">${shapes[name]}</svg>`
+}
+
+</script><script>
+'use strict'
+const $=s=>document.querySelector(s), main=$('#game'), modal=$('#sheet')
+const key='chem-quest-v1', initial=()=>({game:"chem-v1",stars:{},mistakes:[],last:0,sound:true,record:0})
+let state=initial(),localOK=true
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{localOK=false}
+let teacher=false,view='home',current,model,values,stage,cleared,attempt,logs,chosen,linked,tileOrder,roundQ,mode='all',book='',term='',clockId,remaining=60,score=[0,0],audioCtx,toastId
+const stars=(l)=>state.stars[l.id]||0
+const total=(ls=lessons)=>ls.reduce((s,l)=>s+stars(l),0)
+const part=i=>lessons.filter(l=>l.island===i)
+const nextLesson=(id=0)=>[...lessons.slice(id),...lessons.slice(0,id)].find(l=>stars(l)<3)||lessons[0]
+const button=(s,act,cls='',title='')=>`<button class="${cls}" onclick="${act}" ${title?'aria-label="'+title+'" title="'+title+'"':''}>${s}</button>`
+const iconBtn=(n,act,title)=>button(ic(n),act,'round',title)
+const starrow=n=>`<span class="starrow" aria-label="${n} 颗星">${many(3,i=>`<span class="${i<n?'':'empty'}">${ic('star',26)}</span>`)}</span>`
+function save(){try{localStorage.setItem(key,JSON.stringify(state));localOK=true}catch{localOK=false;toast('本机限制了存储，本次进度仅在当前页面有效。')}}
+function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>el.classList.remove('show'),3000)}
+function play(notes=[523],duration=.09,vol=.042){
+ if(!state.sound)return
+ try{
+ audioCtx ||= new (window.AudioContext||window.webkitAudioContext)()
+ const ctx=audioCtx
+ if(ctx.state==='suspended')ctx.resume()
+ notes.forEach((f,i)=>{
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*duration*.8
+ o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ o.start(t);o.stop(t+duration+.03)
+ })
+ }catch{}
+}
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.sound,.silent'))play([620],.06,.018)},true)
+function sound(){state.sound=!state.sound;save();document.querySelectorAll('.sound').forEach(e=>{e.innerHTML=ic(state.sound?'sound':'mute');e.title=e.ariaLabel=state.sound?'关闭声音':'开启声音'});play([523,784])}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('浏览器不支持全屏按钮，可以尝试按 F11。')}}
+function tools(){return button(ic(state.sound?'sound':'mute'),'sound()','round sound',state.sound?'关闭声音':'开启声音')+iconBtn('full','full()','切换全屏')}
+function popup(title,content,cls=''){
+ document.body.append($('#toast'));modal.className=cls
+ modal.innerHTML=`<header><h2>${title}</h2>${iconBtn('close','modal.close()','关闭')}</header><div class="sheetBody">${content}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
+function cleanup(){
+ modal.close();clearInterval(clockId);clockId=null;remaining=60
+ 
+}
+function home(){
+ cleanup();view='home'
+ document.body.className='world'
+ const l=nextLesson(state.last),all=total()===141
+ main.innerHTML=`<div class="ocean">
+ <div class="atlas"><div class="sea"></div>
+ ${islands.map(([name,tag,chs,x,y,color],i)=>{
+ const ls=part(i),n=total(ls),max=ls.length*3
+ return `<button onclick="catalog(${i})" class="island ${i===l.island&&!all?'active':''}" style="--x:${x}%;--y:${y}%;--tone:${color}" aria-label="${name}，${tag}，${n} 颗星">
+ <span class="place"><i>${max===n?'✓':i+1}</i>${name}</span><span class="iscore">${ic('star',19)}${n}<small>/ ${max}</small></span></button>`
+ }).join('')}
+ </div>
+ <div class="hud"><a href="../" aria-label="返回科学探险站" title="返回科学探险站" class="logo" style="text-decoration:none">${ic('atom',62)}<b data-t="化学奇境">化学奇境</b></a>
+ <div class="tools"><span class="coins">${ic('star',32)}${total()} <small>/ 141</small></span>${button(ic('teacher')+(teacher?'退出课堂':'课堂模式'),'toggleTeacher()','teacherBtn '+(teacher?'gold':''))}${tools()}</div></div>
+ <div class="dock">
+ <div class="guide"><img src="${foxURL}" alt=""><div class="intro"><b>${teacher?'课堂已开启':all?'全地图满星！':total()?'欢迎回来，小博士！':'小博士，准备好了吗？'}</b><span>${teacher?'自由选课，独立演示':l.book+' · '+l.code+' '+l.name}</span></div>
+ ${button(ic('play',22)+(teacher?'选择课程':all?'再玩一次':total()?'继续冒险':'开始冒险'),teacher?'catalog()':'start('+l.id+','+(all?0:stars(l))+')','gold launch')}</div>
+ <nav>${[['atom','元素图鉴','elements()'],['book','教材目录','catalog()'],['game','探险乐园','arcade()'],['chest','探索日志','journal()']].map(([n,t,f])=>button('<span>'+ic(n,44)+'</span>'+t,f,'shortcut')).join('')}</nav></div>
+ </div>`
+ if(!localOK)toast('当前浏览器限制了存储，进度仅在本次有效。')
+}
+function toggleTeacher(){
+ teacher=!teacher;score=[0,0];home()
+ if(teacher)catalog()
+}
+function catalog(i='all'){
+ mode=i;book='';term=''
+ const school=teacher?'课堂选课':'教材目录'
+ popup(typeof i==='number'?islands[i][0]+' · '+islands[i][1]:i==='review'?'错题重练':school,`
+ ${teacher?'<div class="banner">课堂模式 · 可记录实验、计时讨论、分组记分。操作不计入个人存档。</div>':''}
+ <div class="filter"><div id="tabs"></div><input id="search" type="search" placeholder="搜索知识点或题目" aria-label="搜索知识点或题目" oninput="term=this.value.trim();listCourses()"></div>
+ <div id="list"></div>`,'big')
+ listCourses()
+}
+function listCourses(){
+ const ls=lessons.filter(l=>(mode==='review'?state.mistakes.some(k=>k.split(':')[0]==l.id):mode==='all'||mode===l.island)&&(!book||book===l.book)&&(!term||[l.code,l.name,chapters[l.ch],l.note,l.model,task(l).goal,...l.qs.flat()].join(' ').includes(term)))
+ $('#tabs').innerHTML=['','九上','九下'].map(b=>button(b||'全部',`book='${b}';listCourses()`,book===b?'on':'')).join('')
+ let section=0
+ const pre=(mode==='all'||mode===0)&&(!book||book==='九上')&&'绪言 化学使世界变得更加绚丽多彩 材料 性质'.includes(term)?button('绪言　化学使世界变得更加绚丽多彩','intro()','introBtn'):''
+ $('#list').innerHTML=pre+ls.map(l=>{
+ let title=''
+ if(section!==l.ch){section=l.ch;title=`<h3>${l.book}　 第 ${section} 单元　${chapters[section]}</h3>`}
+ const wrong=state.mistakes.find(k=>k.split(':')[0]==l.id)
+ return title+`<div class="course">${button('<em>'+l.code+'</em><span>'+l.name+'</span>'+(teacher?'':starrow(stars(l))), 'start('+l.id+','+(mode==='review'?Number(wrong.split(':')[1]):0)+')','courseBtn')}${iconBtn('book','notes('+l.id+',true)','知识卡')}</div>`
+ }).join('')||'<p class="blank">没有匹配的关卡，换个关键词或册别试试。</p>'
+ $('#list').scrollTop=0
+}
+function notes(id,fromList=false){
+ const l=lessons[id],m=task(l)
+ if(fromList) {
+ const el=document.createElement('div');el.className='subnote'
+ el.innerHTML=`<h3>${l.code}　${l.name}</h3><p>${l.note}</p>${button('返回列表','this.parentElement.remove()')}${button('进入关卡','start('+id+')','gold')}`
+ modal.append(el);el.querySelector('button').focus()
+ return
+ }
+ popup('知识卡 · '+l.name,`<p class="note">${l.note}</p><h3>闯关提示</h3><p>${m.tiles?'看清每个现象对应的条件和结果。':m.hint}</p>${button('继续实验','modal.close()','gold')}`)
+}
+function journal(){
+ const n=lessons.filter(l=>stars(l)===3).length
+ popup('探索日志',`<div class="stats"><b>${n} / 47 关满星</b><b>${total()} / 141 颗星</b><b>配平最高 ${state.record} 分</b></div>
+ <div class="ach">${islands.map(([s,,c,x,y,color,award],i)=>{
+ const ls=part(i),f=total(ls),max=ls.length*3
+ return button(`<div class="medal ${f===max?'':'locked'}" style="--tone:${color}">${ic(f===max?'star':'compass',38)}</div><b>${award}</b><span>${s} · ${f} / ${max} 星</span><progress value="${f}" max="${max}"></progress>`,'catalog('+i+')')
+ }).join('')}</div>
+ <details><summary>单元宝箱　${state.keys?.length||0} / 11</summary><div class="chests">${chapters.map((name,i)=>button((state.keys?.includes(i)?'✓ ':'')+i+'. '+name,'treasure('+i+')')).join('')}</div></details><p>每关有一个动手任务和两道挑战。集齐岛上所有星星，就能点亮对应勋章。进度保存在本机当前浏览器。</p>
+ <div class="row">${button('错题重练（'+state.mistakes.length+'）',state.mistakes.length?"catalog('review')":"toast('还没有错题，继续探索吧！')",'gold')}${button('导出存档','downloadSave()')}${button('导入存档',"$('#restore').click()")}<input hidden id="restore" type="file" accept=".json" onchange="restoreSave(this.files[0])"></div>`)
+}
+function downloadSave(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='化学奇境-进度.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+async function restoreSave(file){
+ if(!file)return
+ try{
+ const data=JSON.parse(await file.text())
+ if(data.game!=="chem-v1"||!data.stars||!Array.isArray(data.mistakes)||!Number.isInteger(data.last)||!lessons[data.last])throw Error()
+ const incoming=initial()
+ for(let l of lessons)if([1,2,3].includes(data.stars[l.id]))incoming.stars[l.id]=data.stars[l.id]
+ incoming.mistakes=[...new Set(data.mistakes.filter(x=>typeof x==='string'&&/^\d{1,2}:[12]$/.test(x)&&lessons[x.split(':')[0]]))]
+ incoming.keys=[...new Set((data.keys||[]).filter(n=>Number.isInteger(n)&&n>0&&n<12))];incoming.arcade={};for(let i=1;i<6;i++){const n=data.arcade?.[i];if(Number.isInteger(n)&&n>=0&&n<=500)incoming.arcade[i]=n}
+ incoming.last=data.last;incoming.sound=!!data.sound;incoming.record=Number.isSafeInteger(data.record)&&data.record>=0&&data.record<=500?data.record:0
+ if(confirm('用这份存档（'+Object.values(incoming.stars).reduce((a,b)=>a+b,0)+' 星）替换当前进度吗？')){state=incoming;save();home();journal()}
+ }catch{toast('存档格式不正确，请选择游戏导出的 JSON 文件。')}
+}
+function start(id,index=0){
+ cleanup();view='lesson';current=lessons[id];model=task(current);logs=[];values=model.controls?.map(c=>c.val)||[]
+ if(!teacher){state.last=id;save()}
+ document.body.className='playing'+(teacher?' teaching':'')
+ main.innerHTML=`<div class="board"><div class="row top">
+ ${button(ic('back',21)+'地图','home()','paper')} ${button(ic('book',22)+'选关','catalog()','paper')}
+ <div class="trail">${current.book}　${current.code}　${current.name}</div>
+ ${teacher?button('退出课堂','toggleTeacher()','gold'):'<div id="earned">'+starrow(stars(current))+'</div>'}${tools()}</div>
+ ${teacher?classBar():''}<section id="desk"></section></div>`
+ go(index)
+}
+function classBar(){
+ return `<div class="classBar row"><b>课堂讨论</b>${button('计时 60 s','timer()','timer')}${iconBtn('refresh','resetTimer()','计时复位')}
+ ${[0,1].map(i=>button('队伍','addScore('+i+')','team')).join('')}${button('清分','score=[0,0];drawScores()')}${button('打印学习单','worksheet()')}</div>`
+}
+function drawScores(){document.querySelectorAll('.team').forEach((e,i)=>e.textContent=(i?'蓝':'红')+'队 '+score[i]+' ＋')}
+function drawTimer(){$('.timer').textContent=remaining?(clockId?'暂停 ':remaining===60?'计时 ':'继续 ')+remaining+' s':'重新计时'}
+function resetTimer(){clearInterval(clockId);clockId=null;remaining=60;drawTimer()}
+function timer(){
+ if(clockId){clearInterval(clockId);clockId=null}
+ else {if(!remaining)remaining=60;clockId=setInterval(()=>{remaining--;if(!remaining){clearInterval(clockId);clockId=null;play([660,880]);toast('讨论时间到！')}drawTimer()},1000)}
+ drawTimer()
+}
+function addScore(i){score[i]++;drawScores()}
+function go(i){
+ if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
+ stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
+ if(teacher)drawScores()
+ const m=model
+ let t=i?(i===1?'现象推理':'迁移挑战'):m.title
+ let g=i?current.qs[i-1][0]:m.goal
+ $('#desk').innerHTML=`<div class="steps">${['动手探索','思考挑战','举一反三'].map((s,j)=>button((!teacher&&stars(current)>j?'✓ ':j+1+'　')+s,'go('+j+')',i===j?'on':'')).join('')}</div>
+ <div class="lessonBody"><div class="mission"><div class="eyebrow">${ic('flag',22)}${islands[current.island][0]}　/　${chapters[current.ch]}</div><h1>${t}</h1><p class="goal">${g}</p>
+ <div class="tutor"><img src="${foxURL}" alt=""><div id="feedback" role="status">${i?'先想想依据，再选择答案。':m.tiles?(m.order?'按先后顺序点选，点已选项可撤回。':'先点左栏，再点右栏，找出所有搭档。'):'调整参数，看看会发生什么。'}</div></div></div>
+ <div class="activity"></div></div><div class="actions row">
+ ${button(ic('bulb',22)+(teacher?'知识卡':'看提示'),'notes('+current.id+')','help')}
+ ${!i&&!m.tiles?iconBtn('refresh','resetLab()','重置参数'):''}
+ ${teacher&&!i&&!m.tiles?'<button id="curtain" onclick="cloak()">先预测</button>'+button('记录数据','addLog()','')+button('对比 ( '+logs.length+' )','showLogs()','logsBtn'):''}
+ ${(current.practice||current.experiment)?button('探究工坊','showProject()','projectBtn'):''}
+ ${!i&&Object.hasOwn(scenes,current.model)?button('原子追踪','replay('+scenes[current.model]+')','projectBtn'):''}
+ ${button(ic('chest',24),'treasure('+current.ch+')','bonusBtn','单元宝箱')}
+ ${button(ic('atom',24),'elements()','bonusBtn','元素图鉴')}<div class="stretch"></div><div id="proceed"></div></div>`
+ if(i)quiz()
+ else if(m.tiles) puzzle()
+ else renderLab()
+ nextBtn()
+ window.scrollTo(0,0)
+}
+function nextBtn(){
+ let act=cleared?(stage===2?'finish()':'go('+(stage+1)+')'):stage?'judge()':model.tiles?'checkPuzzle()':'checkLab()'
+ let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):'检查任务'
+ $('#proceed').innerHTML=button(txt+ic('next',22),act,'gold silent')
+}
+function renderLab(){
+ $('.activity').innerHTML=`<div id="figure"></div><div id="read" aria-live="polite"></div>
+ <div class="controls">${model.controls.map((c,i)=>`<div class="control"><b>${c.t}</b>${c.options?'<div class="picks">'+c.options.map((s,j)=>button(s,'change('+i+','+j+')','p'+i)).join('')+'</div>':
+ `<div class="range">${button('−','stepBy('+i+',-1)','','减小'+c.t)}<input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${values[i]}" aria-label="${c.t}" oninput="change(${i},+this.value)" id="v${i}">${button('＋','stepBy('+i+',1)','','增大'+c.t)}<output id="out${i}"></output></div>`}</div>`).join('')}</div>`
+ drawLab();attachHands()
+}
+function stepBy(i,d){const c=model.controls[i];change(i,Math.max(c.min,Math.min(c.max,fmt(values[i]+d*c.step))))}
+function resetLab(){values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
+function change(i,n){
+ values[i]=n;drawLab()
+ if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
+}
+function drawLab(){
+ model.controls.forEach((c,i)=>{
+ const v=values[i]
+ if(c.options)document.querySelectorAll('.p'+i).forEach((el,j)=>{el.classList.toggle('on',v===j);el.setAttribute('aria-pressed',v===j)})
+ else{$('#v'+i).value=v;$('#out'+i).textContent=v+' '+c.u}
+ })
+ const [s,r]=model.run(...values)
+ $('#figure').innerHTML=svg(s)
+ $('#read').textContent=r
+}
+function checkLab(){
+ if($('.activity').classList.contains('conceal'))cloak()
+ const [,r,ok,hint]=model.run(...values)
+ if(ok)win('任务达成！'+r)
+ else fail(hint||model.hint)
+}
+function addLog(){
+ logs.push([...values.map((v,i)=>{let c=model.controls[i];return c.options?c.options[v]:v+' '+c.u}),model.run(...values)[1]])
+ $('.logsBtn').textContent='对比 ( '+logs.length+' )';toast('已记录第 '+logs.length+' 组')
+}
+function showLogs(){
+ if(!logs.length)return toast('调整参数后，用“记录数据”保存一组读数。')
+ const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ popup('实验记录 · '+current.name,'<div class="scroll"><table>'+row([...model.controls.map(c=>c.t),'结果'])+logs.map(row).join('')+'</table></div>'+button('清空本节记录',"logs=[];modal.close();document.querySelector('.logsBtn').textContent='对比 ( 0 )'")+button('继续实验','modal.close()','gold'),'big')
+}
+
+</script><script>
+function puzzle(){
+ tileOrder=shuffle(model.tiles.map((_,i)=>i))
+ if(tileOrder.every((v,i)=>v===i))tileOrder.push(tileOrder.shift())
+ paintTiles()
+}
+function paintTiles(){
+ const {order,tiles}=model
+ const opts=tileOrder.map(i=>button((!order&&linked.includes(i)?(i+1)+' · ':'')+tiles[i][order?0:1],'pickTile('+i+')',linked.includes(i)?'done':'')).join('')
+ if(order){
+ $('.activity').innerHTML='<div class="order">'+tiles.map((_,i)=>button((i+1)+'　'+(linked[i]===undefined?'…':tiles[linked[i]][0]),'undoTile('+i+')',linked[i]===undefined?'slot':'on')).join('')+'</div><div class="choices">'+opts+'</div>'
+ }else{
+ $('.activity').innerHTML='<div class="pairs"><div>'+tiles.map(([s],i)=>button((linked.includes(i)?(i+1)+' · ':'')+s,'selectLeft('+i+')',linked.includes(i)?'done':chosen===i?'on':'')).join('')+'</div><div>'+opts+'</div></div>'
+ }
+}
+function undoTile(i){if(!cleared){linked.splice(i,1);paintTiles()}}
+function selectLeft(i){if(!cleared&&!linked.includes(i)){chosen=i;paintTiles()}}
+function pickTile(i){
+ if(cleared||linked.includes(i))return
+ if(!model.order){
+ if(chosen<0)return say('先点左边的一张卡片。')
+ if(chosen!==i)return fail('这两张卡片对不上，再想想“'+model.tiles[chosen][0]+'”。')
+ say('配对成功！'+model.tiles[i].join(' · '),'good')
+ chosen=-1
+ }
+ linked.push(i);paintTiles();play([392+linked.length*82])
+ if(!model.order&&linked.length===model.tiles.length)checkPuzzle()
+}
+function checkPuzzle(){
+ if(linked.length!==model.tiles.length)return say('还有 '+(model.tiles.length-linked.length)+' 项待完成。')
+ const err=linked.findIndex((v,i)=>v!==i)
+ if(model.order&&err!==-1)return fail('从第 '+(err+1)+' 步开始需要调整，点上方已选的步骤可撤回。')
+ win(model.order?'顺序正确，线索串起来了！':'所有线索都配对了！')
+}
+function quiz(){
+ const q=current.qs[stage-1]
+ roundQ=shuffle([1,2,3])
+ $('.activity').innerHTML='<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+}
+function choose(i){
+ if(cleared)return
+ chosen=i
+ document.querySelectorAll('.quiz button').forEach((e,j)=>e.classList.toggle('on',i===j))
+}
+function judge(){
+ const key=current.id+':'+stage,q=current.qs[stage-1]
+ if(!teacher&&chosen<0)return say('请先选择一个答案。')
+ if(!teacher&&roundQ[chosen]!==1){
+ if(!state.mistakes.includes(key))state.mistakes.push(key)
+ save()
+ const wrong=document.querySelectorAll('.quiz button')[chosen]
+ wrong.className='wrong';wrong.disabled=true;chosen=-1
+ return fail(q[4]+' 再选一次试试。')
+ }
+ if(!teacher&&!attempt)state.mistakes=state.mistakes.filter(k=>k!==key)
+ document.querySelectorAll('.quiz button').forEach((e,i)=>{e.className=roundQ[i]===1?'done':chosen===i?'wrong':'';e.disabled=true})
+ win(q[4])
+}
+function say(s,c=''){
+ const f=$('#feedback');f.textContent=s;f.className=c
+}
+function fail(s){attempt++;say(s,'oops');play([292,230],.13)}
+function win(s){
+ cleared=true
+ if(!teacher){
+ state.stars[current.id]=Math.max(stars(current),stage+1);save()
+ $('#earned').innerHTML=starrow(stars(current))
+ }
+ say(s,'good');nextBtn();play([523,659,784],.13)
+ const e=document.createElement('div');e.className='spark';e.innerHTML=many(8,i=>'<i style="--i:'+i+'">'+ic('star',24)+'</i>')
+ $('#desk').append(e);setTimeout(()=>e.remove(),1000)
+}
+function finish(){
+ const id=current.id,ls=part(current.island),master=total(ls)===ls.length*3
+ const next=teacher?lessons[(id+1)%47]:nextLesson(id+1)
+ const done=!teacher&&total()===141
+ if(!teacher){state.last=next.id;save()}
+ popup(teacher?'本节小结':done?'全地图满星！':master?'获得勋章 · '+islands[current.island][6]:'本站完成！',`<div class="finish"><img src="${foxURL}" alt="">${teacher?'':starrow(stars(current))}<h3>${current.code}　${current.name}</h3><p>${current.note}</p></div>
+ <div class="row">${button('回到地图','home()')}${button('重新挑战','start('+id+')')}${done?button('查看日志','journal()','gold'):button('下一关 · '+next.name,'start('+next.id+')','gold')}</div>`)
+ play([523,659,784,1046],.19)
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||modal.open||view!=='lesson'||e.target.tagName==='INPUT')return
+ if(e.key==='Escape')home()
+ if(stage&&'abcABC123'.includes(e.key))choose('abc123'.indexOf(e.key.toLowerCase())%3)
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#proceed button')?.click()}
+})
+
+</script>
+<script>
+function cloak(){
+ const activity=$('.activity')
+ const hide=activity.classList.toggle('conceal')
+ $('#curtain').textContent=hide?'看结果':'先预测'
+ if(hide)say('先预测接下来会发生什么，再点“看结果”。')
+ else say('把看到的变化和预测对照，找出原因。')
+}
+function worksheet(){
+ const {name,code,qs,book}=current
+ const m=model
+ document.querySelectorAll("#worksheet").forEach(el=>el.remove())
+ const form=document.createElement('article')
+ form.id='worksheet'
+ const cells=m.tiles?shuffle(m.tiles.map((t,i)=>m.order?t[0]:t[1])).map((s,i)=>'<li>'+s+'</li>').join(''):''
+ const randomQs=qs.map(([q,...rest],i)=>'<div class="prompt"><b>'+(i+1)+'. '+q+'</b><div>'+shuffle(rest.slice(0,3)).map((s,i)=>'　'+'ABC'[i]+'. '+s).join('　')+'</div><div class="writing">理由</div></div>').join('')
+ const tableHead=m.tiles?'':m.controls.map(c=>'<td>'+c.t+(c.u?'（'+c.u+'）':'')+'</td>').join('')
+ form.innerHTML=`<header>化学奇境　/　${book}　/　${code}　　　　　　　 姓名 ____________　组别 _______</header>
+ <h1>${name}</h1><h3>一　${m.title}</h3><p>${m.goal}</p>
+ ${m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>预测改变哪一个量会影响结果？<div class="writing"></div><div class="writing"></div></div></div>
+ <h3>二　记录三次尝试</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
+ <h3>${m.tiles?'二':'三'}　用证据解释</h3><div class="writing">我发现</div><div class="writing">依据是</div>
+ <h3>${m.tiles?'三':'四'}　换个情境</h3>${randomQs}
+ <footer>${current.practice?'根据模拟数据陈述结论，并说明还需要哪些证据。':'涉及药品、火焰和气体的实验只在模拟器中操作。'}　·　化学奇境</footer>`
+ document.body.append(form)
+ window.addEventListener('afterprint',()=>form.remove(),{once:true})
+ window.print()
+}
+
+</script><script>
+// Common classroom relative atomic masses, rounded for use in calculations.
+const weights={H:1,He:4,Li:7,Be:9,B:11,C:12,N:14,O:16,F:19,Ne:20,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,Ar:40,K:39,Ca:40,Sc:45,Ti:48,V:51,Cr:52,Mn:55,Fe:56,Co:59,Ni:59,Cu:64,Zn:65,Br:80,Kr:84,Ag:108,I:127,Ba:137,Pt:195,Au:197,Hg:201,Pb:207,Sn:119}
+const elementsData=[]
+;[
+ ['氢氦','H He'],
+ ['锂铍硼碳氮氧氟氖','Li Be B C N O F Ne'],
+ ['钠镁铝硅磷硫氯氩','Na Mg Al Si P S Cl Ar'],
+ ['钾钙钪钛钒铬锰铁钴镍铜锌镓锗砷硒溴氪','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'],
+ ['铷锶钇锆铌钼锝钌铑钯银镉铟锡锑碲碘氙','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe'],
+ ['铯钡镧铈镨钕钷钐铕钆铽镝钬铒铥镱镥铪钽钨铼锇铱铂金汞铊铅铋钋砹氡','Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn'],
+ ['钫镭锕钍镤铀镎钚镅锔锫锎锿镄钔锘铹𬬻𬭊𬭳𬭛𬭶鿏𫟼𬬭鿔鿭𫓧镆𫟷鿬鿫','Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og']
+].forEach(([names,syms],r)=>syms.split(' ').forEach((s,j)=>{
+ const f=r>=5&&j>=2&&j<=16
+ const col=f?j+1:j+(r===0&&j?16:r>0&&r<3&&j>=2?10:r>=5&&j>16?-14:0)+1
+ elementsData.push([[...names][j],s,weights[s],r+1,col,f?r+3:r+1])
+}))
+const elMap=Object.fromEntries(elementsData.map((a,i)=>[a[1],i]))
+function elements(){
+ popup('元素图鉴',`<div class="row libnav">${button('元素周期表','elements()','on')}${button('化学式拆解','formulaTool()')}${button('原子追踪','replay()')}<input type="search" oninput="findElement(this.value)" id="elSearch" placeholder="名称、符号或序数" aria-label="查找元素"></div><div id="elInfo"></div><div class="scroll"><div class="periodic">${elementsData.map(([n,s,w,p,c,r],i)=>`<button style="grid-row:${r};grid-column:${c}" class="el ${w?'common':''}" onclick="elementInfo(${i})" aria-label="${i+1} ${s} ${n}"><small>${i+1}</small>${s}</button>`).join('')}<b style="grid-column:1/3;grid-row:8">镧系</b><b style="grid-column:1/3;grid-row:9">锕系</b></div></div><p>蓝绿色格子附初中计算常用近似相对原子质量。题目给定数值时以题目为准。可横向滑动，部分生僻字需系统字体支持。</p>`,'big')
+ elementInfo(7)
+}
+function findElement(v){
+ v=v.trim().toLowerCase()
+ const i=elementsData.findIndex(([n,s],i)=>s.toLowerCase()===v||n===v||String(i+1)===v)
+ if(i===-1){$('#elInfo').textContent='输入完整符号，如 Na，或输入 11。';return}
+ elementInfo(i)
+ modal.querySelector('.el.activeEl').scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function elementInfo(i){
+ const [n,s,w,p]=elementsData[i]
+ $('#elInfo').innerHTML='<strong>'+s+' · '+n+'</strong>　原子序数 '+(i+1)+'　质子数 '+(i+1)+'　第 '+p+' 周期'+(w?'　相对原子质量约 '+w:'')
+ modal.querySelectorAll('.el').forEach((b,j)=>b.classList.toggle('activeEl',i===j))
+}
+function formulaTool(){
+ popup('化学式拆解',`<div class="row libnav">${button('元素周期表','elements()')}${button('化学式拆解','formulaTool()','on')}</div>
+ <p>输入一个化学式，区分大小写。支持括号和数字下标，不加系数、电荷或结晶水分隔点。</p>
+ <input id="formulaText" aria-label="化学式" maxlength="40" value="Ca(OH)2" oninput="showFormula()" autocomplete="off" spellcheck="false"><div class="row examples">${['H2O','Ca(OH)2','Al2(SO4)3','NaHCO3','CO2','C6H12O6'].map(f=>button(f,"$('#formulaText').value='"+f+"';showFormula()")).join('')}</div>
+ <div id="counts"></div>`,'big');showFormula()
+}
+function parseFormula(txt){
+ const text=txt.trim().replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replaceAll('（','(').replaceAll('）',')')
+ let index=0
+ const readNum=()=>{
+ const m=text.slice(index).match(/^\d+/)
+ if(!m)return 1
+ if(m[0].startsWith('0')||m[0].length>3)throw Error('下标请使用 1 至 999。')
+ index+=m[0].length;return Number(m[0])
+ }
+ function block(depth){
+ const counts={}
+ if(depth>4)throw Error('括号层数过多。')
+ while(index<text.length&&text[index]!==')'){
+ let unit
+ if(text[index]==='('){
+ index++;unit=block(depth+1)
+ if(text[index++]!==')')throw Error('少了右括号。')
+ }else{
+ const symbol=text.slice(index).match(/^[A-Z][a-z]?/)?.[0]
+ if(!symbol||!Object.hasOwn(elMap,symbol))throw Error('第 '+(index+1)+' 个字符附近无法识别，请检查元素符号和大小写。')
+ index+=symbol.length;unit={[symbol]:1}
+ }
+ const f=readNum()
+ for(const [s,v] of Object.entries(unit)){counts[s]=(counts[s]||0)+v*f;if(counts[s]>1e9)throw Error("原子数过大，请输入较简单的化学式。")}
+ }
+ if(!Object.keys(counts).length)throw Error('请输入完整的化学式。')
+ return counts
+ }
+ const data=block(0)
+ if(index!==text.length)throw Error('右括号多了。')
+ return data
+}
+function showFormula(){
+ const out=$('#counts')
+ try{
+ const data=Object.entries(parseFormula($('#formulaText').value))
+ const m=data.reduce((a,[s,n])=>a+weights[s]*n,0)
+ out.innerHTML='<table><tr><td>元素</td><td>原子数</td><td>质量贡献</td><td>质量分数</td></tr>'+data.map(([s,n])=>'<tr><td>'+elementsData[elMap[s]][0]+' '+s+'</td><td>'+n+'</td><td>'+(weights[s]?weights[s]+' × '+n+' ＝ '+weights[s]*n:'—')+'</td><td>'+(m?fmt(weights[s]*n*100/m)+'%':'—')+'</td></tr>').join('')+'</table><p>'+data.length+' 种元素 · '+(m?'相对原子质量总和 '+m:'部分相对原子质量未收录，仅显示组成')+'。按所写化学式统计，不判断物质是否实际存在。</p>'
+ }catch(e){out.textContent=e.message}
+}
+function intro(){
+ let step=0
+ const prompts=[
+ ['空气舱需要一扇透明的观察窗，选哪种材料？',['透明玻璃','普通钢板','木板'],'玻璃透光，能让我们观察舱内。材料的性质决定用途。'],
+ ['导线的外皮需要绝缘，选哪一种？',['绝缘橡胶','裸铜丝','铝箔'],'铜、铝会导电，绝缘橡胶适合用作外皮。'],
+ ['设备设计完成，怎样检验换材料是否更好？',['保持条件相同，比较多次测试结果','只听广告','只挑最好的一次'],'证据能帮你检验猜想。接下来跟着小沫，从变化和性质开始探险。']
+ ]
+ function show(){
+ const [q,opts,why]=prompts[step]
+ popup('绪言 · 化学使世界变得更加绚丽多彩','<h3>修建云岛实验室　'+(step+1)+' / 3</h3><p>'+q+'</p><div class="row introChoices">'+shuffle(opts).map(o=>button(o,'')).join('')+'</div><p id="introReply" role="status"></p><div id="introNext"></div>')
+ modal.querySelectorAll('.introChoices button').forEach(b=>b.onclick=()=>{
+ if(b.textContent!==opts[0]){$('#introReply').textContent='想想材料的性质和使用条件，再试一次。';b.disabled=true;return}
+ modal.querySelectorAll('.introChoices button').forEach(e=>e.disabled=true);b.className='done';play([540,780]);$('#introReply').textContent=why
+ $('#introNext').innerHTML=button(step===2?'进入第一关':'下一步','','gold')
+ $('#introNext button').onclick=()=>++step===3?start(0):show()
+ })
+ }
+ show()
+}
+
+</script><script>
+const projects={
+ '2.4':['辨认氧气的证据','选取两种收集方式，对比装置标签与题目要求。','分别说明“气体是氧气”和“瓶口处已含高浓度氧气”的证据有何区别。'],
+ '2.5':['比较两处空气记录','分别记录 8 时、12 时、16 时的成对数据，计算差值。','哪一时段差别最大？记录当天风、天气、附近施工等可能的影响因素。'],
+ '3.4':['画出原子模型的演变','用纸片画出实心球、带有电子的球、核式模型、分层模型。给每个模型写一条能解释的证据。','指出相邻两个模型改变了什么。图上哪些特征只是示意？'],
+ '4.4':['反推水的组成','模拟时间取 2、5、8 格，分别记正、负极的气体体积和比值。','哪组数据支持 2∶1？用分子数比和原子守恒解释，说明为何不能把体积比当作质量比。'],
+ '4.5':['画一座净水塔','用纸片设计沉降、过滤和吸附模块，标出每一层能减少哪些杂质。回到 4.1 比较组合。','用浊度、颜色、流量评价，列出仍无法保证去除的污染物。模型出水不可饮用。'],
+ '5.3':['审核供给曲线','比较相同总量、不同持续时间的三种方案。例如每分钟 4 格持续 9 分钟和每分钟 6 格持续 6 分钟。','画时间轴，指出哪一分钟供给不足。只讨论虚拟数据，不制作或使用供氧设备。'],
+ '6.4':['找出变色所需条件','依次比较氮气中的湿纸、二氧化碳中的干纸和二氧化碳中的湿纸。','哪两组能说明水的作用？哪两组能说明 CO₂ 的作用？写下观察，再写解释。'],
+ '6.5':['为教室做减排账本','查灯具标示功率和每天照明时间，比较两种相同照度的方案。只用照片或纸面数据。','分别报告节电量、模拟排放因子和估计减排量。说明核算是否含制造和回收。'],
+ '7.3':['让证据只回答一个问题','保持温度不变只改变供氧，再保持供氧不变只改变温度。比较两组结果。','标注研究变量、保持相同的条件与观察结果。不在家点火验证。'],
+ '7.4':['画一条家庭能源时间线','记录不同时期家庭用能类型，区分一次能源和二次能源。按完成相同加热任务比较费用。','说明年代、样本量和误差来源。只分析历史信息，不操作燃具。'],
+ '8.4':['推断金属活动顺序','固定模拟条件，依次选铜、镁、铁，记录两杯现象。','标出能与稀盐酸反应的样品。哪份证据能把镁和铁的活动性区分开？'],
+ '8.5':['设计分选路线','用材料名称卡片模拟回收物。先挑出可磁选的铁，再给其余材料找回收渠道。','计算投入和可用产出之比。区分分选率与后续加工回收率。不要接触未知废物。'],
+ '9.4':['核对配液误差','先完成 100 g、8% 的目标。固定盐量，再分别把水量调高和调低 2 mL。','对比质量分数，解释溶质损失与水量错误分别造成什么影响。'],
+ '9.5':['追踪盐和泥沙的去向','画一条分离流程，用两种颜色追踪盐和泥沙，标出滤液、滤渣和晶体。','指出哪些环节可能造成损失。若称得 5.1 g 湿产品，能据此断定有 5.1 g 纯盐吗？'],
+ '9.6':['给盐田做物料平衡','比较蒸发水量 10、30、50 g 时的剩水和结晶量。','检查初始盐量是否等于已溶盐量加析出盐量。怎样处理含其他盐的母液？'],
+ '10.4':['分辨反应现象','把两种液体、两种样品列成 2×2 表格。逐一记录是否有固体减少、颜色改变或沉淀。','写出出现蓝色沉淀的反应式，指出肉眼没看见变化时还需要什么证据。'],
+ '10.5':['比较不同土壤组','为三组模拟数据分别求平均值和最高、最低之差。把平均值画成柱形图。','哪组平均值最高？说清本次数据适用于哪种实验范围，列出水分、温度等控制变量。'],
+ '11.3':['查一项中国航天器的材料应用','从中国载人航天工程网或国家航天局公开资料选择一个案例，记录资料名称和日期。','给出部件、材料或能源、要求和证据。把实际公开参数与本游戏的模拟选型数据分开。']
+}
+function showProject(){
+ const [t,s,q]=projects[current.code]
+ popup('探究工坊 · '+t,'<h3>小组任务</h3><p>'+s+'</p><h3>用什么证据回答？</h3><p>'+q+'</p><p class="banner">涉及化学品、燃烧和气体的活动只在模拟器中进行。课堂实物实验由老师组织。</p>'+button('回到任务','modal.close()','gold'))
+}
+let bonus
+function chestTask(ch,n){
+ return [null,
+ ['量筒中原有 10 mL 水，加入一些水后读数为 '+(10+n)+' mL。加入多少毫升？',n,'mL','用末读数减去初读数。'],
+ ['按氧气占空气体积 21% 估计，'+100*n+' mL 干燥空气中约有多少毫升氧气？',21*n,'mL','总体积乘以 0.21。'],
+ ['镁离子 Mg²⁺ 有 12 个质子，'+n+' 个这样的离子共有多少个电子？',10*n,'个','每个镁原子失去两个电子形成镁离子。'],
+ [n+' 个 Ca(OH)₂ 化学式单位中，氧原子共有多少个？',2*n,'个','括号右下角的 2 对 O 和 H 同时有效。'],
+ ['按 2H₂O 通电分解的方程式，'+18*n+' g 水完全分解，生成氢气多少克？取 H＝1，O＝16。',n*2,'g','36 g 水对应 4 g 氢气。'],
+ [n*12+' g 碳在足量氧气中完全转化为 CO₂，理论生成多少克 CO₂？取 C＝12，O＝16。',44*n,'g','12 g 碳对应 44 g 二氧化碳。'],
+ ['输入能量 '+50*n+' kJ，利用率 60%，有效利用多少千焦？',30*n,'kJ','输入能量乘利用率。'],
+ ['含铁质量分数为 70% 的纯氧化铁有 '+n*10+' g，含铁多少克？',7*n,'g','纯氧化铁质量乘铁的质量分数。'],
+ ['向 '+(100-2*n)+' g 水中加 '+2*n+' g 食盐，完全溶解，质量分数为百分之几？',2*n,'%','用食盐质量除以溶液总质量，再乘 100。'],
+ ['模拟体系中有 '+n*2+' 份 H⁺ 和 '+n+' 份 OH⁻，充分反应后剩几份 H⁺？',n,'份','H⁺ 和 OH⁻ 一比一结合成水。'],
+ ['每 100 g 样品含有 12 mg 某元素，'+n*50+' g 样品含有多少毫克？',6*n,'mg','取样质量除以 100 g，再乘 12 mg。']
+ ][ch]
+}
+function treasure(ch){
+ bonus=chestTask(ch,3+Math.floor(Math.random()*7))
+ popup('单元宝箱 · '+chapters[ch],`<p class="note">${bonus[0]}</p>
+ <form class="row" onsubmit="openChest(${ch});return false"><input autofocus type="number" id="guess" step="any" required placeholder="输入数值" aria-label="数值">${bonus[2]}
+ <button class="gold">打开宝箱</button></form><p id="clue" role="status"></p>
+ ${button('看思路',"$('#clue').textContent=bonus[3]")}${button('换一题','treasure('+ch+')')}${button('返回任务','modal.close()')}`)
+}
+function openChest(ch){
+ if(Math.abs($('#guess').valueAsNumber-bonus[1])<.00001){
+ if(!teacher){state.keys||=[];if(!state.keys.includes(ch))state.keys.push(ch);save()}
+ $('#clue').textContent='宝箱已打开！'+bonus[3]
+ play([523,784,1046],.17)
+ }else{$('#clue').textContent='再核对一下单位和计算。'+bonus[3];play([330,220])}
+}
+
+</script>
+<script>
+// A constant set of labeled atoms is rearranged into product groups.
+// Paths demonstrate bookkeeping only, not the time course of a reaction.
+const tracks=[
+ ['水的分解','2H₂O　→　2H₂↑ ＋ O₂↑','通电','两组氢原子分别组成两个氢分子，两个氧原子组成一个氧分子。',[
+ ['O',160,146,266,190],['O',420,146,314,190],
+ ['H',127,116,139,92],['H',193,116,175,92],['H',387,116,405,92],['H',453,116,441,92]]],
+ ['过氧化氢的分解','2H₂O₂　→　2H₂O ＋ O₂↑','二氧化锰作催化剂','每个过氧化氢分子比水分子多一个氧原子。催化剂没有写入两侧的原子清单。',[
+ ['O',126,127,132,101],['O',174,127,266,182],['O',406,127,314,182],['O',454,127,448,101],
+ ['H',94,98,99,131],['H',206,156,165,131],['H',374,156,415,131],['H',486,98,481,131]]],
+ ['甲烷完全燃烧','CH₄ ＋ 2O₂　→　CO₂ ＋ 2H₂O','点燃','碳原子进入二氧化碳，四个氢原子分成两组进入水。氧原子分别进入两种产物。',[
+ ['C',290,128,290,85],['O',84,128,126,162],['O',132,128,242,85],['O',448,128,338,85],['O',496,128,454,162],
+ ['H',260,98,93,192],['H',260,158,159,192],['H',320,98,421,192],['H',320,158,487,192]]],
+ ['中和反应','H⁺ ＋ OH⁻　→　H₂O','溶液中的离子','只追踪参与反应的离子。H⁺ 与 OH⁻ 一比一结合形成水，溶液中还有其他离子和水分子。',[
+ ['H',146,141,257,143],['O',395,111,290,113],['H',428,141,323,143]]]
+]
+const scenes={change:0,water:0,electro:0,catalyst:1,collect:1,fuel:2,neutral:3}
+let replayFrame=0
+function replay(which=0){
+ cancelAnimationFrame(replayFrame)
+ const [name,equation,condition,why,list]=tracks[which]
+ const counts={}
+ const points=list.map(([s,x,y,a,b])=>({s,x,y,a,b,num:counts[s]=(counts[s]||0)+1}))
+ popup('原子追踪 · '+name,'<div class="row replays">'+tracks.map(([n],i)=>button(n,'replay('+i+')',which===i?'on':'')).join('')+
+ '</div><div class="trackHead"><small>'+condition+'</small><h2>'+equation+'</h2></div><div id="stageView"></div><div class="row scrub">'+
+ button('播放','','gold')+'<input type="range" min="0" max="100" value="0" aria-label="反应回放进度">'+button('回到起点','')+'</div><p>'+why+'</p><small>圆点后的编号用于跟踪同一个原子。路径仅演示原子归属，不表示实际运动、反应步骤或空间构型。</small>','big')
+ const scrub=$('.scrub input'),btn=$('.scrub button'),panel=$('#stageView')
+ const draw=()=>{
+ const p=Number(scrub.value)/100,f=p*p*(3-2*p)
+ let scene=label(290,27,p===0?'反应前':p===1?'反应后':'原子去向示意',D,17)
+ for(const {s,x,y,a,b,num} of points){
+ const bend=which===2&&s==='H'&&num%2===1?-36:0
+ const cx=x+(a-x)*f,cy=y+(b-y)*f+bend*Math.sin(Math.PI*f)
+ const r=s==='H'?18:24
+ scene+=dot(cx,cy,r,atoms[s],dark)+dot(cx-r*.37,cy-r*.55,r*.2,'#ffffff9a','none')+label(cx,cy+5,s+'·'+num,s==='C'?W:dark,14)
+ }
+ if(which===3&&p===0)scene+=label(165,117,'+',D,22)+label(444,100,'−',D,24)
+ panel.innerHTML=svg(scene+label(290,247,Object.entries(counts).map(([s,n])=>s+' 原子 '+n+' 个').join('　 ·　 '),D,17))
+ }
+ function pause(){
+ cancelAnimationFrame(replayFrame);replayFrame=0
+ btn.textContent=+scrub.value===100?'重播':'播放'
+ }
+ btn.onclick=()=>{
+ if(replayFrame){pause();return}
+ if(+scrub.value===100)scrub.value=0
+ const t0=performance.now()-35*Number(scrub.value)
+ btn.textContent='暂停'
+ function tick(t){
+ if(!modal.open||!panel.isConnected){pause();return}
+ scrub.value=Math.min(100,Math.floor((t-t0)/35));draw()
+ if(+scrub.value===100)pause()
+ else replayFrame=requestAnimationFrame(tick)
+ }
+ replayFrame=requestAnimationFrame(tick)
+ }
+ scrub.oninput=()=>{pause();draw()}
+ $('.scrub button:last-child').onclick=()=>{scrub.value=0;pause();draw()}
+ draw()
+}
+
+</script><script>
+// Five rounds per game. Each game keeps its own record outside classroom mode.
+const miniGames=[
+ ['守恒天平','调系数，让左右两边的原子一样多','⚖'],
+ ['分子工坊','选取原子，拼出一个分子的组成','⚛'],
+ ['符号翻翻乐','翻出对应的元素名称和符号','?'],
+ ['浓度调配师','增减水量，配出指定质量分数','%'],
+ ['无色迷局','用虚拟指示剂辨别酸碱性','pH'],
+ ['材料分拣站','把传送带上的物品送到材料箱','♻']
+]
+const equations=[
+ [['Mg','O₂','MgO'],2,'点燃'],
+ [['H₂O','H₂','O₂'],1,'通电'],
+ [['Al','O₂','Al₂O₃'],2,'点燃'],
+ [['H₂O₂','H₂O','O₂'],1,'MnO₂'],
+ [['NaOH','H₂SO₄','Na₂SO₄','H₂O'],2,'']
+]
+let runGame
+function best(i){return i?state.arcade?.[i]||0:state.record}
+function arcade(){
+ popup('探险乐园','<p>每项挑战 5 轮，每轮 100 分。试错一次扣本轮 10 分，可以一直尝试。'+(teacher?'课堂练习不保存成绩。':'')+'</p><div class="miniList">'+miniGames.map(([title,desc,icon],i)=>button('<span>'+icon+'</span><b>'+title+'</b><small>'+desc+'</small><em>最高 '+best(i)+' 分</em>','launchMini('+i+')')).join('')+'</div>','big')
+}
+function launchMini(i){
+ cleanup();view='arc';document.body.className='playing'
+ runGame={i,n:0,points:0,sequence:shuffle([2,3,7,10,12])}
+ main.innerHTML='<div class="board mini"><div class="row top">'+button(ic('back',21)+'地图','home()','paper')+button('探险乐园','arcade()','paper')+'<div class="trail">'+miniGames[i][0]+(teacher?' · 课堂练习':'')+'</div>'+tools()+'</div><section id="desk"></section></div>'
+ miniRound()
+}
+function miniRound(){
+ const g=runGame,{i,n}=g
+ g.won=false;g.value=100;g.msg=''
+ if(i===0){g.counts=equations[n][0].map(()=>1)}
+ if(i===1){g.atoms=[];g.target=['H₂O','CO₂','NH₃','CH₄','C₂H₆O'][n]}
+ if(i===2){
+ const list=['H C O N','Na Cl K Ca','Al Mg Si P','Zn Fe Ag Cu','Ba He Mn Hg'][n].split(' ')
+ g.cards=shuffle(list.flatMap(s=>[s,elementsData[elMap[s]][0]]));g.matches=[];g.up=[]
+ }
+ if(i===3){g.salt=[5,10,10,15,20][n];g.goal=[5,10,8,12,16][n];g.water=80}
+ if(i===4){g.ph=g.sequence[n];g.tests=[]}
+ if(i===5){
+ g.items=shuffle([
+ [['铜线',0],['玻璃杯',1],['塑料薄膜',2]],
+ [['不锈钢碗',0],['陶瓷瓶',1],['涤纶布',2]],
+ [['铝箔',0],['水泥',1],['尼龙绳',2]],
+ [['黄铜钥匙',0],['瓷砖',1],['聚乙烯袋',2]],
+ [['钛合金框',0],['石英玻璃',1],['合成橡胶圈',2]]
+ ][n]);g.pos=0
+ }
+ drawMini()
+}
+function tally(){
+ const [terms,split]=equations[runGame.n],totals={}
+ terms.forEach((f,j)=>{for(const [s,count] of Object.entries(parseFormula(f))){
+ totals[s]??=[0,0];totals[s][+(j>=split)]+=count*runGame.counts[j]
+ }})
+ return totals
+}
+function drawMini(){
+ const g=runGame,{i,n,won}=g
+ const act=(text,a=0,b=0,c='')=>button(text,'miniMove('+a+','+b+')',c)
+ let html='',goal='',check=false
+ if(i===0){
+ const [terms,split,cond]=equations[n]
+ goal='只调整系数，找出最简整数比。'
+ html='<div class="equation">'+terms.map((s,j)=>(j===0?'':j===split?'<b><small>'+cond+'</small>⟶</b>':'+')+'<div>'+act('＋',j,1)+'<strong><em>'+g.counts[j]+'</em>'+s+'</strong>'+act('−',j,-1)+'</div>').join('')+'</div><div class="tally">'+Object.entries(tally()).map(([s,[l,r]])=>'<div class="'+(l===r?'equal':'')+'">'+s+'　'+l+(l===r?' = ':l>r?' > ':' < ')+r+'</div>').join('')+'</div>';check=true
+ }
+ if(i===1){
+ goal='收集 '+g.target+' 中一个分子所含的全部原子。'
+ html='<div class="atomBin">'+(g.atoms.map((s,j)=>act(s,j,-1,'bead '+s)).join('')||'点击下方原子放入，点已放入的原子撤回')+'</div><div class="tally">'+['C','O','H','N'].map((s,j)=>act(s,j,1,'bead '+s)).join('')+'</div>';check=true
+ }
+ if(i===2){
+ goal='翻两张牌，匹配元素名和符号。配错后点下一张继续。'
+ html='<div class="flips">'+g.cards.map((s,j)=>act(g.up.includes(j)||g.matches.includes(j)?s:'?',j,0,g.matches.includes(j)?'done':g.up.includes(j)?'on':'flip')).join('')+'</div>'
+ }
+ if(i===3){
+ goal='食盐 '+g.salt+' g 全部溶解。调节水量，让溶质质量分数达到 '+g.goal+'%。'
+ html='<div class="tank"><span style="height:'+((g.salt+g.water)/1.8)+'%"></span><b>水 '+g.water+' g<br>溶液 '+(g.water+g.salt)+' g</b></div><div class="tally">'+[-20,-5,5,20].map(v=>act((v>0?'＋':'−')+Math.abs(v)+' g 水',v)).join('')+'</div>';check=true
+ }
+ if(i===4){
+ goal='用不同份的未知溶液做虚拟检测，再判断酸碱性（25 ℃）。'
+ const result=[g.ph<5?'红色':g.ph>8?'蓝色':'紫色',g.ph>9?'红色':'无色','pH 约 '+g.ph]
+ html='<div class="tally">'+['紫色石蕊','无色酚酞','pH 试纸'].map((s,j)=>act(s,j,1,g.tests.includes(j)?'on':'')).join('')+'</div><div class="samples">'+(g.tests.map(j=>'<div><span style="background:'+(['红色','蓝色','紫色','无色'].includes(result[j])?({'红色':'#ff7084','蓝色':'#6fb4ff','紫色':'#b48ced','无色':'#eefbff'})[result[j]]:'#fed278')+'"></span>'+result[j]+'</div>').join('')||'选择上面的检测工具')+'</div><div class="tally">'+['酸性','中性','碱性'].map((s,j)=>act(s,j)).join('')+'</div>'
+ }
+ if(i===5){
+ goal='按主要材料分类，连续分对三件物品。'
+ html='<div class="belt">'+g.items.map(([s],j)=>'<strong class="'+(j<g.pos?'passed':j===g.pos?'now':'')+'">'+(j<g.pos?'✓ ': '')+s+'</strong>').join('')+'</div><div class="tally">'+['金属材料','无机非金属材料','有机合成材料'].map((s,j)=>act(s,j)).join('')+'</div>'
+ }
+ $('#desk').innerHTML='<div class="miniStats">第 '+(n+1)+' / 5 轮　 ·　 累计 '+g.points+' 分</div><h1>'+goal+'</h1><div class="playzone" '+(won?'inert':'')+'>'+html+'</div><div class="miniFoot"><p role="status">'+g.msg+'</p>'+(won?button(n===4?'查看成绩':'下一轮','advanceGame()','gold'):check?button('检查','miniMove(99)','gold'):'')+'</div>'
+}
+function miniMove(a,b){
+ const g=runGame,{i,n}=g
+ if(g.won)return
+ const error=s=>{g.msg=s;g.value=Math.max(0,g.value-10);play([290,213])}
+ const pass=s=>{g.won=true;g.points+=g.value;g.msg=s+'　＋'+g.value+' 分';play([480,620,790]);if(n===4&&!teacher){
+ if(i===0)state.record=Math.max(best(i),g.points)
+ else{state.arcade??={};state.arcade[i]=Math.max(best(i),g.points)}
+ save()
+ }}
+ g.msg=''
+ if(i===0){
+ if(a!==99)g.counts[a]=Math.max(1,Math.min(9,g.counts[a]+b))
+ else if(Object.values(tally()).some(([l,r])=>l!==r))error('黄色的元素还没有配平。对照两侧的原子数。')
+ else if([2,3,5,7].some(x=>g.counts.every(k=>k%x===0)))error('数量相等了！再把所有系数约成最简比。')
+ else pass('原子守恒！书写时系数 1 省略。')
+ }
+ if(i===1){
+ if(a===99){
+ const counts=parseFormula(g.target),match=Object.entries(counts).every(([s,c])=>g.atoms.filter(v=>v===s).length===c)&&g.atoms.every(s=>counts[s])
+ if(match)pass('组成正确！这里统计的是原子种类和数目。')
+ else error('核对符号右下角的数字，没写数字表示 1。')
+ }else if(b===-1)g.atoms.splice(a,1)
+ else if(g.atoms.length<10)g.atoms.push(['C','O','H','N'][a])
+ else g.msg='原子盘已满，点击盘里的原子即可撤回。'
+ }
+ if(i===2){
+ if(g.matches.includes(a))return
+ if(g.up.length===2)g.up=[]
+ if(g.up.includes(a))return
+ g.up.push(a)
+ if(g.up.length===2){
+ const [x,y]=g.up.map(j=>g.cards[j])
+ if(elementsData.some(([name,s])=>(x===s&&y===name)||(y===s&&x===name))){
+ g.matches.push(...g.up);g.up=[]
+ if(g.matches.length===8)pass('四对元素都找到了！')
+ else g.msg=x+' 和 '+y+' 是一对！'
+ }else error('两张牌未配对，记住位置再试。')
+ }
+ }
+ if(i===3){
+ if(a!==99)g.water=Math.max(60,Math.min(160,g.water+a))
+ else if(g.salt*100===g.goal*(g.salt+g.water))pass('调配成功！溶质质量 ÷ 溶液质量 × 100% ＝ '+g.goal+'%。')
+ else error('当前约 '+fmt(g.salt*100/(g.salt+g.water))+'%，试试'+(g.salt*100>g.goal*(g.salt+g.water)?'增加':'减少')+'水量。')
+ }
+ if(i===4){
+ if(b===1){if(!g.tests.includes(a))g.tests.push(a)}
+ else if(!g.tests.length||g.tests.length===1&&g.tests[0]===1&&g.ph<=7)g.msg='证据还不够。酚酞无色时还要用其他方式判断。'
+ else if(a===(g.ph<7?0:g.ph===7?1:2))pass('判定正确，样品的 pH 为 '+g.ph+'。')
+ else error('再看看检测结果，25 ℃ 时中性溶液的 pH 为 7。')
+ }
+ if(i===5){
+ if(g.items[g.pos][1]!==a)error('合金属于金属材料，普通玻璃和陶瓷属于无机非金属材料。')
+ else if(++g.pos===3)pass('三个材料箱都装对了！')
+ else g.msg='分拣正确！请看下一件。'
+ }
+ drawMini()
+}
+function advanceGame(){
+ const g=runGame
+ if(g.n<4){g.n++;miniRound();return}
+ popup(miniGames[g.i][0]+' · 完成','<h1>'+g.points+' / 500 分</h1><p>'+(teacher?'本次为课堂练习。':'历史最高 '+best(g.i)+' 分')+'</p><div class="row">'+button('再玩一次','launchMini('+g.i+')')+button('其他游戏','arcade()','gold')+button('地图','home()')+'</div>')
+}
+
+</script><script>home()</script></body></html>
