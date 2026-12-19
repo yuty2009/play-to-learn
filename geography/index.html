@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="时空奇旅 · 跟着线索在地图上探索中国与世界的历史和地理。64 个关卡，支持个人闯关、课堂演示与中外对照。">
+<meta name="theme-color" content="#102f37">
+<base href="../">
+<title>地理探险 · 时空奇旅 · Chrono Atlas</title>
+<link rel="icon" href="history/guide.svg">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="places.js"></script>
+<script defer src="data.js"></script>
+<script defer src="china-history.js"></script>
+<script defer src="world-history.js"></script>
+<script defer src="china-geo.js"></script>
+<script defer src="world-geo.js"></script>
+<script defer src="rivers.js"></script>
+<script defer src="pairs.js"></script>
+<script defer src="map.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body data-subject="geography">
+<header>
+ <a class="brand" href="./" title="打开关卡目录"><img src="history/guide.svg" alt=""><span>时空奇旅<small>CHRONO ATLAS</small></span></a>
+ <nav aria-label="探索路线"><div id="region"><button data-area="c">中国</button><button data-area="w">世界</button></div>
+ <div id="subject"><button data-class="h">历史</button><button data-class="g">地理</button></div></nav>
+ <div class="tools"><button id="library" data-icon="book">关卡<span>目录</span></button><button id="teach" data-icon="board">课堂<span>模式</span></button><button id="profile" data-icon="star" aria-label="我的旅程与成绩"><span id="score">0</span></button></div>
+</header>
+<main>
+ <section id="map" aria-label="交互地图">
+  <canvas tabindex="0" aria-label="方向键平移地图，使用加减按钮缩放"></canvas>
+  <div class="pins"></div>
+  <div class="over"><button id="layer" data-icon="stack">图层</button><button id="wide" data-icon="globe">全景</button><button id="compare" data-icon="compare">中外对照</button></div>
+  <button id="full" data-icon="full" aria-label="切换全屏" title="切换全屏"></button>
+  <div class="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="fit" data-icon="target" aria-label="回到关卡视野" title="回到关卡视野"></button></div>
+  <button class="mapNote" id="about">地形示意 · Natural Earth ⓘ</button>
+ </section>
+ <aside><img id="art" alt=""><article id="panel"></article></aside>
+</main>
+<footer>
+ <div class="timeline"><button id="prev" aria-label="上一关">‹</button><div><b id="trackName"></b><small id="level"></small></div><button id="next" aria-label="下一关">›</button></div>
+ <div id="rail"></div>
+</footer>
+<dialog id="popup" aria-labelledby="modalTitle"><div class="modalBar"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 以使用地图。</noscript>
+</body>
+</html>
