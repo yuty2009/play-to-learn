@@ -330,6 +330,37 @@ summary{cursor:pointer;font-weight:800;padding-bottom:12px}
  #worksheet .prompt{margin:5pt 0}
  #worksheet footer{margin-top:13pt;color:#53677b;font-size:9pt}
 }
+.reviewBtn{justify-content:flex-start;text-align:left;line-height:1.6}
+.reviewBtn small{background:none;margin:0;padding:0;color:var(--blue)}
+.diplomaBtn{margin:12px 0}
+.diploma{background:linear-gradient(150deg,#fff7d9,#fffdf6 43%,#e8f6ff);border:6px double #af7b2b;border-radius:14px;text-align:center;padding:26px 10px;margin:0 auto 24px;color:#183c52;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.diploma .starrow{justify-content:center;gap:7px}
+.diploma h1{font-size:clamp(24px,4vw,40px);margin:16px auto}
+.diploma p{font-weight:bold;margin:15px auto}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);margin:18px auto;gap:13px;max-width:550px}
+.badges b{border-top:5px solid;background:#fff;border-radius:12px;padding:12px 2px;box-shadow:0 4px 12px #36507514}
+.badges small{display:block;color:#536773}
+#feedback{overflow-wrap:anywhere}
+@media(max-width:530px){.badges{grid-template-columns:1fr 1fr;gap:7px}.diploma p{font-size:14px}.badges b{font-size:15px;padding-block:6px}}
+@media(min-width:761px) and (max-height:850px){
+ .activity:has(.order) button{min-height:44px;padding:7px;font-size:16px}
+ .activity:has(.order) .order,.activity:has(.order) .choices{gap:7px}
+ .activity:has(.order) .choices{margin-top:12px}
+ .pairs:has(button:nth-child(5)) button{min-height:43px;padding:7px;font-size:16px}
+}
+@media(max-width:760px){
+ .activity:has(.order) button{min-height:40px;padding:6px;font-size:14px}
+ .activity:has(.order) .order,.activity:has(.order) .choices{gap:6px}
+ .activity:has(.order) .choices{margin-top:12px}
+}
+@media print{
+ body:has(dialog[open] .diploma)>:not(dialog),dialog:has(.diploma) header,dialog:has(.diploma) .row{display:none!important}
+ dialog[open]:has(.diploma){position:static;display:block;max-height:none;width:100%;max-width:none;box-shadow:none;border:0;background:white;overflow:visible;animation:none}
+ dialog:has(.diploma)::backdrop{background:white;backdrop-filter:none}
+ dialog:has(.diploma) .sheetBody{padding:0}
+ .diploma{margin:12mm auto;padding:12mm 5mm}
+ .diploma .starrow svg{height:34px;width:34px}
+}
 </style><style>:root{--ink:#282851;--deep:#25224c;--blue:#5045a1;--paper:#fffdf5;--shade:0 4px 0 #29294d,0 8px 13px #35216040}
 .logo b:before{-webkit-text-stroke-color:#282851}
 .iscore,.coins{background:#272550f7}
@@ -424,6 +455,8 @@ summary{cursor:pointer;font-weight:800;padding-bottom:12px}
  .equation:has(>div:nth-of-type(4)) button{width:39px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){.bubbles circle,.fire,.belt .now{animation:none}}
+.mathNote{font-size:16px;background:#e7f7e7;border-left:4px solid #29806d;border-radius:9px;padding:12px;line-height:1.8;overflow-wrap:anywhere}
+#counts table{min-width:285px}
 </style>
 </head><body>
 <main id="game"></main><dialog id="sheet"></dialog><div id="toast" role="status"></div>
@@ -870,6 +903,7 @@ const key='chem-quest-v1', initial=()=>({game:"chem-v1",stars:{},mistakes:[],las
 let state=initial(),localOK=true
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{localOK=false}
 let teacher=false,view='home',current,model,values,stage,cleared,attempt,logs,chosen,linked,tileOrder,roundQ,mode='all',book='',term='',clockId,remaining=60,score=[0,0],audioCtx,toastId
+let reviewing=false
 const stars=(l)=>state.stars[l.id]||0
 const total=(ls=lessons)=>ls.reduce((s,l)=>s+stars(l),0)
 const part=i=>lessons.filter(l=>l.island===i)
@@ -908,6 +942,7 @@ function cleanup(){
  
 }
 function home(){
+ reviewing=false
  cleanup();view='home'
  document.body.className='world'
  const l=nextLesson(state.last),all=total()===141
@@ -949,8 +984,11 @@ function listCourses(){
  $('#list').innerHTML=pre+ls.map(l=>{
  let title=''
  if(section!==l.ch){section=l.ch;title=`<h3>${l.book}　 第 ${section} 单元　${chapters[section]}</h3>`}
- const wrong=state.mistakes.find(k=>k.split(':')[0]==l.id)
- return title+`<div class="course">${button('<em>'+l.code+'</em><span>'+l.name+'</span>'+(teacher?'':starrow(stars(l))), 'start('+l.id+','+(mode==='review'?Number(wrong.split(':')[1]):0)+')','courseBtn')}${iconBtn('book','notes('+l.id+',true)','知识卡')}</div>`
+ if(mode==='review')return title+state.mistakes.filter(k=>k.split(':')[0]==l.id).map(k=>{
+ const n=Number(k.split(':')[1])
+ return '<div class="course">'+button('<em>'+l.code+'</em><span><small>'+l.name+' · 第 '+n+' 题</small><br>'+l.qs[n-1][0]+'</span>','start('+l.id+','+n+',true)','courseBtn reviewBtn')+'</div>'
+ }).join('')
+ return title+`<div class="course">${button('<em>'+l.code+'</em><span>'+l.name+'</span>'+(teacher?'':starrow(stars(l))), 'start('+l.id+')','courseBtn')}${iconBtn('book','notes('+l.id+',true)','知识卡')}</div>`
  }).join('')||'<p class="blank">没有匹配的关卡，换个关键词或册别试试。</p>'
  $('#list').scrollTop=0
 }
@@ -967,7 +1005,7 @@ function notes(id,fromList=false){
 function journal(){
  const n=lessons.filter(l=>stars(l)===3).length
  popup('探索日志',`<div class="stats"><b>${n} / 47 关满星</b><b>${total()} / 141 颗星</b><b>配平最高 ${state.record} 分</b></div>
- <div class="ach">${islands.map(([s,,c,x,y,color,award],i)=>{
+ ${n===lessons.length?button(ic('star',22)+'查看通关证书','diploma()','gold diplomaBtn'):''}<div class="ach">${islands.map(([s,,c,x,y,color,award],i)=>{
  const ls=part(i),f=total(ls),max=ls.length*3
  return button(`<div class="medal ${f===max?'':'locked'}" style="--tone:${color}">${ic(f===max?'star':'compass',38)}</div><b>${award}</b><span>${s} · ${f} / ${max} 星</span><progress value="${f}" max="${max}"></progress>`,'catalog('+i+')')
  }).join('')}</div>
@@ -982,18 +1020,20 @@ async function restoreSave(file){
  if(!file)return
  try{
  const data=JSON.parse(await file.text())
- if(data.game!=="chem-v1"||!data.stars||!Array.isArray(data.mistakes)||!Number.isInteger(data.last)||!lessons[data.last])throw Error()
+ if(data.game!=="chem-v1"||!data.stars||typeof data.stars!=='object'||Array.isArray(data.stars)||!Array.isArray(data.mistakes)||!Number.isInteger(data.last)||!lessons[data.last])throw Error()
+ if(Object.entries(data.stars).some(([i,n])=>!/^\d+$/.test(i)||!lessons[i]||![0,1,2,3].includes(n)))throw Error()
  const incoming=initial()
  for(let l of lessons)if([1,2,3].includes(data.stars[l.id]))incoming.stars[l.id]=data.stars[l.id]
- incoming.mistakes=[...new Set(data.mistakes.filter(x=>typeof x==='string'&&/^\d{1,2}:[12]$/.test(x)&&lessons[x.split(':')[0]]))]
+ incoming.mistakes=[...new Set(data.mistakes.filter(x=>typeof x==='string'&&/^\d{1,2}:[12]$/.test(x)&&lessons[x.split(':')[0]]&&Number(x.split(':')[1])<=(incoming.stars[x.split(':')[0]]||0)))]
  incoming.keys=[...new Set((data.keys||[]).filter(n=>Number.isInteger(n)&&n>0&&n<12))];incoming.arcade={};for(let i=1;i<6;i++){const n=data.arcade?.[i];if(Number.isInteger(n)&&n>=0&&n<=500)incoming.arcade[i]=n}
  incoming.last=data.last;incoming.sound=!!data.sound;incoming.record=Number.isSafeInteger(data.record)&&data.record>=0&&data.record<=500?data.record:0
  if(confirm('用这份存档（'+Object.values(incoming.stars).reduce((a,b)=>a+b,0)+' 星）替换当前进度吗？')){state=incoming;save();home();journal()}
- }catch{toast('存档格式不正确，请选择游戏导出的 JSON 文件。')}
+ }catch{toast('存档不匹配，请选择本学科导出的 JSON 文件。')}
 }
-function start(id,index=0){
+function start(id,index=0,review=false){
+ reviewing=review&&!teacher
  cleanup();view='lesson';current=lessons[id];model=task(current);logs=[];values=model.controls?.map(c=>c.val)||[]
- if(!teacher){state.last=id;save()}
+ if(!teacher&&!reviewing){state.last=id;save()}
  document.body.className='playing'+(teacher?' teaching':'')
  main.innerHTML=`<div class="board"><div class="row top">
  ${button(ic('back',21)+'地图','home()','paper')} ${button(ic('book',22)+'选关','catalog()','paper')}
@@ -1022,7 +1062,7 @@ function go(i){
  const m=model
  let t=i?(i===1?'现象推理':'迁移挑战'):m.title
  let g=i?current.qs[i-1][0]:m.goal
- $('#desk').innerHTML=`<div class="steps">${['动手探索','思考挑战','举一反三'].map((s,j)=>button((!teacher&&stars(current)>j?'✓ ':j+1+'　')+s,'go('+j+')',i===j?'on':'')).join('')}</div>
+ $('#desk').innerHTML=`<div class="steps">${['动手探索','思考挑战','举一反三'].map((s,j)=>button((!teacher&&stars(current)>j?'✓ ':j+1+'　')+s,'reviewing=false;go('+j+')',i===j?'on':'')).join('')}</div>
  <div class="lessonBody"><div class="mission"><div class="eyebrow">${ic('flag',22)}${islands[current.island][0]}　/　${chapters[current.ch]}</div><h1>${t}</h1><p class="goal">${g}</p>
  <div class="tutor"><img src="${foxURL}" alt=""><div id="feedback" role="status">${i?'先想想依据，再选择答案。':m.tiles?(m.order?'按先后顺序点选，点已选项可撤回。':'先点左栏，再点右栏，找出所有搭档。'):'调整参数，看看会发生什么。'}</div></div></div>
  <div class="activity"></div></div><div class="actions row">
@@ -1042,7 +1082,16 @@ function go(i){
 function nextBtn(){
  let act=cleared?(stage===2?'finish()':'go('+(stage+1)+')'):stage?'judge()':model.tiles?'checkPuzzle()':'checkLab()'
  let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):'检查任务'
+ if(reviewing&&cleared){
+ act="returnToReview()";txt=attempt?'重新练习':state.mistakes.length?'返回错题':'完成复习'
+ }
  $('#proceed').innerHTML=button(txt+ic('next',22),act,'gold silent')
+}
+function returnToReview(){
+ if(attempt)return start(current.id,stage,true)
+ home()
+ if(state.mistakes.length)catalog('review')
+ else{journal();toast('所有错题都已独立答对！')}
 }
 function renderLab(){
  $('.activity').innerHTML=`<div id="figure"></div><div id="read" aria-live="polite"></div>
@@ -1051,8 +1100,9 @@ function renderLab(){
  drawLab();attachHands()
 }
 function stepBy(i,d){const c=model.controls[i];change(i,Math.max(c.min,Math.min(c.max,fmt(values[i]+d*c.step))))}
-function resetLab(){values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
+function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
 function change(i,n){
+ if(cleared&&values[i]!==n){cleared=false;nextBtn()}
  values[i]=n;drawLab()
  if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
 }
@@ -1080,6 +1130,18 @@ function showLogs(){
  if(!logs.length)return toast('调整参数后，用“记录数据”保存一组读数。')
  const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
  popup('实验记录 · '+current.name,'<div class="scroll"><table>'+row([...model.controls.map(c=>c.t),'结果'])+logs.map(row).join('')+'</table></div>'+button('清空本节记录',"logs=[];modal.close();document.querySelector('.logsBtn').textContent='对比 ( 0 )'")+button('继续实验','modal.close()','gold'),'big')
+}
+function diploma(){
+ if(total()!==lessons.length*3)return journal()
+ const now=new Date()
+ popup('通关纪念',`<section class="diploma">
+ <div class="starrow">${ic('star',30)}${ic('star',44)}${ic('star',30)}</div>
+ <h1>化学奇境 · 满星证书</h1>
+ <p>已完成全部 ${lessons.length} 关，获得 ${total()} 颗星</p>
+ <div class="badges">${islands.map(([s,,,,,color,name])=>'<b style="border-color:'+color+'">'+name+'<small>'+s+'</small></b>').join('')}</div>
+ <p>探险者　________________　</p>
+ <small>科学探险站　·　制证日期 ${now.toLocaleDateString('zh-CN')}</small>
+ </section><div class="row">${button('返回日志','journal()')}${button('打印或另存为 PDF','window.print()','gold')}</div>`,'big')
 }
 
 </script><script>
@@ -1122,7 +1184,7 @@ function quiz(){
  $('.activity').innerHTML='<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
 }
 function choose(i){
- if(cleared)return
+ if(cleared||document.querySelectorAll('.quiz button')[i]?.disabled)return
  chosen=i
  document.querySelectorAll('.quiz button').forEach((e,j)=>e.classList.toggle('on',i===j))
 }
@@ -1138,10 +1200,11 @@ function judge(){
  }
  if(!teacher&&!attempt)state.mistakes=state.mistakes.filter(k=>k!==key)
  document.querySelectorAll('.quiz button').forEach((e,i)=>{e.className=roundQ[i]===1?'done':chosen===i?'wrong':'';e.disabled=true})
- win(q[4])
+ win(q[4]+(reviewing&&attempt?' 再独立答对一次，就能移出错题。':''))
 }
 function say(s,c=''){
  const f=$('#feedback');f.textContent=s;f.className=c
+ if((c==='good'||c==='oops')&&f.getBoundingClientRect().bottom<0)toast(s)
 }
 function fail(s){attempt++;say(s,'oops');play([292,230],.13)}
 function win(s){
@@ -1160,7 +1223,7 @@ function finish(){
  const done=!teacher&&total()===141
  if(!teacher){state.last=next.id;save()}
  popup(teacher?'本节小结':done?'全地图满星！':master?'获得勋章 · '+islands[current.island][6]:'本站完成！',`<div class="finish"><img src="${foxURL}" alt="">${teacher?'':starrow(stars(current))}<h3>${current.code}　${current.name}</h3><p>${current.note}</p></div>
- <div class="row">${button('回到地图','home()')}${button('重新挑战','start('+id+')')}${done?button('查看日志','journal()','gold'):button('下一关 · '+next.name,'start('+next.id+')','gold')}</div>`)
+ <div class="row">${button('回到地图','home()')}${button('重新挑战','start('+id+')')}${done?button('领取通关证书','diploma()','gold'):button('下一关 · '+next.name,'start('+next.id+')','gold')}</div>`)
  play([523,659,784,1046],.19)
 }
 document.addEventListener('keydown',e=>{
@@ -1240,7 +1303,7 @@ function formulaTool(){
  <input id="formulaText" aria-label="化学式" maxlength="40" value="Ca(OH)2" oninput="showFormula()" autocomplete="off" spellcheck="false"><div class="row examples">${['H2O','Ca(OH)2','Al2(SO4)3','NaHCO3','CO2','C6H12O6'].map(f=>button(f,"$('#formulaText').value='"+f+"';showFormula()")).join('')}</div>
  <div id="counts"></div>`,'big');showFormula()
 }
-function parseFormula(txt){
+function parseFormula(txt,steps=[]){
  const text=txt.trim().replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replaceAll('（','(').replaceAll('）',')')
  let index=0
  const readNum=()=>{
@@ -1254,7 +1317,8 @@ function parseFormula(txt){
  if(depth>4)throw Error('括号层数过多。')
  while(index<text.length&&text[index]!==')'){
  let unit
- if(text[index]==='('){
+ const from=index,isGroup=text[index]==='('
+ if(isGroup){
  index++;unit=block(depth+1)
  if(text[index++]!==')')throw Error('少了右括号。')
  }else{
@@ -1263,8 +1327,10 @@ function parseFormula(txt){
  index+=symbol.length;unit={[symbol]:1}
  }
  const f=readNum()
+ if(isGroup&&f>1)steps.push(text.slice(from,index)+' → '+Object.entries(unit).map(([s,v])=>s+' '+v+' × '+f+' ＝ '+v*f).join('，'))
  for(const [s,v] of Object.entries(unit)){counts[s]=(counts[s]||0)+v*f;if(counts[s]>1e9)throw Error("原子数过大，请输入较简单的化学式。")}
  }
+ if(!depth&&text[index]===')')throw Error('右括号多了。')
  if(!Object.keys(counts).length)throw Error('请输入完整的化学式。')
  return counts
  }
@@ -1275,9 +1341,9 @@ function parseFormula(txt){
 function showFormula(){
  const out=$('#counts')
  try{
- const data=Object.entries(parseFormula($('#formulaText').value))
+ const steps=[],data=Object.entries(parseFormula($('#formulaText').value,steps))
  const m=data.reduce((a,[s,n])=>a+weights[s]*n,0)
- out.innerHTML='<table><tr><td>元素</td><td>原子数</td><td>质量贡献</td><td>质量分数</td></tr>'+data.map(([s,n])=>'<tr><td>'+elementsData[elMap[s]][0]+' '+s+'</td><td>'+n+'</td><td>'+(weights[s]?weights[s]+' × '+n+' ＝ '+weights[s]*n:'—')+'</td><td>'+(m?fmt(weights[s]*n*100/m)+'%':'—')+'</td></tr>').join('')+'</table><p>'+data.length+' 种元素 · '+(m?'相对原子质量总和 '+m:'部分相对原子质量未收录，仅显示组成')+'。按所写化学式统计，不判断物质是否实际存在。</p>'
+ out.innerHTML=(steps.length?'<div class="mathNote"><b>括号外的下标要乘到组内每一种原子</b><br>'+steps.join('<br>')+'</div>':'')+'<div class="scroll"><table><tr><td>元素</td><td>原子数</td><td>质量贡献</td><td>质量分数</td></tr>'+data.map(([s,n])=>'<tr><td>'+elementsData[elMap[s]][0]+' '+s+'</td><td>'+n+'</td><td>'+(weights[s]?weights[s]+' × '+n+' ＝ '+weights[s]*n:'—')+'</td><td>'+(m?fmt(weights[s]*n*100/m)+'%':'—')+'</td></tr>').join('')+'</table></div><p>'+data.length+' 种元素 · '+(m?'相对原子质量总和 '+m:'部分相对原子质量未收录，仅显示组成')+'。按所写化学式统计，不判断物质是否实际存在。</p>'
  }catch(e){out.textContent=e.message}
 }
 function intro(){
