@@ -1,6 +1,8 @@
-# 科学探险站
+# Science Isles · 科学探险站
 
-**[在线开始游戏](https://yuty2009.github.io/edu-game/)**
+「学游记 · Play to Learn」的科学子项目，包含物理奇航、化学奇境和生命奇旅，可独立运行。
+
+**[在线开始游戏](https://yuty2009.github.io/science-isles/)**
 
 用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 
@@ -10,9 +12,9 @@
 
 | 游戏 | 适用年级 | 使用说明 |
 | --- | --- | --- |
-| [物理奇航 · 92 关](https://yuty2009.github.io/edu-game/physics/) | 八、九年级 | [使用说明](physics/使用说明.md) |
-| [化学奇境 · 47 关](https://yuty2009.github.io/edu-game/chemistry/) | 九年级 | [使用说明](chemistry/使用说明.md) |
-| [生命奇旅 · 72 关](https://yuty2009.github.io/edu-game/biology/) | 七、八年级 | [使用说明](biology/使用说明.md) |
+| [物理奇航 · 92 关](https://yuty2009.github.io/science-isles/physics/) | 八、九年级 | [使用说明](physics/使用说明.md) |
+| [化学奇境 · 47 关](https://yuty2009.github.io/science-isles/chemistry/) | 九年级 | [使用说明](chemistry/使用说明.md) |
+| [生命奇旅 · 72 关](https://yuty2009.github.io/science-isles/biology/) | 七、八年级 | [使用说明](biology/使用说明.md) |
 
 - 学生可以直接开始冒险，也可以按教材选关。老师可以在游戏地图右上角进入课堂模式。
 - 进度保存在当前浏览器中。换设备、换浏览器或清除网站数据前，请先在游戏日志中导出存档，再到新环境导入。
@@ -21,7 +23,7 @@
 
 首次进入任一学科时，填写 1 至 10 个字的昵称，也可以点“换一个”随机生成。请使用代号，避免填写真实姓名。到游戏日志查看玩家 ID 或修改昵称，改名不会重置进度。共用同一浏览器配置的玩家会共用一份资料和存档，公用电脑请使用独立浏览器配置。
 
-在同一浏览器里，三科共用一个昵称和由浏览器生成的随机 ID。换浏览器或清除网站数据后会生成新的 ID。玩家 ID 仅作本机标识，无法用于登录或恢复进度。导出的学科存档不包含玩家资料。
+同一浏览器、同一网站下的三科共用学游记探险护照（`play-to-learn.player.v1`），昵称和随机 ID 保存在本机，各科进度分别存储。换浏览器或清除网站数据后会生成新的 ID。玩家 ID 仅作本机标识，无法用于登录或恢复进度。导出的学科存档不包含玩家资料。
 
 ## 和同学一起玩
 
@@ -37,11 +39,11 @@
 
 ## 更新网页版
 
-在 `edu-game` 根目录工作。学科源码、素材和测试分别放在 `physics/`、`chemistry/`、`biology/`。各科的 `source.html` 指定脚本和样式的加载顺序。修改源文件后，运行 `node publish.cjs` 检查关卡、生成教材对照表并更新各科 `index.html`。也可用 `node publish.cjs physics` 只更新物理。
+在 `science-isles` 根目录工作。学科源码、素材和测试分别放在 `physics/`、`chemistry/`、`biology/`。各科的 `source.html` 指定脚本和样式的加载顺序。修改源文件后，运行 `node publish.cjs` 检查关卡、生成教材对照表并更新各科 `index.html`。也可用 `node publish.cjs physics` 只更新物理。
 
 替换 PNG 原图后，安装支持 libwebp 的 FFmpeg，运行 `node publish.cjs --images` 更新 WebP。日常修改题目、脚本和样式只需要 Node.js。将源文件和生成的页面一起提交，GitHub Pages 从 main 分支根目录发布。
 
-如需在自己的服务器签发 UUID，可启动 `node server/player-id.mjs`，将同源 POST /edu-game/player-id 反向代理到 http://127.0.0.1:8791/edu-game/player-id，并在生成网页版时设置环境变量 `EDU_PLAYER_IDS=server`。接口不接收昵称或进度，不建库。接口不可用时改由本机生成。默认发布不启用此接口。
+如需在自己的服务器签发 UUID，可启动 `node server/player-id.mjs`，将同源 POST /science-isles/player-id 反向代理到 http://127.0.0.1:8791/science-isles/player-id，并在生成网页版时设置环境变量 `EDU_PLAYER_IDS=server`。接口不接收昵称或进度，不建库。接口不可用时改由本机生成。默认发布不启用此接口。
 
 ## 检查通关流程
 

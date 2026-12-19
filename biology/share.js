@@ -1,7 +1,7 @@
 // Shared by the three games. Score links are read-only snapshots, never save files.
 const social=(()=>{
- const root='https://yuty2009.github.io/edu-game/'
- const repo='https://github.com/yuty2009/edu-game'
+ const root='https://yuty2009.github.io/science-isles/'
+ const repo='https://github.com/yuty2009/science-isles'
  const [folder,title,ink,sky,light]={
   'physics-v1':['physics','物理奇航','#103d66','#247dc4','#9deaff'],
   'chem-v1':['chemistry','化学奇境','#35265e','#7562cc','#e3c7ff'],

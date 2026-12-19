@@ -1,6 +1,6 @@
 // One browser profile for the three games, separate from exported game saves.
 const player=(()=>{
- const storageKey='edu-game.player.v1'
+ const storageKey='play-to-learn.player.v1'
  const validID=id=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
  const valid=name=>typeof name==='string'&&/^[\p{L}\p{N}][\p{L}\p{N}_-]{0,9}$/u.test(name)
  function read(){
