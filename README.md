@@ -38,7 +38,7 @@
 
 ## 地图与内容依据
 
-底图采用 [Natural Earth II 1:50m](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/) 的 NE2_50M_SR_W 地形与水体，缩放为 8192 × 4096 的 WebP。[主要河流](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/)按显示尺度筛选并转为本地折线。参见 [Natural Earth 使用说明](https://www.naturalearthdata.com/about/terms-of-use/)。浏览器无需外部地图服务或密钥。
+底图采用 [Natural Earth II 1:50m](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/) 的 NE2_50M_SR_W 地形与水体，先显示 2048 × 1024 的轻量底图，再在后台加载 8192 × 4096 的高清图。[主要河流](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/)按显示尺度筛选并转为本地折线。参见 [Natural Earth 使用说明](https://www.naturalearthdata.com/about/terms-of-use/)。浏览器无需外部地图服务或密钥。
 
 地图使用经纬度等距圆柱投影，高纬度会变形。区域用代表点定位。古城位置、区域点位、路线转折和地名变迁说明均为教学示意。古代事件叠加在现代地形上。河流、行军、事件和并列比较题使用编号点，其他题中的虚线表示学习顺序，不能据此量取实际里程或推断历史疆界。
 

@@ -13,10 +13,22 @@ class AtlasMap {
   this.ctx=this.canvas.getContext('2d')
   this.layer=element.querySelector('.pins')
   this.pointers=new Map()
+  // Both resolutions cover the same extent. Swapping rasters keeps the current zoom and route.
   this.img=new Image()
+  const detail=new Image()
+  const loadDetail=()=>{
+   detail.onload=()=>{this.img=detail;this.draw()}
+   detail.onerror=()=>{
+    if(!this.img.naturalWidth)element.querySelector('.mapNote').textContent='底图加载失败，请刷新页面'
+   }
+   detail.fetchPriority='low'
+   detail.src='earth.webp'
+  }
   this.img.onload=()=>this.draw()
-  this.img.onerror=()=>{element.querySelector('.mapNote').textContent='底图加载失败，请刷新页面'}
-  this.img.src='earth.webp'
+  this.img.fetchPriority='high'
+  this.img.src='earth-small.webp'
+  if(document.readyState==='complete')loadDetail()
+  else window.addEventListener('load',loadDetail,{once:true})
   this.showWater=true;this.names=true;this.grid=true
   this.center=[100,35];this.z=10;this.items=[]
   this.resize=new ResizeObserver(()=>{if(this.spec)this.fit()})
