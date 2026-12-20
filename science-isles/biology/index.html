@@ -282,6 +282,17 @@ tr:first-child{background:#d3f3f2}
  .coins{top:40px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+
+.pondReview svg{display:block;width:100%;max-height:23vh;margin:auto}
+.pondReview+.quiz{min-height:0;gap:9px;padding:10px 0}
+.pondReview+.quiz button{padding:10px 14px}
+
+@media(max-width:420px){
+ .pondLesson .actions{gap:8px}
+ .pondLesson .actions .bonusBtn{order:2}
+ .pondLesson .actions .stretch{display:none}
+ .pondLesson #proceed{margin-left:auto}
+}
 </style><style>#worksheet{display:none}
 #desk.arcBody{padding-top:2%}
 .introBtn{background:#d8f6ef;color:#155f63;border-color:#86c6c3;width:100%;margin-top:6px;justify-content:flex-start}
@@ -524,9 +535,9 @@ function task(l){
 <script>
 addBook('七上',`
 #1认识生物
-观察周边环境中的生物|pond|记录动物时，先分清“几只”和“几种”。两只青蛙是两个个体，图里算同一种。还要记下时间、地点和特征。比较两地的生物时，尽量统一面积、时段和观察方法，避免只挑醒目的个体。
-换一个池塘，有 2 只青蛙、3 条同种的鱼和 1 只鸭。按青蛙、鱼、鸭分，记录表怎么填？|6 个个体，3 类|3 个个体，6 类|6 个个体，6 类|数个体要相加，2＋3＋1＝6。按题目给的名称分，只有青蛙、鱼和鸭这 3 类。
-想知道哪片树林里的鸟种类更多，怎样观察更公平？|选等大样地，在相同时段各观察相同次数和时长|甲看一天，乙看一分钟|只去鸟叫最响的地方|观察时间和地点的选择会影响记录结果。
+观察周边环境中的生物|pond|先想好要看什么。记录时间、地点和看见的特征，把猜想另写。比较两片叶子时，可以先看形状，再看边缘。
+看池塘图，哪一句只写了图里能看到的事？|两只青蛙都在荷叶上|两只青蛙都吃饱了|两只青蛙都很开心|能看见青蛙的位置。吃没吃饱、开不开心，单凭这张图看不出来。
+想比较两种树叶，哪一个问题能靠仔细看叶子来回答？|哪种叶子的边缘有小齿？|哪种叶子闻起来更香？|哪种叶子摸起来更软？|把两片叶子放在一起，沿着边缘看一圈。要比较气味或软硬，只靠眼睛看还不够。
 生物的特征|@把生命现象和最直接的特征配对/向日葵幼茎弯向光源＝对刺激作出反应/小树长高＝生长/母鸡产下受精卵＝繁殖/后代与亲代相似＝遗传|生物需要营养，能进行呼吸、排出代谢废物、对刺激作出反应，还能生长和繁殖，具有遗传和变异现象。判断生命要综合多种特征。
 钟乳石能逐渐变大，为何仍不属于生物？|缺少生命活动的整体特征|它长得太慢|它不能离开洞穴|矿物沉积也能使物体变大，单个特征不足以判定生命。
 休眠的活种子属于生物吗？|属于，仍有微弱生命活动|不属于，必须长出芽才算|不属于，不能移动|生命活动强弱可以变化，能否主动移动也不是唯一标准。
@@ -862,7 +873,7 @@ function attachPond(panel){
    animal.setAttribute('aria-pressed','true')
   }
   values[0]=found.size
-  $('#read').textContent='已记录 '+found.size+' 种 · '+[...found].join('、')
+  $('#read').textContent='已找到 '+found.size+' / '+pondKinds.length+' 种 · '+[...found].join('、')
   if(found.size===pondKinds.length)return checkLab()
   say('发现了'+name+'！再找一种没有打勾的动物。')
  }
@@ -873,17 +884,20 @@ function attachPond(panel){
    if(!e.repeat)collect(e.target.closest('.animal'))
   }
  }
- say('先点图中的动物。带勾的已经找到了。')
+ say('先点图中的一只青蛙。')
 }
-lab('pond','池塘里有几种动物？','每种动物点一只，帮栗栗做观察记录。找齐就过关。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+function pondPicture(interactive=false){
  const pond=box(-1,0,582,261,'#ffe6c2',0,'none')+dot(508,45,29,'#ff904a','none')+
   path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+
   many(3,i=>oval(96+198*i,154,69,19,'#99d861',fern))+sceneIcon(36,55,'🌿')+sceneIcon(530,213,'🌷',42)
- const animals=pondAnimals.map(([name,icon,x,y],i)=>
+ const animals=pondAnimals.map(([name,icon,x,y],i)=>interactive?
   '<g class="animal" data-animal="'+i+'" data-kind="'+name+'" tabindex="0" role="button" aria-pressed="false" aria-label="记录'+name+'">'+
   dot(x,y,42,'transparent','none')+sceneIcon(x,y,icon,59)+
-  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>').join('')
- return [pond+animals,n?'已记录 '+n+' 种':'观察记录 · 点图中的动物',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
+  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>':sceneIcon(x,y,icon,59)).join('')
+ return pond+animals
+}
+lab('pond','池塘里有几种动物？','每种点一只，找齐 5 种。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+ return [pondPicture(true),n?'已记录 '+n+' 种':'已找到 0 / 5 种',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
 },'图里的两只青蛙算一种。天上飞的、水里游的、荷叶上的都找一找。')
 lab('scope','追踪视野里的绿点','把绿色物像移到十字中心，再用 10× 目镜和合适的物镜放大到 400 倍。滑块正值表示玻片向右、向上。',[dial('玻片左右','格',-3,3,0),dial('玻片上下','格',-3,3,0),pick('物镜','10×｜40×')],(x,y,z)=>{
  const k=z?4:1
@@ -1012,7 +1026,7 @@ lab('reserve','自然保护地规划','有 10 枚行动币。模型要求至少�
 <script>
 // Keyed to lesson codes so a new lesson cannot silently shift the prompts.
 const reflections={
- '1.1':["又来了一只和图中相同的青蛙，哪一栏要加一？","个体数加一，种类数不变。要是来了一种没见过的动物，两栏才都加一。"],
+ '1.1':["图里原有 7 只动物，分成 5 种。再来一只同样的青蛙，现在有几只、几种？","现在有 8 只，还是 5 种。多了一只青蛙，图里原来就有青蛙。"],
  '1.2':["火苗也会变大，为什么不能据此认定它是生物？","只比一个外观变化不够，还要综合观察结构、生长、繁殖等生命特征。"],
  '1.3':["显微镜下物像偏左，想移到中央，玻片往哪移？","向左移。物像的移动方向和玻片相反。"],
  '1.4':["洋葱鳞片叶内表皮细胞没看到叶绿体，还算植物细胞吗？","算。植物细胞不一定有叶绿体，还可以观察细胞壁和大液泡。"],
@@ -1219,6 +1233,11 @@ function notes(id,fromList=false){
  modal.append(el);el.querySelector('button').focus()
  return
  }
+ if(l.model==='pond'&&!teacher){
+  const clue=['','看看青蛙在哪里。你能在图中指出哪一句的证据？','想一想，哪些特征能直接看见，哪些要靠闻或摸？'][stage]
+  const hint=stage?clue:cleared?'点“下一步”，再看一次池塘图。':pondClue()
+  return popup('观察提示','<p class="note">'+hint+'</p>'+button('继续探索','modal.close()','gold'))
+ }
  popup('知识卡 · '+l.name,`<p class="note">${l.note}</p><h3>闯关提示</h3><p>${m.tiles?'看清每个现象对应的条件和结果。':m.hint}</p>${button('继续探索','modal.close()','gold')}`)
 }
 function journal(){
@@ -1277,6 +1296,7 @@ function addScore(i){score[i]++;drawScores()}
 function go(i){
  if(!i&&current.model==='pond')values=[0]
  if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
+ $('#desk').classList.toggle('pondLesson',current.model==='pond'&&!teacher)
  stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
  if(teacher)drawScores()
  const m=model
@@ -1431,12 +1451,19 @@ function checkPuzzle(){
 function quiz(){
  const q=current.qs[stage-1]
  roundQ=shuffle([1,2,3])
- $('.activity').innerHTML='<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+ const picture=current.model==='pond'&&stage===1?'<div class="pondReview" role="img" aria-label="池塘图。左右两片荷叶上各有一只青蛙，水中有鱼。">'+svg(pondPicture())+'</div>':''
+ $('.activity').innerHTML=picture+'<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+}
+function showPondAction(){
+ if(teacher||current.model!=='pond')return
+ const button=$('#proceed button')
+ if(button.getBoundingClientRect().bottom>innerHeight)button.scrollIntoView({block:'nearest'})
 }
 function choose(i){
  if(cleared||document.querySelectorAll('.quiz button')[i]?.disabled)return
  chosen=i
  document.querySelectorAll('.quiz button').forEach((e,j)=>e.classList.toggle('on',i===j))
+ showPondAction()
 }
 function judge(){
  const key=current.id+':'+stage,q=current.qs[stage-1]
@@ -1463,7 +1490,7 @@ function win(s){
  state.stars[current.id]=Math.max(stars(current),stage+1);save()
  $('#earned').innerHTML=starrow(stars(current))
  }
- say(s,'good');nextBtn();play([523,659,784],.13)
+ say(s,'good');nextBtn();showPondAction();play([523,659,784],.13)
  const e=document.createElement('div');e.className='spark';e.innerHTML=many(8,i=>'<i style="--i:'+i+'">'+ic('star',24)+'</i>')
  $('#desk').append(e);setTimeout(()=>e.remove(),1000)
 }
@@ -1504,9 +1531,11 @@ function worksheet(){
  const tableHead=m.tiles?'':m.controls.map(c=>'<td>'+c.t+(c.u?'（'+c.u+'）':'')+'</td>').join('')
  form.innerHTML=`<header>生命奇旅　/　${book}　/　${code}　　　　　　　 姓名 ____________　组别 _______</header>
  <h1>${name}</h1><h3>一　${m.title}</h3><p>${current.model==='pond'?'每种动物圈出一只，写下动物的名称和种数。':m.goal}</p>
- ${m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>先预测，再写下你的理由。<div class="writing"></div><div class="writing"></div></div></div>
- <h3>二　${current.model==='pond'?'写下观察记录':'记录三次尝试'}</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
- <h3>${m.tiles?'二':'三'}　用证据解释</h3><div class="writing">我发现</div><div class="writing">依据是</div>
+ ${current.model==='pond'?`<div class="onPaper">${svg(pondPicture())}<div>动物的名称<div class="writing"></div><div class="writing">共　　　　种</div></div></div>
+ <h3>二　选一种动物写记录</h3><p>看图日期 __________　观察地点　图中的池塘　　动物 __________</p>
+ <div class="writing">它在图中哪里？</div><div class="writing">它有什么看得见的特征？</div>`:m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>先预测，再写下你的理由。<div class="writing"></div><div class="writing"></div></div></div>
+ <h3>二　记录三次尝试</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
+ <h3>${m.tiles?'二':'三'}　用证据解释</h3>${current.model==='pond'?'<div class="writing">想比较图中两种动物，你想问什么？</div><div class="writing">看图中的什么地方能找到答案？</div>':'<div class="writing">我发现</div><div class="writing">依据是</div>'}
  <h3>${m.tiles?'三':'四'}　换个情境</h3>${randomQs}
  <footer>${current.practice?'根据模拟数据陈述结论，并说明还需要哪些证据。':'观察时尊重生命，图中模型只用于解释生物学现象。'}　·　生命奇旅</footer>`
  document.body.append(form)

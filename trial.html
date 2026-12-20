@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>学游记 · 试玩观察单</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3eb;color:#183c39;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:820px;margin:auto;padding:24px 16px 60px}
+header{border-top:6px solid #116354;padding-top:14px}
+small,footer{font-size:14px;color:#526863}
+h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(24px,5vw,34px)}h2{font-size:20px}
+section,fieldset{padding:18px 20px;background:white;border:1px solid #cee0d7;border-radius:14px;margin:14px 0;min-width:0}
+fieldset{margin:18px 0;padding-top:10px}legend,label[for]{font-weight:700}
+#guide{background:#fff3cf;border-color:#efda9f}
+summary{cursor:pointer;color:#115447;font-weight:700;padding:6px 0}
+select,button,textarea{color:inherit;font:inherit;padding:10px 13px;border:1px solid #9db7af;border-radius:10px;background:white}
+select,textarea{width:100%}
+select{margin:6px 0 0}button{font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#116354;color:white}
+.actions,.choices{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.choices label{padding:9px 10px;background:#f3f7f6;border-radius:9px;cursor:pointer}
+input{accent-color:#116354;width:18px;height:18px;vertical-align:-3px;margin:0 6px 0 0}
+label:has(:checked){background:#d5f3e8;box-shadow:0 0 0 2px #116354}
+:focus-visible{outline:3px solid #bd6818;outline-offset:3px}
+textarea{resize:vertical;min-height:110px;font-size:15px}
+[role=status]{font-weight:bold}
+@media(max-width:480px){section,fieldset{padding:12px}.choices{gap:7px}.choices label{flex:1 0 43%}}
+@media print{body{font-size:11pt;background:white}main,section,fieldset{padding:3px;margin:5px}section,fieldset{break-inside:avoid}.actions,#results,footer,details{display:none}.choices label{padding:3px}header{border:0}}
+</style>
+<main>
+<header><small>学游记　/　家长和教师用</small>
+<h1>孩子知道下一步做什么吗？</h1>
+<p>先征得监护人和孩子同意。请用另一台设备或纸笔记录，孩子想停就停。请说“试试看，按自己的想法玩，想停随时告诉我。”</p>
+</header>
+<form autocomplete="off">
+<section id="guide">
+<label for="task">选择要观察的一小段</label><select id="task"></select>
+<p id="where"></p>
+<b>先看孩子怎么做</b><p id="observe"></p>
+<b>再问“刚才你要做什么？你是怎么想的？”</b>
+<p>允许指图或演示。等孩子做完或停下后再问，别提前教操作。</p>
+<b>最后换个例子</b><p id="transfer"></p>
+<details id="adult"><summary>仅观察者看 · 判断依据</summary><p id="criterion"></p></details>
+</section>
+<div id="questions"></div>
+<div class="actions"><button class="primary" type="submit">记下这一次</button>
+<button type="button" id="paper">打印观察单</button></div>
+<p role="status" id="notice"></p>
+</form>
+<section id="results">
+<h2>本页记录 · <span id="count">0</span> 次</h2>
+<p>每次只记一个任务。按首次、重玩分组。分母只算有观察结果的次数。多次尝试可能来自同一人。</p>
+<textarea id="summary" aria-label="无身份信息的汇总" readonly></textarea>
+<div class="actions"><button id="copy" disabled>复制汇总</button><button id="undo" disabled>撤回上次</button><button id="clear" disabled>清空记录</button></div>
+</section>
+<footer>本页没有姓名、录音、录像或上传功能。记录只存在当前页面内存中，刷新或关闭后消失。需要留存时，请把汇总复制到自己的记录里。</footer>
+</main>
+<script>
+const tasks=[
+ ['生物 · 池塘找动物','七上 1.1，从池塘图出现开始。','有没有先点动物？打勾后，继续找没勾的，还是一直点已打勾的？偶尔点一次不算卡住。','画两只相同的猫和一只狗。按游戏的规则要点几次？哪几只？','理解目标是找不同的动物。点一只猫和一只狗，共两次。若只会报总只数，单独记录。'],
+ ['生物 · 观察还是猜想','七上 1.1 第二步，从池塘图和三个句子出现开始。','是否回看图再选？能否指出哪部分看得见？','画一只鸟站在树枝上。“它饿了”和“它站在树枝上”，哪句能从图上看出来？','能选出位置，并说明只看这张图无法确定饥饿。'],
+ ['小学英语 · 介绍自己','课本同步，三上 U1，完成选词后再提问。','能否找到说话的人？点朗读不算需要成人帮助。','假装你叫 Sam。用 I 开头介绍自己，再用 My name 开头说一遍。','I am Sam. My name is Sam. 接受缩写，不按口音判错。只会一种可记部分。'],
+ ['初中英语 · 按字母排序','课本同步，七上 S1，展开课后加练，先别看例子。','首字母相同时有没有往后比较？','按词典顺序排 dog、dig、dot，指出决定先后的字母。','dig、dog、dot。先比较 i 和 o，再比较 g 和 t。'],
+ ['小学数学 · 凑十','一年级“凑十魔法桥”，从看到两盘果子开始。','能不能指出哪一盘要凑十？会不会把两盘一起数完却不知道要移几颗？','左边有 8 颗，右边有 5 颗。移几颗能让左边凑到十？右边还剩几颗？','从右向左移 2 颗，右边剩 3 颗。只答 13 不能说明会凑十。'],
+ ['初中数学 · 过零点','七年级“穿过零点”，先独立完成一道题。','孩子能否把起点和走的方向分开指出来？','从 −2 向右走 3 格，到哪里？可以画图。','经过 −1、0，最后是 1。请孩子演示，避免只凭猜中的数字判断。'],
+ ['物理 · 读尺','八上 1.1，从尺子出现开始。','是否把右端读数当成整段长度？是否能指认起点？','线段从尺上 2 厘米处到 7 厘米处，有多长？你怎么知道？','5 厘米，能指出起点的 2 厘米不算在线段内。'],
+ ['化学 · 变化','九上 1.1，观察三份变化记录。','是依据物质有没有改变，还是看哪个动画最显眼？','冰块融化和铁钉生锈，哪一个有新物质生成？','铁钉生锈产生了和铁不同的物质。冰融化后还是水。'],
+ ['历史 · 两处聚落','中国历史第一关“稻与粟的家园”。','能否用环境线索解释选择，还是只记住了地名？','某地地面很潮湿。把居住面架起来有什么好处？能凭这一点确定遗址名称吗？','防潮、通风，不能仅凭这一点确定名称。'],
+ ['地理 · 本初子午线','世界地理第一关“沿着本初子午线”。','先找经线还是纬线？有没有把向南当成经度变小？','从北纬 20° 沿同一经线向南走到北纬 10°，哪个数没变？','经度不变。可以用手指沿同一条经线演示。']
+]
+const questions=[
+ ['这段任务玩过吗？','首次','重玩','不清楚'],
+ ['第一步符合目标吗？','独立做对','先试错再调整','需人指点','未能开始','未观察'],
+ ['孩子能说出或演示目标吗？','能','部分','未能','未观察'],
+ ['完成原任务时用到什么帮助？','独立完成','只看游戏提示','成人读题','成人解释或示范','未完成','未观察'],
+ ['最先卡在哪里？','没有明显卡点','看不懂词句','找不到按钮','不清楚规则','知识还不会','看不懂反馈','设备问题','无法判断'],
+ ['换例子后能独立说明吗？','能','部分','未能','未观察']
+]
+const el=id=>document.getElementById(id),form=document.querySelector('form'),rows=[]
+tasks.forEach(([name],i)=>el('task').add(new Option(name,i)))
+questions.forEach(([q,...answers],i)=>{
+ const group=document.createElement('fieldset')
+ group.innerHTML='<legend>'+q+'</legend><div class="choices">'+answers.map((a,j)=>'<label><input type="radio" required name="q'+i+'" value="'+j+'">'+a+'</label>').join('')+'</div>'
+ el('questions').append(group)
+})
+function resetAnswers(){
+ for(const input of form.querySelectorAll('input'))input.checked=false
+ el('adult').open=false
+}
+function selectTask(){
+ resetAnswers()
+ const [name,...fields]=tasks[el('task').value]
+ fields.forEach((v,i)=>el(['where','observe','transfer','criterion'][i]).textContent=v)
+ el('notice').textContent=''
+}
+el('task').onchange=selectTask
+selectTask()
+function tally(message=''){
+ const lines=[]
+ tasks.forEach(([name],id)=>{
+  for(const visit of [0,1,2]){
+   const group=rows.filter(r=>r.id===id&&r.answers[0]===visit)
+   if(!group.length)continue
+   const rates=[1,2,5].map((index,i)=>{
+    const observed=group.filter(r=>r.answers[index]!==questions[index].length-2)
+    return ['第一步独立做对','能复述或演示','能独立迁移'][i]+' '+(observed.length?observed.filter(r=>r.answers[index]===0).length+'/'+observed.length:'未观察')
+   })
+   lines.push(name+' · '+questions[0][visit+1]+' · '+group.length+' 次',rates.join('，'))
+   for(const k of [3,4]){
+    lines.push((k===3?'帮助情况　':'首个卡点　')+questions[k].slice(1).map((label,j)=>{
+     const n=group.filter(r=>r.answers[k]===j).length
+     return n?label+' '+n+' 次':''
+    }).filter(Boolean).join('，'))
+   }
+  }
+ })
+ el('summary').value=lines.join('\n')||'尚无记录'
+ el('count').textContent=rows.length
+ el('notice').textContent=message
+ for(const id of ['undo','copy','clear'])el(id).disabled=!rows.length
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const data=new FormData(form)
+ rows.push({id:+el('task').value,answers:questions.map((q,i)=>Number(data.get('q'+i)))})
+ resetAnswers()
+ tally('已记下，可查看下方汇总。')
+}
+el('paper').onclick=()=>window.print()
+el('undo').onclick=()=>{rows.pop();tally('已撤回最后一次。')}
+el('clear').onclick=()=>{if(confirm('要清空本页已记下的所有观察吗？')){rows.length=0;tally('已清空。')}}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('summary').value);tally('已复制汇总。')}
+ catch{el('summary').select();el('notice').textContent='已选中汇总，请用系统复制功能。'}
+}
+tally()
+</script>
+</html>

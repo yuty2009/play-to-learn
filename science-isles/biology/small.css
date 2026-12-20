@@ -111,3 +111,14 @@
  .coins{top:40px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+
+.pondReview svg{display:block;width:100%;max-height:23vh;margin:auto}
+.pondReview+.quiz{min-height:0;gap:9px;padding:10px 0}
+.pondReview+.quiz button{padding:10px 14px}
+
+@media(max-width:420px){
+ .pondLesson .actions{gap:8px}
+ .pondLesson .actions .bonusBtn{order:2}
+ .pondLesson .actions .stretch{display:none}
+ .pondLesson #proceed{margin-left:auto}
+}

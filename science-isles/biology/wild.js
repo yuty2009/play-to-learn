@@ -57,7 +57,7 @@ function attachPond(panel){
    animal.setAttribute('aria-pressed','true')
   }
   values[0]=found.size
-  $('#read').textContent='已记录 '+found.size+' 种 · '+[...found].join('、')
+  $('#read').textContent='已找到 '+found.size+' / '+pondKinds.length+' 种 · '+[...found].join('、')
   if(found.size===pondKinds.length)return checkLab()
   say('发现了'+name+'！再找一种没有打勾的动物。')
  }
@@ -68,17 +68,20 @@ function attachPond(panel){
    if(!e.repeat)collect(e.target.closest('.animal'))
   }
  }
- say('先点图中的动物。带勾的已经找到了。')
+ say('先点图中的一只青蛙。')
 }
-lab('pond','池塘里有几种动物？','每种动物点一只，帮栗栗做观察记录。找齐就过关。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+function pondPicture(interactive=false){
  const pond=box(-1,0,582,261,'#ffe6c2',0,'none')+dot(508,45,29,'#ff904a','none')+
   path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+
   many(3,i=>oval(96+198*i,154,69,19,'#99d861',fern))+sceneIcon(36,55,'🌿')+sceneIcon(530,213,'🌷',42)
- const animals=pondAnimals.map(([name,icon,x,y],i)=>
+ const animals=pondAnimals.map(([name,icon,x,y],i)=>interactive?
   '<g class="animal" data-animal="'+i+'" data-kind="'+name+'" tabindex="0" role="button" aria-pressed="false" aria-label="记录'+name+'">'+
   dot(x,y,42,'transparent','none')+sceneIcon(x,y,icon,59)+
-  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>').join('')
- return [pond+animals,n?'已记录 '+n+' 种':'观察记录 · 点图中的动物',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
+  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>':sceneIcon(x,y,icon,59)).join('')
+ return pond+animals
+}
+lab('pond','池塘里有几种动物？','每种点一只，找齐 5 种。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+ return [pondPicture(true),n?'已记录 '+n+' 种':'已找到 0 / 5 种',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
 },'图里的两只青蛙算一种。天上飞的、水里游的、荷叶上的都找一找。')
 lab('scope','追踪视野里的绿点','把绿色物像移到十字中心，再用 10× 目镜和合适的物镜放大到 400 倍。滑块正值表示玻片向右、向上。',[dial('玻片左右','格',-3,3,0),dial('玻片上下','格',-3,3,0),pick('物镜','10×｜40×')],(x,y,z)=>{
  const k=z?4:1

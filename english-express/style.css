@@ -373,3 +373,9 @@ audio{width:100%;max-width:100%}
 .sync .termOpts button:disabled{opacity:.75;color:var(--ink);box-shadow:none}
 #bookFix{background:#ffe4b8}
 .sync .termOpts button[data-check="0"]:disabled{background:#c1f6d8;opacity:1;color:#14533c}
+
+.sync .bookLab summary{cursor:pointer;font-weight:750;padding:10px 0}
+.sync .bookLab details{border-top:1px solid #b98d49}
+
+.sync .miniRead [lang=en]{white-space:pre-line;font-size:17px;overflow-wrap:anywhere;font-weight:500}
+.sync .miniRead button{white-space:normal;max-width:100%;height:auto}

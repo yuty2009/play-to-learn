@@ -102,6 +102,11 @@ function notes(id,fromList=false){
  modal.append(el);el.querySelector('button').focus()
  return
  }
+ if(l.model==='pond'&&!teacher){
+  const clue=['','看看青蛙在哪里。你能在图中指出哪一句的证据？','想一想，哪些特征能直接看见，哪些要靠闻或摸？'][stage]
+  const hint=stage?clue:cleared?'点“下一步”，再看一次池塘图。':pondClue()
+  return popup('观察提示','<p class="note">'+hint+'</p>'+button('继续探索','modal.close()','gold'))
+ }
  popup('知识卡 · '+l.name,`<p class="note">${l.note}</p><h3>闯关提示</h3><p>${m.tiles?'看清每个现象对应的条件和结果。':m.hint}</p>${button('继续探索','modal.close()','gold')}`)
 }
 function journal(){
@@ -160,6 +165,7 @@ function addScore(i){score[i]++;drawScores()}
 function go(i){
  if(!i&&current.model==='pond')values=[0]
  if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
+ $('#desk').classList.toggle('pondLesson',current.model==='pond'&&!teacher)
  stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
  if(teacher)drawScores()
  const m=model

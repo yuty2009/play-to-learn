@@ -57,6 +57,39 @@ const schoolRoute=(()=>{
   const showList=()=>open(term,find.value,retry)
   find.oninput=fill;fill()
  }
+ function readingTasks(part){
+  return (bookReading[part]||[]).map((r,i)=>`<details class="miniRead" data-read="${i}">
+   <summary>读一读 · ${r.question}</summary>
+   <p lang="en">${r.passage}</p>
+   <div class="row">${shuffle([0,1,2]).map(n=>`<button lang="en" data-option="${n}">${r.choices[n]}</button>`).join('')}</div>
+   <p role="status"></p></details>`).join('')
+ }
+ function bindReading(part){
+  for(const card of all('.miniRead')){
+   const r=bookReading[part][card.dataset.read]
+   for(const answer of card.querySelectorAll('button'))answer.onclick=()=>{
+    const ok=answer.dataset.option==='0'
+    const result=card.querySelector('[role=status]')
+    result.textContent=ok?'选对了！'+r.reason:r.clue
+    answer.disabled=true
+    if(ok)for(const other of card.querySelectorAll('button'))other.disabled=true
+    result.scrollIntoView({block:'nearest'})
+   }
+  }
+ }
+ function extension(u){
+  const task=bookProjects[u.id],sound=u.term==='7上'&&bookSounds[u.part]
+  if(!task)return ''
+  const unit=+u.part.slice(1),starter=u.part.startsWith('S')
+  const start=u.term==='3上'?2+12*(unit-1):starter?1+6*(unit-1):19+8*(unit-1)
+  return `<details class="sample bookLab"><summary>课后加练 · ${sound?'辨音与实践':'开口说'} · 不计分</summary>
+   <p class="bookInfo">新版单元从第 ${start} 页开始，印次不同请按主题找。</p>
+   ${sound?`<b>试试辨音</b><p>${sound[3]}</p><div class="row">${speaker('soundSet','听一遍')}${shuffle(sound.slice(1,3)).map(word=>`<button data-sound="${word}" lang="en">${word}</button>`).join('')}</div>
+   <p id="soundResult" role="status"></p>`:''}
+   ${sound?readingTasks(u.part):''}
+   <b>轮到你了</b><p>${task[0]}</p><details><summary>做完再看例子</summary>
+   <p lang="en">${task[1]}</p><p>${task[2]}</p></details></details>`
+ }
  function preview(u,back){
   modal(termName(u.term)+' · '+unitName(u),`<div class="sync">
    <button id="bookBack">‹ 选单元</button>
@@ -65,8 +98,20 @@ const schoolRoute=(()=>{
    <div class="row">${speaker('bookListen','听例句')}${button('bookRule','看规律','bare')}</div>
    <p id="bookWhy" hidden>${u.why}</p></div>
    <div class="row">${button('bookPlay',teacher?'投屏出题':'开始挑战','gold','play')}</div>
-   <p class="bookInfo">配对 → 拼写 → 选词 → 还原例句。${teacher?'可直接揭晓答案。':'全程独立答对，获得本单元印章。'}</p></div>`)
+   <p class="bookInfo">配对 → 拼写 → 选词 → 还原例句。${teacher?'可直接揭晓答案。':'全程独立答对，获得本单元印章。'}</p>${extension(u)}</div>`)
   $('#bookBack').onclick=back
+  if($('#soundSet')){
+   bindReading(u.part)
+   const [target,correct,,,why]=bookSounds[u.part]
+   const opts=[...all('[data-sound]')]
+   const sayWord=w=>u.part==='S1'?'The letter '+w:w
+   $('#soundSet').onclick=e=>voice.say([target,...opts.map(o=>o.dataset.sound)].map(sayWord).join('. ')+'.',e.currentTarget,true)
+   for(const o of opts)o.onclick=()=>{
+    const ok=o.dataset.sound===correct
+    $('#soundResult').textContent=ok?'选对了！'+why:'再读一读 '+target+' 和 '+o.dataset.sound+'，试试另一个。'
+    if(ok)for(const b of opts)b.disabled=true
+   }
+  }
   for(const b of all('[data-lex]'))b.onclick=()=>voice.say(u.words[+b.dataset.lex].en,b)
   $('#bookListen').onclick=e=>voice.say(u.sentence,e.currentTarget)
   $('#bookRule').onclick=e=>{

@@ -53,7 +53,31 @@ const server=require('../preview.cjs')
     get('#bookTerm').dispatchEvent(new Event('change'))
     for(let round=0;round<4;round++){
      click('[data-lesson="'+id+'"]')
-     fits();click('#bookPlay');fits()
+     fits()
+     if(!round && ['3上','7上'].includes(u.term)){
+      click('.bookLab summary')
+      if(u.term==='7上'){
+       const [,right,wrong]=bookSounds[u.part]
+       click('[data-sound="'+wrong+'"]')
+       check(get('#soundResult').textContent.includes('再读'),'contrast')
+       click('[data-sound="'+right+'"]')
+       check(get('#soundResult').textContent.includes('选对了'),'sound')
+       const cards=inside.querySelectorAll('.miniRead')
+       check(cards.length===({U3:1,U6:1,U7:2}[u.part]||0),'reading count')
+       for(const card of cards){
+        click(card.querySelector('summary'))
+        for(const n of [1,2,0]){
+         click(card.querySelector('[data-option="'+n+'"]'))
+         check(card.querySelector('[role=status]').textContent.includes('选对了')===(n===0),'reading')
+         fits()
+        }
+       }
+      }
+      click('.bookLab details:not(.miniRead) summary')
+      check(get('.bookLab details:not(.miniRead) p').innerText.trim(),'example')
+      fits()
+     }
+     click('#bookPlay');fits()
      for(let j=0;j<4;j++){click('[data-en="'+j+'"]');click('[data-cn="'+j+'"]')}
      click('#bookNext');fits()
      const arrange=tokens=>{

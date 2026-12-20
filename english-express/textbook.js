@@ -58,16 +58,16 @@ const textbookUnits=(()=>{
 过去与现在|before以前 now现在 change变化 different不同的|今昔对比|There [was/is/were] a farm here ten years ago.|十年前这里有一个农场。|ago 指过去，a farm 是单数，所以用 was。
 伟大的发明|invent发明 wheel轮子 machine机器 useful有用的|过去时疑问句|Who did you [ask/asked/asking] about the invention?|关于这项发明，你问了谁？|did 已表示过去，后面的动作 ask 保持原形。
 #7上
-见面问候|hello你好 morning早晨 spell拼写 name名字|预备 · 问候|How [are/is/am] you today?|你今天好吗？|问候对方用 How are you，主语 you 和 are 搭配。
-整理物品|desk书桌 bottle瓶子 key钥匙 chair椅子|预备 · 方位|My keys [are/is/am] under the chair.|我的钥匙在椅子下面。|keys 是复数，搭配 are。under 表示在下方。
-欢迎来农场|farm农场 goose鹅 duck鸭子 animal动物|预备 · 指示代词|What are [those/that/this] over there?|远处那些是什么？|are 提醒我们要选复数，over there 指远处。
+见面问候|greet问候 everyone每个人 spell拼写 bell铃|预备 · 问候|How [are/is/am] you today?|你今天好吗？|问候对方用 How are you，主语 you 和 are 搭配。
+整理物品|eraser橡皮 bottle瓶子 key钥匙 need需要|预备 · 方位|My keys [are/is/am] under the chair.|我的钥匙在椅子下面。|keys 是复数，搭配 are。under 表示在下方。
+欢迎来农场|yard院子 goose鹅 carrot胡萝卜 count数数|预备 · 指示代词|What are [those/that/this] over there?|远处那些是什么？|are 提醒我们要选复数，over there 指远处。
 你和我|country国家 hobby爱好 classmate同班同学 mistake错误|be 动词疑问句|[Is/Are/Am] your new classmate from Japan?|你的新同学来自日本吗？|一个新同学是第三人称单数，把 is 放到句首提问。
-我们是一家人|family家庭 cousin堂表兄弟姐妹 parent父亲或母亲 photo照片|名词所有格|This is my [sister's/sister/sisters] bike.|这是我姐姐的自行车。|一个姐姐的东西，用单数名词 sister 加 's 表示所属。
+我们是一家人|member成员 son儿子 funny有趣的 together一起|名词所有格|This is my [sister's/sister/sisters] bike.|这是我姐姐的自行车。|一个姐姐的东西，用单数名词 sister 加 's 表示所属。
 我的校园|building楼房 office办公室 field场地 hall大厅|存在句|There [are/is/has] two halls in our school.|我们学校有两个大厅。|表示某地有某物用 there be，two halls 对应 are。
-喜欢的学科|subject科目 history历史 science科学 favourite最喜欢的|并列连词|Maths is difficult [but/or/so] interesting.|数学很难却很有趣。|难和有趣在这里形成转折，but 把两种特点连在一起。
-有趣的社团|club社团 chess国际象棋 sing唱歌 draw画画|情态动词 can|Can your brother [play/plays/playing] chess?|你的哥哥会下国际象棋吗？|can 提前构成一般疑问句，主语后仍用动词原形。
-一天的生活|usually通常 shower淋浴 breakfast早饭 arrive到达|一般现在时|Lily usually [gets/get/getting] up at six.|莉莉通常六点起床。|usually 表示日常习惯，Lily 是第三人称单数。
-生日快乐|birthday生日 month月 date日期 gift礼物|序数词与日期|My birthday is on June [third/three/thirteen].|我的生日是六月三日。|本题练习用序数词读日期。六月三日读作 June third。
+喜欢的学科|biology生物学 history历史 reason理由 useful有用的|并列连词|Maths is difficult [but/or/so] interesting.|数学很难却很有趣。|难和有趣在这里形成转折，but 把两种特点连在一起。
+有趣的社团|club社团 join加入 drum鼓 paint绘画|情态动词 can|Can your brother [play/plays/playing] chess?|你的哥哥会下国际象棋吗？|can 提前构成一般疑问句，主语后仍用动词原形。
+一天的生活|usually通常 shower淋浴 brush刷 tooth牙齿|一般现在时|Lily usually [gets/get/getting] up at six.|莉莉通常六点起床。|usually 表示日常习惯，Lily 是第三人称单数。
+生日快乐|celebrate庆祝 surprise惊喜 price价格 balloon气球|序数词与日期|My birthday is on June [third/three/thirteen].|我的生日是六月三日。|本题练习用序数词读日期。六月三日读作 June third。
 #7下
 动物朋友|panda熊猫 friendly友好的 wild野生的 protect保护|询问原因|[Why/Where/Who] do you like pandas? — Because they are cute.|你为什么喜欢熊猫？因为它们可爱。|Because 给出原因，用 Why 询问。
 规则与秩序|rule规则 arrive到达 late迟到的 uniform制服|否定祈使句|Don't [arrive/arrives/arriving] late for class.|上课不要迟到。|Don't 后接动词原形，arrive late for 表示做某事迟到。
@@ -346,3 +346,67 @@ const sceneChecks=Object.fromEntries(`3上U1|Hello! My name is Sam. What's your 
  const [id,text,question,options,why]=row.split('|')
  return [id,{text,question,choices:options.split('/'),why}]
 }))
+
+// Optional production tasks. Each model is one possible response, with no automatic score.
+const bookProjects = {
+ '3上U1':['假装遇到新朋友。先打招呼，再用小名介绍自己。','Hi! I’m Jo.','有没有先问好，再说出名字？'],
+ '3上U2':['画一位故事里的家人，用一句话介绍这位家人。','This is my mum.','指着画说，称呼和画里的人要对应。'],
+ '3上U3':['画一只动物，试着一人问、一人答。也可以自己扮演两个人。','What’s this? It’s a cat.','换一张画，答案也要跟着换。'],
+ '3上U4':['选一种喜欢的植物，说说你喜欢什么。','I like trees.','如果喜欢的是花，可以把 trees 换成 flowers。'],
+ '3上U5':['选一件手边的物品，说出它的颜色。','My bag is blue.','把物品和颜色都说出来。'],
+ '3上U6':['画几只猫，边指边数，再说一句话。','I see four cats.','画的只数和说的数字要一样。'],
+ '7上S1':['按词典顺序排好 bus、bat、bag，再查出排在中间的词。','bag → bat → bus','首字母一样就往后看。a 在 u 前，g 在 t 前。查到 bat 的一个意思了吗？'],
+ '7上S2':['挑一件看得见的东西，写出颜色和位置，先藏起名称让同伴猜。','It’s blue. It’s under the chair. It’s my bag.','只听前两句能找到它吗？找不到就补一条线索。'],
+ '7上S3':['画一个小农场。说说画了什么动物，有几只，什么颜色。','I have three ducks. They’re white.','让同伴照你说的画一遍，比较数量和颜色。'],
+ '7上U1':['给虚构的同学做名片，写名字和爱好。先扮演她，再向别人介绍她。','I’m Jo. I like music. → She’s Jo. She likes music.','换成 she 后，检查 am 和 like 怎么变。'],
+ '7上U2':['为故事画一棵小家庭树，标出两代人。指一位家人，说关系和爱好。','This is Ben’s dad. He likes chess.','图中谁是谁的爸爸？用所有格说清楚。'],
+ '7上U3':['画出图书馆和球场，当向导用两句话介绍它们的位置。','There’s a library here. The sports field is behind it.','听众能按你的话把球场指对吗？'],
+ '7上U4':['排一个只有两节课的上午。介绍顺序，再说为什么这样排。','We have maths first and then art. I put maths first because I’m fresh in the morning.','and 连接安排，because 后面给理由。'],
+ '7上U5':['读招募卡 “Art Club · Fridays · Beginners welcome”。写两三句申请，说说会什么、想学什么。','I can draw. I want to learn to paint. Can I join your club?','读者能找到你的本领和想学的内容吗？'],
+ '7上U6':['当小记者，采访一位虚构的老师几点起床、几点上班。用 he 或 she 报道。','What time do you get up? When do you go to work? → She gets up at six and goes to work at eight.','核对两个时间。转述时检查 gets 和 goes。'],
+ '7上U7':['在日历上为虚构人物圈出聚会日期。说出日期、地点和一项活动。','Let’s meet at the park on May third. We can play games.','听众能在日历上圈出同一天吗？']
+}
+// Target, correct match, contrast, cue, explanation.
+const bookSounds = {
+ S1:['B','D','K','读字母名，哪个和 B 押韵？','B 和 D 都以 /iː/ 收尾，K 以 /eɪ/ 收尾。'],
+ S2:['cake','game','cat','哪个词里的 a 和 cake 里的 a 发音相同？','cake、game 中的 a 读 /eɪ/，cat 中的 a 读 /æ/。'],
+ S3:['sit','fish','bike','哪个词里的 i 和 sit 里的 i 发音相同？','sit 和 fish 里读 /ɪ/，bike 里读 /aɪ/。'],
+ U1:['sheep','green','ship','哪个词和 sheep 的元音相同？','sheep 和 green 都有 /iː/，ship 里是 /ɪ/。'],
+ U2:['likes','books','plays','哪个词和 likes 的最后一个音相同？','likes 和 books 末尾是 /s/，plays 末尾是 /z/。'],
+ U3:['food','blue','good','哪个词和 food 的元音相同？','food 和 blue 里是 /uː/，good 里是 /ʊ/。'],
+ U4:['day','rain','boy','哪个词和 day 的元音相同？','day 和 rain 里是 /eɪ/，boy 里是 /ɔɪ/。'],
+ U5:['park','pen','ball','哪个词和 park 的第一个音相同？','park 和 pen 都以 /p/ 开头，ball 以 /b/ 开头。'],
+ U6:['see','sun','she','哪个词和 see 的第一个音相同？','see 和 sun 都以 /s/ 开头，she 以 /ʃ/ 开头。'],
+ U7:['red','run','leg','哪个词和 red 的第一个音相同？','red 和 run 都以 /r/ 开头，leg 以 /l/ 开头。']
+}
+
+// Short independent texts. Clues guide a second reading before revealing the evidence.
+const bookReading={
+ U3:[{
+  passage:'Dear Sam,\nYou asked about my new school. There are two gardens here. We read in the small one after lunch. The big one is next to the gym. We have science lessons there. What is your school like?\nBest,\nJo',
+  question:'What did Sam most likely ask Jo about?',
+  choices:['Her new school','Her favourite book','Her lunch today'],
+  clue:'看看开头提出的话题，再找两处与它有关的地点。',
+  reason:'两座花园和在里面做的事都在介绍学校。read 和 after lunch 只是其中的细节。'
+ }],
+ U6:[{
+  passage:'On school days I get up at seven. I ride my bike to school with my brother. At noon we eat in the school dining hall. After school I help in the garden. At night I read for half an hour before bed.',
+  question:'Which title fits the whole text?',
+  choices:['A School Day from Morning to Night','A Bike Ride with My Brother','My Evening Reading Time'],
+  clue:'哪一个标题能同时说到早上、中午和晚上？',
+  reason:'从起床一直写到睡前。骑车和晚间读书各只占一天的一小段。'
+ }],
+ U7:[{
+  passage:'Party list · 2 balloons and 1 cake\nShop · balloons ¥3 each, cakes ¥20 each\n“Two balloons and one cake, please. How much is that?”',
+  question:'你是店员。该收多少钱？',
+  choices:['¥26','¥23','¥46'],
+  clue:'each 表示每一个。看看要买几个气球、几个蛋糕。',
+  reason:'两个气球共 6 元，一个蛋糕 20 元，合计 26 元。换角色试着用英语问一次总价。'
+ },{
+  passage:'Lin · On my birthday, I make noodles with Dad. We eat them together and look at old photos.\nMax · My sister and I sing a song for Mum on her birthday. Then we all play games.',
+  question:'What do the two families both do?',
+  choices:['Spend time together on birthdays','Make noodles together','Sing for Mum'],
+  clue:'必须在两则帖子中都能找到依据。',
+  reason:'Lin 和爸爸一起做面，Max 和家人一起唱歌、玩游戏。两家都在一起庆生。'
+ }]
+}

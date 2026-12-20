@@ -63,3 +63,32 @@ report('英语同步',['册次和单元','重点','换题自测','情境任务',
  assert(syllabus.includes('| '+row+' |'),u.id+' 应更新教材对照表')
  return [u.id+' '+u.title,u.skill,t.question+' → '+t.choices[0],s.text+' '+s.question,s.choices[0]+' '+s.why]
 }),93,'按学期和单元定位。可只读英文情境让同学先听后答，再展示题干和备选项。')
+
+// Check document arithmetic and references independently of content review.
+const pages=read('教学审校/逐页核验.md')
+const counts=[0,0,0,0]
+const kinds=['判','做','关','缺']
+const blocks=pages.split(/^## /m)
+for(const m of pages.matchAll(/^\| ([^|]+?) \| (\d+)–(\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$/gm)){
+ const [,name,lo,hi,n,...nums]=m
+ const section=blocks.find(b=>b.startsWith(name+'\n'))
+ assert(section,name)
+ const rows=[...section.matchAll(/^\| (\d+)\*? \| [^|]+ \| (判|做|关|缺) \| [^|]+ \| [^|]+ \|$/gm)]
+ assert.equal(rows.length,+n,name)
+ assert.equal(+hi-Number(lo)+1,+n,name)
+ rows.forEach((r,i)=>assert.equal(+r[1],+lo+i,name))
+ kinds.forEach((k,i)=>{
+  const size=rows.filter(r=>r[2]===k).length
+  assert.equal(size,+nums[i],name+k)
+  counts[i]+=size
+ })
+}
+const total=counts.reduce((a,b)=>a+b)
+assert(total>0 && pages.includes('| 已核样页合计 | — | '+total+' | '+counts.join(' | ')+' |'))
+assert(pages.includes((counts[0]+counts[1])+'/'+total+' 页有直接练习'))
+const wordRows=pages.split('## 七上英语词卡逐项核对')[1].split('## ')[0].split('\n')
+for(const u of textbookUnits.filter(u=>u.term==='7上')){
+ const line=wordRows.find(row=>row.startsWith('| '+u.part+' |'))
+ assert(line && u.words.every(w=>line.match(/[a-z]+/g).includes(w.en)),u.id+' 核对词卡出处')
+}
+console.log('核验清单页数',total,counts)

@@ -34,12 +34,19 @@ function checkPuzzle(){
 function quiz(){
  const q=current.qs[stage-1]
  roundQ=shuffle([1,2,3])
- $('.activity').innerHTML='<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+ const picture=current.model==='pond'&&stage===1?'<div class="pondReview" role="img" aria-label="池塘图。左右两片荷叶上各有一只青蛙，水中有鱼。">'+svg(pondPicture())+'</div>':''
+ $('.activity').innerHTML=picture+'<div class="quiz">'+roundQ.map((n,i)=>button('<i>'+'ABC'[i]+'</i><span>'+q[n]+'</span>','choose('+i+')')).join('')+'</div>'
+}
+function showPondAction(){
+ if(teacher||current.model!=='pond')return
+ const button=$('#proceed button')
+ if(button.getBoundingClientRect().bottom>innerHeight)button.scrollIntoView({block:'nearest'})
 }
 function choose(i){
  if(cleared||document.querySelectorAll('.quiz button')[i]?.disabled)return
  chosen=i
  document.querySelectorAll('.quiz button').forEach((e,j)=>e.classList.toggle('on',i===j))
+ showPondAction()
 }
 function judge(){
  const key=current.id+':'+stage,q=current.qs[stage-1]
@@ -66,7 +73,7 @@ function win(s){
  state.stars[current.id]=Math.max(stars(current),stage+1);save()
  $('#earned').innerHTML=starrow(stars(current))
  }
- say(s,'good');nextBtn();play([523,659,784],.13)
+ say(s,'good');nextBtn();showPondAction();play([523,659,784],.13)
  const e=document.createElement('div');e.className='spark';e.innerHTML=many(8,i=>'<i style="--i:'+i+'">'+ic('star',24)+'</i>')
  $('#desk').append(e);setTimeout(()=>e.remove(),1000)
 }
