@@ -75,17 +75,21 @@ footer{margin-top:25px;flex-direction:column;gap:3px;font-size:12px;text-align:c
 #copyNote:empty{display:none}
 @media(max-width:460px){.brand{font-size:17px;gap:4px;letter-spacing:0}.lobbyActions{gap:6px}.share{gap:4px;font-size:13px;padding:7px 9px}.share svg{width:16px}}
 @media(max-width:350px){.brand svg{width:22px}.share{padding:7px}.share:not(.starLink) svg{display:none}}
-.nextProject{margin:0 12px 0 auto;background:#bdebdc;white-space:nowrap}
-.nextProject span:first-of-type{display:none}
-@media(max-width:630px){
- nav{flex-wrap:wrap;row-gap:16px}
- .nextProject{order:3;width:100%;margin:0;justify-content:center;min-height:40px}
- .nextProject span:first-of-type{display:inline}
+.otherGames{display:flex;gap:10px;margin:0 12px 0 auto}
+.nextProject{justify-content:center;background:#bdebdc;white-space:nowrap}
+.nextProject[data-project="math-kingdom"]{background:#cce9ff}
+@media(max-width:885px){
+ nav{flex-wrap:wrap;row-gap:14px}
+ .otherGames{order:3;width:100%;margin:0}
+ .nextProject{flex:1;min-height:40px}
 }
 </style>
 </head><body><main>
 <nav><div class="brand"><svg viewBox="0 0 52 52" fill="none" stroke="#15384e" stroke-width="3" stroke-linejoin="round"><circle cx="26" cy="26" r="23" fill="#f8b83f"/><circle cx="26" cy="26" r="17" fill="#fdfbef"/><path fill="#ff755b" d="m14 38 7-17 17-7-7 17Z"/><path d="m14 38 7-17 10 10Z" fill="#91ddef"/><circle cx="26" cy="26" r="2" fill="#15384e"/></svg>科学探险站</div>
-<a class="share nextProject" href="https://yuty2009.github.io/chrono-atlas/" title="到时空奇旅探索历史和地理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>时空奇旅<span> · 历史与地理</span><span aria-hidden="true">→</span></a>
+<div class="otherGames">
+<a class="share nextProject" data-project="chrono-atlas" href="https://yuty2009.github.io/chrono-atlas/" title="时空奇旅 · 历史、地理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>时空奇旅 <span aria-hidden="true">→</span></a>
+<a class="share nextProject" data-project="math-kingdom" href="https://yuty2009.github.io/math-kingdom/" title="数学王国 · 小学、初中数学"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l5 5 5-8 5 8 5-5-3 14H5ZM5 16h14"/></svg>数学王国 <span aria-hidden="true">→</span></a>
+</div>
 <div class="lobbyActions"><a class="share starLink" href="https://github.com/yuty2009/science-isles" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给科学探险站加 Star" title="去 GitHub 给项目加 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z" fill="#fff9df" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Star</a>
 <button class="share" onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M0 0H9V9H0ZM2 2V7H7V2ZM11 0H20V9H11ZM13 2V7H18V2ZM0 11H9V20H0ZM2 13V18H7V13Z"/><path d="M11 11H14V14H11ZM17 11H20V16H17ZM14 14H17V19H14ZM18 18H20V20H18ZM11 17H13V20H11Z"/></svg>分享项目</button></div></nav>
 <h1>今天，去哪儿<span>探险</span>？<svg aria-hidden="true" class="flight" viewBox="0 0 230 85" fill="none" stroke="#17374a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="4 9" d="M6 45C62 104 122 21 73 22C38 23 80 99 167 47"/><path d="m140 29 81-22-38 62-12-27Z" fill="#ffcb4d"/><path d="M171 42 221 7 165 61Z" fill="#fff"/></svg></h1>
@@ -118,9 +122,11 @@ footer{margin-top:25px;flex-direction:column;gap:3px;font-size:12px;text-align:c
 <div class="lobbyShare"><button class="start" id="send" hidden>分享给好友</button><button class="start" id="copy">复制项目链接</button></div><p id="copyNote" role="status"></p>
 </dialog>
 <script>
-const atlasLink=document.querySelector('.nextProject')
-if(location.protocol==='file:')atlasLink.href='../chrono-atlas/index.html'
-else if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.pathname.startsWith('/science-isles/'))atlasLink.href='../chrono-atlas/'
+if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.port==='4173'){
+ for(const a of document.querySelectorAll('.nextProject')){
+  a.href='../'+a.dataset.project+'/'+(location.protocol==='file:'?'index.html':'')
+ }
+}
 if(location.protocol==='file:')document.querySelectorAll('.play').forEach(a=>{a.href+='index.html'})
 const copy=document.getElementById('copy'),url=document.getElementById('link')
 const send=document.getElementById('send'),note=document.getElementById('copyNote')

@@ -4,7 +4,10 @@
 
 **[在线开始游戏](https://yuty2009.github.io/science-isles/)**
 
-想在地图上探索历史与地理？前往 [时空奇旅 · Chrono Atlas](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
+学游记的其他游戏
+
+- [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
+- [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
 
 用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 
