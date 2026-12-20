@@ -4,7 +4,7 @@
 
 手机和电脑均可直接在线游玩。学生可以按年级闯关，也可以在「找关卡」中直接搜索知识点。老师可以从地图进入「课堂模式」，免填昵称。
 
-学游记的其他游戏
+[返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
 - [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
 - [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)

@@ -203,7 +203,7 @@ dialog::backdrop{background:#143551a6}
 @media(max-width:1180px){
  .nextProject{font-size:14px;padding:0 8px;min-height:35px}
 }
-@media(min-width:840px) and (max-width:1080px){
+@media(min-width:840px) and (max-width:1150px){
  header{padding-inline:2vw;gap:8px}
  #stages button{padding-inline:13px;font-size:16px}
  nav{gap:10px}
@@ -211,12 +211,24 @@ dialog::backdrop{background:#143551a6}
  .otherGames{gap:5px}
  .nextProject{font-size:13px}
 }
-@media(min-width:621px) and (max-width:839px){
+@media(min-width:680px) and (max-width:839px){
  header{grid-template-columns:auto 1fr auto}
  .otherGames{justify-self:center}
 }
-@media(max-width:620px){
+@media(max-width:679px){
  .otherGames{grid-row:3;grid-column:1/-1}
  .nextProject{flex:1}
  header:has(+ main.lab) .otherGames{display:none}
 }
+.siteIdentity{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.hubLink{display:flex;align-items:center;justify-content:center;gap:5px;min-width:42px;min-height:42px;font-size:14px;font-weight:700;line-height:1.25;text-decoration:none;border-radius:10px;padding:0 6px}
+.hubLink svg{width:20px;height:20px}
+.hubLink:hover,.hubLink:focus-visible{background:#52b6ac30}
+@media(max-width:1250px){
+ .siteIdentity{gap:6px}
+ .hubLink{flex-direction:column;font-size:12px;gap:1px;padding:0}
+}
+@media(max-width:399px){.brand img{display:none}}
+@media(max-width:350px){#stages button{padding-inline:9px}}
+@media(min-width:840px) and (max-width:940px){.brand img{display:none}}
+@media(min-width:1151px) and (max-width:1320px){nav{gap:13px}#stages button{padding-inline:19px}}

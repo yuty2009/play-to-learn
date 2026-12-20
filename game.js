@@ -4,8 +4,7 @@ if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(locat
  for(const a of document.querySelectorAll('.nextProject')){
   a.href='../'+a.dataset.project+'/'+(location.protocol==='file:'?'index.html':'')
  }
- $('.brand').href='../index.html'
- $('.brand').title='返回学游记'
+ document.querySelector('.hubLink').href=location.protocol==='file:'?'../index.html':'../'
 }
 const root=$('#app'),dialog=$('#dialog'),inside=$('#inside')
 const shapes={
