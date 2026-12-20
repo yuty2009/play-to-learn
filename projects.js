@@ -23,5 +23,12 @@ const projects = [
       {folder:'primary',subject:'小学数学',title:'数字奇境',grades:'一至六年级',levels:36,key:'math-kingdom.primary.v1',art:'svg',color:'#ffce55',story:'移动果子凑成十，剪拼三角帆，找出圆饼里的面积秘密。'},
       {folder:'junior',subject:'初中数学',title:'代数与几何城',grades:'七至九年级',levels:18,key:'math-kingdom.junior.v1',art:'svg',color:'#bcb4ff',story:'让天平保持平衡，寻找抛物线的顶点，借影子量塔高。'}
     ]
+  },
+  {
+    folder:'english-express',title:'英语快线',english:'English Express',
+    games:[
+      {folder:'primary',subject:'小学英语',title:'海风小列车',grades:'一至六年级',levels:36,key:'english-express.primary.v1',art:'svg',color:'#ffe381',story:'听车站广播，分拣行李，和兔子列车员一起学英语。'},
+      {folder:'junior',subject:'初中英语',title:'晚霞特快',grades:'七至九年级',levels:18,key:'english-express.junior.v1',art:'svg',color:'#ffb799',story:'听懂换站通知，和旅伴对话，从英文短文里寻找线索。'}
+    ]
   }
 ]

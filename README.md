@@ -18,4 +18,10 @@
 
 小学 36 关、初中 18 关，支持动画实验、强化练习和课堂演示。
 
+## 英语快线 · English Express
+
+[在线进入英语快线](https://yuty2009.github.io/english-express/) · [小学英语](https://yuty2009.github.io/english-express/primary/) · [初中英语](https://yuty2009.github.io/english-express/junior/) · [玩法与课堂说明](https://github.com/yuty2009/english-express#readme)
+
+小学 36 站，初中 18 站。支持听力、跟读、词卡、拼写、对话、阅读和间隔复习。
+
 昵称和进度保存在当前浏览器，换设备后不会自动同步。

@@ -52,9 +52,13 @@ footer{font-size:14px;color:#536b72;padding:0 0 30px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
-@media(min-width:821px){section:is([data-project="math-kingdom"],[data-project="chrono-atlas"]) .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:821px){section:is([data-project="english-express"],[data-project="math-kingdom"],[data-project="chrono-atlas"]) .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 section[data-project="chrono-atlas"] .art{aspect-ratio:2.25}
 section[data-project="chrono-atlas"] .guide{width:22%;bottom:2%;right:3%}
 
 section[data-project="math-kingdom"] .art{aspect-ratio:2.25}
 section[data-project="math-kingdom"] .guide{width:31%;bottom:1%}
+
+section[data-project="english-express"] .art{aspect-ratio:2.12}
+section[data-project="english-express"] .cover{object-position:95% 50%}
+section[data-project="english-express"] .guide{display:none}
