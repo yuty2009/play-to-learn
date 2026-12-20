@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color:#12374b;background:#fffaec;font:16px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;--ink:#12374b}
+body{min-height:100vh;margin:0;background:radial-gradient(#c7a87540 1px,transparent 1.3px) 0 0/22px 22px;padding:0 5%}
+header,main,footer{max-width:1180px;margin:auto}
+header,.brand,.intro,.sectionHead,.sectionHead>div,.title,.progress,.passport{display:flex;align-items:center}
+header,.sectionHead,.title,.progress{justify-content:space-between}
+header{padding:clamp(20px,4vh,48px) 0}
+.brand{gap:12px;font-weight:900}.brand svg{width:53px;transform:rotate(-8deg)}
+strong{font-size:29px;letter-spacing:.08em}
+.brand span{padding-left:17px;border-left:2px solid #b4b7a9;font-size:18px}
+.passport[hidden]{display:none}.passport{font-size:15px;gap:8px;max-width:42%}.passport b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{flex:none;width:13px;height:13px;border:2px solid var(--ink);border-radius:50%;background:#69dbab}
+h1,h2,h3,p{margin:0}
+.intro{gap:2vw;margin:clamp(10px,2.8vh,38px) 0 clamp(36px,7vh,86px)}
+h1{font-weight:1000;font-size:clamp(43px,5.6vw,80px);line-height:1.3;letter-spacing:.035em}
+h1 span{position:relative;isolation:isolate}
+h1 span:after{content:"";position:absolute;inset:64% -3% 2%;background:#ffc846;transform:rotate(-4deg);border-radius:40% 12%;z-index:-1}
+.flight{width:clamp(98px,18vw,255px);transform:rotate(-5deg)}
+section{margin-bottom:44px}.sectionHead{margin:0 0 18px}
+.sectionHead>div{gap:13px}
+h2{font-size:clamp(23px,2.2vw,31px);font-weight:900}
+.english{font-size:17px;font-weight:bold;color:#53717a;letter-spacing:.03em}
+a{text-decoration:none;color:inherit;touch-action:manipulation}
+.hall{font-size:15px;font-weight:bold;color:#125d61}.hall:hover{text-decoration:underline;text-underline-offset:5px}
+.hall span{font-size:19px}
+a:focus-visible{outline:4px solid #d65917;outline-offset:5px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,2vw,30px)}
+.card{background:#fffef9;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px var(--ink);overflow:hidden;transition:transform .18s}
+.card:hover{transform:translateY(-5px)}
+.art{position:relative;aspect-ratio:1.62;overflow:hidden;border-bottom:3px solid var(--ink)}
+.cover,.guide,.subject{position:absolute;display:block}
+.cover{inset:0;width:100%;height:100%;object-fit:cover}
+.guide{width:43%;bottom:-5%;right:1%;filter:drop-shadow(2px 2px 1px #12374b80)}
+.subject{background:var(--accent);font-size:15px;letter-spacing:.1em;top:13px;left:13px;font-weight:900;border:2px solid;border-radius:12px;padding:3px 13px;transform:rotate(-4deg)}
+.details{padding:17px 5.5% 15px}
+h3{font-size:clamp(24px,2.4vw,34px);font-weight:900;letter-spacing:.05em}
+.arrow{background:var(--accent);border-radius:50%;width:43px;aspect-ratio:1;display:grid;place-items:center;border:2px solid;box-shadow:0 2px;font:900 27px/1 Arial}
+p{font-size:15px;color:#425d6d;margin:10px 0 16px}
+.progress{border-top:1px dashed #a9b9b4;padding-top:12px;font-size:14px;font-weight:bold}
+.grade{color:#556c74}.score{color:#06685d}
+footer{font-size:14px;color:#536b72;padding:0 0 30px}
+@media(min-width:821px) and (max-width:1110px){p{min-height:3.1em}.progress{font-size:13px}}
+@media(max-width:820px){
+ header,main,footer{max-width:530px}.games{grid-template-columns:1fr;gap:23px}
+ .intro{margin:14px 0 29px}.flight{width:25%}h1{font-size:clamp(26px,9.4vw,51px)}
+ .art{aspect-ratio:2.6}.guide{width:33%}.subject{font-size:13px}
+ .brand{gap:7px}.brand svg{width:37px}strong{font-size:21px}.brand span{display:none}
+ .sectionHead{margin-bottom:13px}.hall{font-size:14px}.english{display:none}
+ .details{padding:12px 5%}.arrow{width:36px;font-size:23px}p{margin:7px 0 11px;font-size:14px}
+ .progress{padding-top:9px;font-size:13px}.card{border-width:2px;box-shadow:0 4px; border-radius:21px}
+ footer{font-size:13px}section{margin-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+@media(min-width:821px){section:is([data-project="math-kingdom"],[data-project="chrono-atlas"]) .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section[data-project="chrono-atlas"] .art{aspect-ratio:2.25}
+section[data-project="chrono-atlas"] .guide{width:22%;bottom:2%;right:3%}
+
+section[data-project="math-kingdom"] .art{aspect-ratio:2.25}
+section[data-project="math-kingdom"] .guide{width:31%;bottom:1%}

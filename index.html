@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff9e9">
+<title>学游记 · Play to Learn</title>
+<meta name="description" content="在游戏中学习。选择物理、化学、生物、历史、地理或小学与初中数学，直接在线闯关，也可以用课堂模式讲解。">
+<link rel="icon" href="book.svg">
+<link rel="stylesheet" href="home.css">
+<script defer src="projects.js"></script>
+<script defer src="home.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round">
+      <path fill="#58d1b6" d="M3 14Q20 11 32 20Q43 11 61 14V54Q45 49 32 57Q19 49 3 54Z"/>
+      <path fill="#fff" d="M9 7Q21 6 32 15Q43 6 55 7V45Q43 44 32 51Q20 44 9 45Z"/>
+      <path d="M32 15V51M15 23L25 27M15 31L25 35" stroke-linecap="round"/>
+      <path fill="#ffb937" d="M46 2L51 13L62 15L54 23L55 34L45 28L35 33L37 22L29 13L41 12Z"/>
+    </svg>
+    <strong>学游记</strong><span>Play to Learn</span>
+  </div>
+  <div class="passport" hidden><span class="dot"></span><b id="nickname"></b></div>
+</header>
+<main>
+  <div class="intro">
+    <h1>在<span>游戏</span>中学习</h1>
+    <svg viewBox="0 0 248 92" class="flight" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-dasharray="5 9" d="M4 65Q61 80 94 43C123 11 52 19 80 58Q105 89 174 43"/>
+      <path fill="#ff805b" d="M135 24L237 6L192 82L184 47Z"/><path fill="#fff7db" d="M184 47L237 6L171 41L162 68Z"/><path fill="#ed583e" d="M162 68L185 54L184 47Z"/>
+    </svg>
+  </div>
+  <div id="projects"></div>
+  <noscript>请开启浏览器的 JavaScript 后进入游戏。</noscript>
+</main>
+<footer>进度保存在当前浏览器，换设备后不会自动同步。</footer>
+<template id="collection">
+  <section>
+    <div class="sectionHead"><div><h2></h2><span class="english"></span></div><a class="hall">进入学科大厅 <span aria-hidden="true">↗</span></a></div>
+    <div class="games"></div>
+  </section>
+</template>
+<template id="game">
+  <a class="card">
+    <div class="art"><img class="cover" alt=""><img class="guide" alt=""><span class="subject"></span></div>
+    <div class="details">
+      <div class="title"><h3></h3><span class="arrow" aria-hidden="true">→</span></div>
+      <p></p>
+      <div class="progress"><span class="grade"></span><span class="score"></span></div>
+    </div>
+  </a>
+</template>
+</body>
+</html>
