@@ -8,6 +8,7 @@
 
 - [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
 - [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
 
 用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 

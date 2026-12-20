@@ -78,6 +78,10 @@ footer{margin-top:25px;flex-direction:column;gap:3px;font-size:12px;text-align:c
 .otherGames{display:flex;gap:10px;margin:0 12px 0 auto}
 .nextProject{justify-content:center;background:#bdebdc;white-space:nowrap}
 .nextProject[data-project="math-kingdom"]{background:#cce9ff}
+.nextProject[data-project="english-express"]{background:#ffcfbc}
+@media(min-width:886px) and (max-width:1060px){.otherGames .share{padding-inline:10px;gap:4px;font-size:14px}.otherGames svg{display:none}}
+@media(max-width:540px){.otherGames .share{padding-inline:5px;gap:3px}.otherGames svg{display:none}}
+@media(max-width:360px){.otherGames{gap:5px}.otherGames .share span{display:none}}
 @media(max-width:885px){
  nav{flex-wrap:wrap;row-gap:14px}
  .otherGames{order:3;width:100%;margin:0}
@@ -102,6 +106,7 @@ footer{margin-top:25px;flex-direction:column;gap:3px;font-size:12px;text-align:c
 <div class="otherGames">
 <a class="share nextProject" data-project="chrono-atlas" href="https://yuty2009.github.io/chrono-atlas/" title="时空奇旅 · 历史、地理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>时空奇旅 <span aria-hidden="true">→</span></a>
 <a class="share nextProject" data-project="math-kingdom" href="https://yuty2009.github.io/math-kingdom/" title="数学王国 · 小学、初中数学"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l5 5 5-8 5 8 5-5-3 14H5ZM5 16h14"/></svg>数学王国 <span aria-hidden="true">→</span></a>
+<a class="share nextProject" data-project="english-express" href="https://yuty2009.github.io/english-express/" title="英语快线 · 小学、初中英语" aria-label="英语快线"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 4q6-2 10 2 4-4 10-2v16q-6-2-10 1-4-3-10-1zM12 6v15"/></svg>英语快线 <span aria-hidden="true">→</span></a>
 </div>
 <div class="lobbyActions"><a class="share starLink" href="https://github.com/yuty2009/science-isles" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给科学探险站加 Star" title="去 GitHub 给项目加 Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z" fill="#fff9df" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Star</a>
 <button class="share" onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M0 0H9V9H0ZM2 2V7H7V2ZM11 0H20V9H11ZM13 2V7H18V2ZM0 11H9V20H0ZM2 13V18H7V13Z"/><path d="M11 11H14V14H11ZM17 11H20V16H17ZM14 14H17V19H14ZM18 18H20V20H18ZM11 17H13V20H11Z"/></svg>分享项目</button></div></nav>
