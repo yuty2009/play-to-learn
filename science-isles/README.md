@@ -2,13 +2,13 @@
 
 「学游记 · Play to Learn」的科学子项目，包含物理奇航、化学奇境和生命奇旅，可独立运行。
 
-**[在线开始游戏](https://yuty2009.github.io/science-isles/)**
+**[在线开始游戏](https://yuty2009.github.io/play-to-learn/science-isles/)**
 
 [返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
-- [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
-- [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
-- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
+- [时空奇旅 · 历史、地理](https://yuty2009.github.io/play-to-learn/chrono-atlas/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/chrono-atlas)
+- [数学王国 · 小学、初中数学](https://yuty2009.github.io/play-to-learn/math-kingdom/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/math-kingdom)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/play-to-learn/english-express/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/english-express)
 
 用手机扫描下方二维码，或在电脑、平板上点击学科名称即可开玩。无需安装和登录。
 
@@ -18,9 +18,9 @@
 
 | 游戏 | 适用年级 | 使用说明 |
 | --- | --- | --- |
-| [物理奇航 · 92 关](https://yuty2009.github.io/science-isles/physics/) | 八、九年级 | [使用说明](physics/使用说明.md) |
-| [化学奇境 · 47 关](https://yuty2009.github.io/science-isles/chemistry/) | 九年级 | [使用说明](chemistry/使用说明.md) |
-| [生命奇旅 · 72 关](https://yuty2009.github.io/science-isles/biology/) | 七、八年级 | [使用说明](biology/使用说明.md) |
+| [物理奇航 · 92 关](https://yuty2009.github.io/play-to-learn/science-isles/physics/) | 八、九年级 | [使用说明](physics/使用说明.md) |
+| [化学奇境 · 47 关](https://yuty2009.github.io/play-to-learn/science-isles/chemistry/) | 九年级 | [使用说明](chemistry/使用说明.md) |
+| [生命奇旅 · 72 关](https://yuty2009.github.io/play-to-learn/science-isles/biology/) | 七、八年级 | [使用说明](biology/使用说明.md) |
 
 - 学生可以直接开始冒险，也可以按教材选关。老师可以在游戏地图右上角进入课堂模式。
 - 进度保存在当前浏览器中。换设备、换浏览器或清除网站数据前，请先在游戏日志中导出存档，再到新环境导入。
@@ -53,4 +53,4 @@
 
 ## 检查通关流程
 
-开发环境需已安装 Node.js、Playwright 和 Chrome。在仓库根目录执行 `node playthrough.cjs`。脚本使用临时浏览器上下文，从仓库内的网页加载三款游戏，检查全部 211 关的控件、选项、判分、续玩、证书和部分屏幕尺寸。脚本依据游戏给出的模型条件和答案运行，可发现流程或显示异常，知识点和答案仍需人工审核。
+开发环境需已安装 Node.js、Playwright 和 Chrome。在 `science-isles/` 目录执行 `node playthrough.cjs`。脚本使用临时浏览器上下文，从仓库内的网页加载三款游戏，检查全部 211 关的控件、选项、判分、续玩、证书和部分屏幕尺寸。脚本依据游戏给出的模型条件和答案运行，可发现流程或显示异常，知识点和答案仍需人工审核。

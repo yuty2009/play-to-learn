@@ -1,20 +1,20 @@
 # 数学王国 · Math Kingdom
 
-[在线进入数学王国](https://yuty2009.github.io/math-kingdom/) · [小学数学](https://yuty2009.github.io/math-kingdom/primary/) · [初中数学](https://yuty2009.github.io/math-kingdom/junior/)
+[在线进入数学王国](https://yuty2009.github.io/play-to-learn/math-kingdom/) · [小学数学](https://yuty2009.github.io/play-to-learn/math-kingdom/primary/) · [初中数学](https://yuty2009.github.io/play-to-learn/math-kingdom/junior/)
 
 手机和电脑均可直接在线游玩。学生可以按年级闯关，也可以在「找关卡」中直接搜索知识点。老师可以从地图进入「课堂模式」，免填昵称。
 
 [返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
-- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
-- [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
-- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
+- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/play-to-learn/science-isles/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/science-isles)
+- [时空奇旅 · 历史、地理](https://yuty2009.github.io/play-to-learn/chrono-atlas/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/chrono-atlas)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/play-to-learn/english-express/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/english-express)
 
 ## 先猜，再动手
 
-- [围出最大的花园](https://yuty2009.github.io/math-kingdom/#level-13)　选「动手挑战」。用 20 米篱笆围一个长方形花园，先猜哪种围法面积最大。把一条边从 1 米调到 9 米，记录另一边和方格数。找出长和宽互换后面积相同的两种摆法，再解释为什么过了 5 米，面积反而减小。
-- [三角帆拼船](https://yuty2009.github.io/math-kingdom/#level-28)　播放到第二块帆移动时暂停。让学生指出底和垂直的高。拼完后，请他们解释为什么求一块帆的面积要除以 2。切换到应用题，用面积和底反推高。
-- [抛物线喷泉](https://yuty2009.github.io/math-kingdom/#level-50)　选「动手挑战」。先固定 k，左右移动顶点，寻找两个等高端点的对称轴。再调 k，让水流同时经过喷口 (0, 0) 和水槽 (6, 0)。用方程验证 h = 3、k = 9，并区分最高点的位置和高度。
+- [围出最大的花园](https://yuty2009.github.io/play-to-learn/math-kingdom/#level-13)　选「动手挑战」。用 20 米篱笆围一个长方形花园，先猜哪种围法面积最大。把一条边从 1 米调到 9 米，记录另一边和方格数。找出长和宽互换后面积相同的两种摆法，再解释为什么过了 5 米，面积反而减小。
+- [三角帆拼船](https://yuty2009.github.io/play-to-learn/math-kingdom/#level-28)　播放到第二块帆移动时暂停。让学生指出底和垂直的高。拼完后，请他们解释为什么求一块帆的面积要除以 2。切换到应用题，用面积和底反推高。
+- [抛物线喷泉](https://yuty2009.github.io/play-to-learn/math-kingdom/#level-50)　选「动手挑战」。先固定 k，左右移动顶点，寻找两个等高端点的对称轴。再调 k，让水流同时经过喷口 (0, 0) 和水槽 (6, 0)。用方程验证 h = 3、k = 9，并区分最高点的位置和高度。
 
 演示时可以拖动图形或时间条，也可以用 PageUp、PageDown 逐步观察。先请学生讲思路，再点「看讲解」。课堂模式可换题、切换基础题与应用题，演示过程不计入个人成绩。
 
@@ -48,6 +48,6 @@
 - `courses.js` 定义关卡、先修关系、出题器和应用变式。关卡编号用于链接与存档，修改顺序时要同步处理已有存档。
 - `visuals.js` 按题目参数和时间进度绘制 SVG。`workshops.js` 定义动手任务的控件范围、反馈和达成条件。
 - `game.js` 管理地图、课堂与个人模式、练习和存档。`style.css` 和两个阶段目录中的 SVG 负责外观。
-- 在本仓库根目录运行 `node verify.cjs` 检查生成题、图形数值和动手任务可解性。在可用 Playwright 和 Chrome 的环境运行 `node check.cjs` 自动完成两阶段挑战，检查触屏操作、强化练习和课堂演示。
+- 在本学科目录运行 `node verify.cjs` 检查生成题、图形数值和动手任务可解性。在可用 Playwright 和 Chrome 的环境运行 `node check.cjs` 自动完成两阶段挑战，检查触屏操作、强化练习和课堂演示。
 
 设计时参考了本地 `cn-math-taxonomy-main` 的知识依赖、`manim` 的分步演示、`hegy` 的几何约束和 `wrong-notebook-main` 的复习状态设计。题目、插图和交互在本项目中独立实现，运行时无需加载这些项目。

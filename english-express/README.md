@@ -1,14 +1,14 @@
 # 英语快线 · English Express
 
-[在线进入英语快线](https://yuty2009.github.io/english-express/) · [海风小列车 · 小学](https://yuty2009.github.io/english-express/primary/) · [晚霞特快 · 初中](https://yuty2009.github.io/english-express/junior/)
+[在线进入英语快线](https://yuty2009.github.io/play-to-learn/english-express/) · [海风小列车 · 小学](https://yuty2009.github.io/play-to-learn/english-express/primary/) · [晚霞特快 · 初中](https://yuty2009.github.io/play-to-learn/english-express/junior/)
 
 搭上小兔列车，听广播、分拣行李、拼写车票，和乘客对话。点左上角「学游记」可以切换学科。
 
 [返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
-- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
-- [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
-- [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
+- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/play-to-learn/science-isles/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/science-isles)
+- [时空奇旅 · 历史、地理](https://yuty2009.github.io/play-to-learn/chrono-atlas/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/chrono-atlas)
+- [数学王国 · 小学、初中数学](https://yuty2009.github.io/play-to-learn/math-kingdom/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/math-kingdom)
 
 ## 快速上手
 
@@ -23,9 +23,9 @@
 
 先点「课堂模式」，再打开车站。上方可以直接选任务，无需昵称。课堂演示不改变学生的星级、错题和分拣纪录。退出课堂会回到当前页面中暂停的个人练习。
 
-- [一年级 · 水果野餐](https://yuty2009.github.io/english-express/#stop-6)　先让学生根据行李牌选车厢，点「换个词」轮流说出苹果、梨和香蕉。到对话环节，练习接过东西后说 Thank you!
-- [六年级 · 赛跑冠军](https://yuty2009.github.io/english-express/#stop-32)　点「隐藏原文」，让全班先听短文，记下 Leo 和 Sam 的时间。再看原文，解释 two seconds before Leo 是加两秒还是减两秒。
-- [九年级 · 站台寻踪](https://yuty2009.github.io/english-express/#stop-51)　播放换站通知，分别记录时间、站台和目的地。比较 instead of 前后两项。再用语法检票练习礼貌问路，最后读短文解释为什么屏幕和广播信息不一致。
+- [一年级 · 水果野餐](https://yuty2009.github.io/play-to-learn/english-express/#stop-6)　先让学生根据行李牌选车厢，点「换个词」轮流说出苹果、梨和香蕉。到对话环节，练习接过东西后说 Thank you!
+- [六年级 · 赛跑冠军](https://yuty2009.github.io/play-to-learn/english-express/#stop-32)　点「隐藏原文」，让全班先听短文，记下 Leo 和 Sam 的时间。再看原文，解释 two seconds before Leo 是加两秒还是减两秒。
+- [九年级 · 站台寻踪](https://yuty2009.github.io/play-to-learn/english-express/#stop-51)　播放换站通知，分别记录时间、站台和目的地。比较 instead of 前后两项。再用语法检票练习礼貌问路，最后读短文解释为什么屏幕和广播信息不一致。
 
 ## 年级路线
 

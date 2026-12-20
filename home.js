@@ -2,8 +2,6 @@
 const playerKey = 'play-to-learn.player.v1'
 const $ = selector => document.querySelector(selector)
 const gameLinks = []
-// Pages hosts the games beside /play-to-learn/, while local files live inside the workspace.
-const projectRoot = location.hostname.endsWith('.github.io') ? '/' : './'
 const entry = path => path + (location.protocol === 'file:' ? 'index.html' : '')
 
 function read(key) {
@@ -13,7 +11,7 @@ function read(key) {
 for (const project of projects) {
   const section = $('#collection').content.firstElementChild.cloneNode(true)
   section.dataset.project = project.folder
-  const base = projectRoot + project.folder + '/'
+  const base = './' + project.folder + '/'
   section.querySelector('h2').textContent = project.title
   section.querySelector('.english').textContent = project.english
   section.querySelector('.hall').href = entry(base)

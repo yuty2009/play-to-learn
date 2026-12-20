@@ -3197,8 +3197,8 @@ return load("./index")
 </script><script>
 // Shared by the three games. Score links are read-only snapshots, never save files.
 const social=(()=>{
- const root='https://yuty2009.github.io/science-isles/'
- const repo='https://github.com/yuty2009/science-isles'
+ const root='https://yuty2009.github.io/play-to-learn/science-isles/'
+ const repo='https://github.com/yuty2009/play-to-learn'
  const [folder,title,ink,sky,light]={
   'physics-v1':['physics','物理奇航','#103d66','#247dc4','#9deaff'],
   'chem-v1':['chemistry','化学奇境','#35265e','#7562cc','#e3c7ff'],
@@ -3206,7 +3206,7 @@ const social=(()=>{
  }[initial().game]
  const max=lessons.length,game=root+folder+'/'
  const icon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m8 10 8-5M8 14l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="4.5" r="3"/><circle cx="18.5" cy="19.5" r="3"/></svg>'
- const support='<a class="support" href="'+repo+'" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给科学探险站加 Star" title="去 GitHub 给项目加 Star">'+ic('star',21)+'Star</a>'
+ const support='<a class="support" href="'+repo+'" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给学游记加 Star" title="去 GitHub 给项目加 Star">'+ic('star',21)+'Star</a>'
  const mine=()=>({points:total(),full:lessons.filter(l=>stars(l)===3).length})
  const shareButton=()=>teacher?'':button(icon+'分享成绩','social.open(true)','shareScore')
  function hud(){

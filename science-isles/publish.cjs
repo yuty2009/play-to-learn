@@ -1,4 +1,4 @@
-// Run from the repository root with Node.js. Only --images requires FFmpeg.
+// Run from the science-isles directory with Node.js. Only --images requires FFmpeg.
 const fs = require('node:fs')
 const path = require('node:path')
 const {execFileSync} = require('node:child_process')

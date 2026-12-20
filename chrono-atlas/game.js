@@ -1,13 +1,13 @@
 'use strict'
 const $=s=>document.querySelector(s)
 
-const localHub=location.protocol==='file:'||['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&location.port==='4173'
-const projectLink=localHub?'<a href="../index.html">返回学游记 →</a>':'<a href="https://github.com/yuty2009/chrono-atlas" target="_blank" rel="noopener">★ GitHub 项目</a>'
+const localHub=location.protocol==='file:'
+const projectLink=localHub?'<a href="../index.html">返回学游记 →</a>':'<a href="https://github.com/yuty2009/play-to-learn" target="_blank" rel="noopener">★ GitHub 项目</a>'
 const brand=$('.brand')
 if(localHub){
- document.querySelector('.hubLink').href=location.protocol==='file:'?'../index.html':'../'
+ document.querySelector('.hubLink').href='../index.html'
  for(const a of document.querySelectorAll('.nextProject')){
-  a.href='../'+a.dataset.project+'/'+(location.protocol==='file:'?'index.html':'')
+  a.href='../'+a.dataset.project+'/index.html'
  }
 }
 brand.onclick=e=>{e.preventDefault();library()}

@@ -9,20 +9,20 @@ const size=(width,height)=>p.setViewportSize({width,height}),ev=(fn,...args)=>p.
 await p.emulateMedia({reducedMotion:'reduce'})
 p.setDefaultTimeout(5000)
 // Use an isolated browser context and fulfill requests from the published files.
-const root='https://games.test/science-isles/'
+const root='https://games.test/play-to-learn/science-isles/'
 const baseDir=__dirname+'/'
 await p.route(root+'**',route=>{
- const pathname=decodeURIComponent(new URL(route.request().url()).pathname.slice('/science-isles/'.length))
+ const pathname=decodeURIComponent(new URL(route.request().url()).pathname.slice('/play-to-learn/science-isles/'.length))
  if(pathname.includes('..')||!/^[\w./\-\u4e00-\u9fff]*$/.test(pathname))throw Error('invalid path')
  return route.fulfill({path:baseDir+pathname+(!pathname||pathname.endsWith('/')?'index.html':'')})
 })
 await p.goto(root)
-const origin='https://yuty2009.github.io/science-isles/'
-assert.equal(await p.locator('.starLink').getAttribute('href'),'https://github.com/yuty2009/science-isles')
+const origin='https://yuty2009.github.io/play-to-learn/science-isles/'
+assert.equal(await p.locator('.starLink').getAttribute('href'),'https://github.com/yuty2009/play-to-learn')
 const downloads=p.locator('article .small')
 assert.equal(await downloads.count(),3)
 for(const a of await downloads.all()){
- assert.equal(await a.getAttribute('href'),'https://github.com/yuty2009/science-isles')
+ assert.equal(await a.getAttribute('href'),'https://github.com/yuty2009/play-to-learn')
  assert.equal(await a.getAttribute('download'),null)
  assert.equal(await a.getAttribute('target'),'_blank')
 }

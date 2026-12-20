@@ -1,12 +1,12 @@
 # 时空奇旅 · Chrono Atlas
 
-[**在线开始探索**](https://yuty2009.github.io/chrono-atlas/)　·　[历史长河](https://yuty2009.github.io/chrono-atlas/history/)　·　[地理探险](https://yuty2009.github.io/chrono-atlas/geography/)
+[**在线开始探索**](https://yuty2009.github.io/play-to-learn/chrono-atlas/)　·　[历史长河](https://yuty2009.github.io/play-to-learn/chrono-atlas/history/)　·　[地理探险](https://yuty2009.github.io/play-to-learn/chrono-atlas/geography/)
 
 [返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
-- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
-- [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
-- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
+- [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/play-to-learn/science-isles/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/science-isles)
+- [数学王国 · 小学、初中数学](https://yuty2009.github.io/play-to-learn/math-kingdom/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/math-kingdom)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/play-to-learn/english-express/) · [项目源码](https://github.com/yuty2009/play-to-learn/tree/main/english-express)
 
 学游记的历史与地理子项目。玩家根据线索在地图上寻找地点，串起一段历史或一组地理现象，最后用找到的证据回答问题。首页先展示“驼铃越过河西”，时间轴的任一关都可直接进入。
 
@@ -14,10 +14,10 @@
 
 | 路线 | 关数 | 可直接进入的课堂示例 |
 | --- | ---: | --- |
-| 中国历史 | 16 | [河西走廊与丝路](https://yuty2009.github.io/chrono-atlas/#ch-6)、[隋朝运河](https://yuty2009.github.io/chrono-atlas/#ch-9) |
-| 世界历史 | 16 | [尼罗河谷](https://yuty2009.github.io/chrono-atlas/#wh-1)、[环球航行](https://yuty2009.github.io/chrono-atlas/#wh-10) |
-| 中国地理 | 16 | [黄河与泥沙](https://yuty2009.github.io/chrono-atlas/#cg-4)、[珠江口](https://yuty2009.github.io/chrono-atlas/#cg-11) |
-| 世界地理 | 16 | [安第斯山雨影](https://yuty2009.github.io/chrono-atlas/#wg-5)、[巴拿马运河](https://yuty2009.github.io/chrono-atlas/#wg-16) |
+| 中国历史 | 16 | [河西走廊与丝路](https://yuty2009.github.io/play-to-learn/chrono-atlas/#ch-6)、[隋朝运河](https://yuty2009.github.io/play-to-learn/chrono-atlas/#ch-9) |
+| 世界历史 | 16 | [尼罗河谷](https://yuty2009.github.io/play-to-learn/chrono-atlas/#wh-1)、[环球航行](https://yuty2009.github.io/play-to-learn/chrono-atlas/#wh-10) |
+| 中国地理 | 16 | [黄河与泥沙](https://yuty2009.github.io/play-to-learn/chrono-atlas/#cg-4)、[珠江口](https://yuty2009.github.io/play-to-learn/chrono-atlas/#cg-11) |
+| 世界地理 | 16 | [安第斯山雨影](https://yuty2009.github.io/play-to-learn/chrono-atlas/#wg-5)、[巴拿马运河](https://yuty2009.github.io/play-to-learn/chrono-atlas/#wg-16) |
 
 ## 学生玩法
 
@@ -62,10 +62,10 @@
 
 ## 开发与验证
 
-开发时可在本仓库根目录运行 `node preview.cjs`，预览服务仅监听本机。子项目使用静态网页，历史与地理入口共用一个引擎。
+开发时可在本学科目录运行 `node preview.cjs`，预览服务仅监听本机。子项目使用静态网页，历史与地理入口共用一个引擎。
 
 - `places.js` 保存地点代表坐标，`data.js` 定义路线、关卡字段与示意折点。四个关卡文件使用 ch、wh、cg、wg 登记，编号是固定存档标识。当前每科第 0–15 号为中国，第 16–31 号为世界。扩容前须先改用稳定编号并迁移旧存档。
 - `pairs.js` 保存中外对照和部分地名关系。新增关卡时需检查两地的时间尺度、空间尺度和证据边界。每题答案数组第一项为正确答案，运行时打乱选项。
 - `map.js` 负责绘图、定位、交互与地名避让。地图、题目和插图都在本地。`game.js` 管理进度、课堂隔离和分享。
 - 同源共用 `play-to-learn.player.v1`。两科使用 `chrono-atlas.history.v1` 和 `chrono-atlas.geography.v1`，总入口用 `chrono-atlas.last.v1` 恢复上次关卡。数据仅保存在当前浏览器。
-- 安装 Playwright 和 Chrome 后，在本仓库根目录运行 `node check.cjs`。测试在隔离的浏览器环境中全程点击通关，并验证错题、成绩分享文本、存档恢复、对照题、演示与五种窗口尺寸。自动化使用题库答案检查流程，不能代替教师的史实和地理内容校对。
+- 安装 Playwright 和 Chrome 后，在本学科目录运行 `node check.cjs`。测试在隔离的浏览器环境中全程点击通关，并验证错题、成绩分享文本、存档恢复、对照题、演示与五种窗口尺寸。自动化使用题库答案检查流程，不能代替教师的史实和地理内容校对。

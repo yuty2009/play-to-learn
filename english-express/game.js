@@ -100,9 +100,9 @@ dialog.onclick=e=>{if(e.target===dialog)close()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.clean()})
 window.addEventListener('pagehide',stop)
 for(const el of all('[data-icon]'))el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon))
-const local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.port==='4173'
+const local=location.protocol==='file:'
 if(local){
- const page=location.protocol==='file:'?'index.html':''
+ const page='index.html'
  $('.hub').href='../'+page
  for(const a of all('.nextProject'))a.href='../'+a.dataset.project+'/'+page
 }
