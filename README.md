@@ -6,6 +6,7 @@
 
 - [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
 - [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
 
 学游记的历史与地理子项目。玩家根据线索在地图上寻找地点，串起一段历史或一组地理现象，最后用找到的证据回答问题。首页先展示“驼铃越过河西”，时间轴的任一关都可直接进入。
 
