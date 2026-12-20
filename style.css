@@ -207,7 +207,7 @@ dialog::backdrop{background:#143551a6}
  header{padding-inline:2vw;gap:8px}
  #stages button{padding-inline:13px;font-size:16px}
  nav{gap:10px}
- nav button:not(#profile) svg,.nextProject span{display:none}
+ nav button:not(#profile) svg,.nextProject [aria-hidden]{display:none}
  .otherGames{gap:5px}
  .nextProject{font-size:13px}
 }
@@ -231,4 +231,15 @@ dialog::backdrop{background:#143551a6}
 @media(max-width:399px){.brand img{display:none}}
 @media(max-width:350px){#stages button{padding-inline:9px}}
 @media(min-width:840px) and (max-width:940px){.brand img{display:none}}
-@media(min-width:1151px) and (max-width:1320px){nav{gap:13px}#stages button{padding-inline:19px}}
+@media(min-width:1151px) and (max-width:1390px){nav{gap:13px}#stages button{padding-inline:19px}}
+.nextProject .shortName{display:none}
+.nextProject .fullName{display:inline}
+.nextProject[data-project="english-express"]{background:#ffcfbc}
+@media(min-width:680px) and (max-width:1389px){
+ .nextProject .shortName{display:inline}
+ .nextProject .fullName,.nextProject [aria-hidden]{display:none}
+}
+@media(max-width:390px){
+ .nextProject{font-size:13px;padding-inline:3px}
+ .nextProject [aria-hidden]{display:none}
+}

@@ -8,6 +8,7 @@
 
 - [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
 - [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
+- [英语快线 · 小学、初中英语](https://yuty2009.github.io/english-express/) · [GitHub 仓库](https://github.com/yuty2009/english-express)
 
 ## 先猜，再动手
 
