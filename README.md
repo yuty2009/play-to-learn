@@ -4,7 +4,7 @@
 
 **[在线开始游戏](https://yuty2009.github.io/science-isles/)**
 
-学游记的其他游戏
+[返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
 - [时空奇旅 · 历史、地理](https://yuty2009.github.io/chrono-atlas/) · [GitHub 仓库](https://github.com/yuty2009/chrono-atlas)
 - [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)
