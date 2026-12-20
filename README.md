@@ -2,7 +2,7 @@
 
 [**在线开始探索**](https://yuty2009.github.io/chrono-atlas/)　·　[历史长河](https://yuty2009.github.io/chrono-atlas/history/)　·　[地理探险](https://yuty2009.github.io/chrono-atlas/geography/)
 
-学游记的其他游戏
+[返回学游记 · 全部游戏](https://yuty2009.github.io/play-to-learn/)
 
 - [科学探险站 · 物理、化学、生物](https://yuty2009.github.io/science-isles/) · [GitHub 仓库](https://github.com/yuty2009/science-isles)
 - [数学王国 · 小学、初中数学](https://yuty2009.github.io/math-kingdom/) · [GitHub 仓库](https://github.com/yuty2009/math-kingdom)

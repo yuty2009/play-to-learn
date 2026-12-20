@@ -5,14 +5,12 @@ const localHub=location.protocol==='file:'||['127.0.0.1','localhost','[::1]'].in
 const projectLink=localHub?'<a href="../index.html">返回学游记 →</a>':'<a href="https://github.com/yuty2009/chrono-atlas" target="_blank" rel="noopener">★ GitHub 项目</a>'
 const brand=$('.brand')
 if(localHub){
- brand.href='../index.html'
+ document.querySelector('.hubLink').href=location.protocol==='file:'?'../index.html':'../'
  for(const a of document.querySelectorAll('.nextProject')){
   a.href='../'+a.dataset.project+'/'+(location.protocol==='file:'?'index.html':'')
  }
- brand.title='返回学游记'
-}else{
- brand.onclick=e=>{e.preventDefault();library()}
 }
+brand.onclick=e=>{e.preventDefault();library()}
 const icons={
  compare:'M2 4H10V20H2ZM14 4H22V20H14ZM5 9L7 7M17 16L19 14',
  book:'M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21',

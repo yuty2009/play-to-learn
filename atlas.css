@@ -204,3 +204,16 @@ dialog.compare{width:min(880px,96vw)}
  .nextProject{font-size:13px;padding:0 6px}
  .nextProject [aria-hidden]{display:none}
 }
+.siteIdentity{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.hubLink{display:flex;align-items:center;justify-content:center;gap:5px;min-width:42px;min-height:42px;font-size:14px;font-weight:700;line-height:1.25;text-decoration:none;border-radius:10px;padding:0 6px}
+.hubLink svg{width:20px;height:20px}
+.hubLink:hover,.hubLink:focus-visible{background:#52b6ac30}
+@media(max-width:1250px){
+ .siteIdentity{gap:6px}
+ .hubLink{flex-direction:column;font-size:12px;gap:1px;padding:0}
+}
+.hubLink{color:var(--gold)}
+@media(max-width:420px){.brand img{display:none}}
+@media(max-width:350px){.brand small{display:none}.tools{gap:7px}}
+@media(min-width:831px) and (max-width:1040px){.nextProject .longName{display:none}}
+@media(min-width:1101px) and (max-width:1190px){nav button{min-width:56px;padding-inline:7px}.tools{gap:12px}}
