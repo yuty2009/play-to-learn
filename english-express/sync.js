@@ -3,7 +3,7 @@
 const schoolRoute=(()=>{
  const key='english-express.textbook.v1'
  const terms=[...new Set(textbookUnits.map(u=>u.term))]
- const termName=t=>gradeName(+t[0])+t[1]+'册'
+ const termName=t=>(t==='8上沪'?'沪教 ':t==='8上'?'人教 ':'')+gradeName(+t[0])+t[1]+'册'
  const unitName=u=>u.part.replace('S','预备 ').replace('U','Unit ')+' · '+u.title
  const section=t=>textbookUnits.filter(u=>u.term===t)
  const state=()=>{
@@ -13,18 +13,18 @@ const schoolRoute=(()=>{
  function open(term,query='',retry=false){
   if(!term){
    const saved=teacher?{}:state(),last=saved.last
-   term=terms.includes(last)&&saved.origin===course.g?last:Math.max(course.g,3)+'上'
+   term=terms.includes(last)&&saved.origin===course.g?last:course.g===8?'8上沪':Math.max(course.g,3)+'上'
   }
   const progress=teacher?{}:state()
   const needs=u=>!!progress[u.id]?.retry
   const done=u=>!!progress[u.id]?.stamp
   modal('课本同步',`<div class="sync">
-   <div class="bookNav"><select id="bookTerm" aria-label="选择册次">${terms.map(t=>'<option value="'+t+'" '+(term===t?'selected':'')+'>'+(+t[0]<=6?'PEP ':'人教 ')+termName(t)+'</option>').join('')}</select>
+   <div class="bookNav"><select id="bookTerm" aria-label="选择册次">${terms.map(t=>'<option value="'+t+'" '+(term===t?'selected':'')+'>'+(+t[0]<=6?'PEP ':t.startsWith('8上')?'':'人教 ')+termName(t)+'</option>').join('')}</select>
     <button id="bookRetry" aria-pressed="${retry}">单元订正 ${teacher?'':textbookUnits.filter(needs).length}</button></div>
    <input id="bookFind" type="search" aria-label="全册搜索" placeholder="跨册查主题、词汇、语法，如比较级">
    <div class="row examBar"><button id="bookTest">本册自测</button><button id="sceneTest">情境挑战</button><button id="bookFix"></button><button id="sceneFix"></button></div>
    <p id="bookNote"></p><div id="bookList"></div>
-   <p class="bookInfo">人教新版 · 小学 PEP 三年级起点、初中七至九年级。按单元主题自编，选练词汇与句型。同步印章与主线星星分开记录。</p></div>`)
+   <p class="bookInfo">小学 PEP 三年级起点、初中人教版。八上另有沪教全国版。按单元主题自编，选练词汇与句型。同步印章与主线星星分开记录。</p></div>`)
   const pending=teacher?[]:section(term).filter(u=>progress[u.id]?.exam==='retry')
   $('#bookTest').textContent='换题自测 · '+section(term).length+' 题'
   $('#bookTest').onclick=()=>identify(()=>testBook(term))
@@ -81,8 +81,8 @@ const schoolRoute=(()=>{
   const task=bookProjects[u.id],sound=u.term==='7上'&&bookSounds[u.part]
   if(!task)return ''
   const unit=+u.part.slice(1),starter=u.part.startsWith('S')
-  const start=u.term==='3上'?2+12*(unit-1):starter?1+6*(unit-1):19+8*(unit-1)
-  return `<details class="sample bookLab"><summary>课后加练 · ${sound?'辨音与实践':'开口说'} · 不计分</summary>
+  const start=u.term==='8上沪'?2+16*(unit-1):u.term==='3上'?2+12*(unit-1):starter?1+6*(unit-1):19+8*(unit-1)
+  return `<details class="sample bookLab"><summary>课后加练 · ${sound?'辨音与实践':u.term==='8上沪'?'动笔写':'开口说'} · 不计分</summary>
    <p class="bookInfo">新版单元从第 ${start} 页开始，印次不同请按主题找。</p>
    ${sound?`<b>试试辨音</b><p>${sound[3]}</p><div class="row">${speaker('soundSet','听一遍')}${shuffle(sound.slice(1,3)).map(word=>`<button data-sound="${word}" lang="en">${word}</button>`).join('')}</div>
    <p id="soundResult" role="status"></p>`:''}

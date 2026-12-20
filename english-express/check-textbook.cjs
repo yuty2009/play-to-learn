@@ -28,7 +28,7 @@ const server=require('../preview.cjs')
   assert.equal(await saved(),initial)
   await p.goto(base+'primary/')
   await tap('#textbook')
-  assert.equal(await p.locator('#bookTerm option').count(),14)
+  assert.equal(await p.locator('#bookTerm option').count(),15)
   await tap('[data-lesson]');await tap('#bookPlay')
   await p.fill('#nickname','蓝莓');await tap('#passport .gold')
   await tap('[data-en="0"]');await tap('[data-cn="1"]')
@@ -36,7 +36,7 @@ const server=require('../preview.cjs')
   assert.equal(await p.locator('[data-lesson]').count(),1)
   await tap('#bookRetry')
   const ids=await p.evaluate(()=>textbookUnits.map(u=>u.id))
-  assert.equal(new Set(ids).size,93)
+  assert.equal(new Set(ids).size,101)
   for(const [i,id] of ids.entries()){
    if(i%10===0)await p.setViewportSize({width:[320,375,768,1366][(i/10)%4],height:810})
    await p.evaluate(id=>{
@@ -54,7 +54,7 @@ const server=require('../preview.cjs')
     for(let round=0;round<4;round++){
      click('[data-lesson="'+id+'"]')
      fits()
-     if(!round && ['3上','7上'].includes(u.term)){
+     if(!round && ['3上','7上','8上沪'].includes(u.term)){
       click('.bookLab summary')
       if(u.term==='7上'){
        const [,right,wrong]=bookSounds[u.part]
@@ -127,9 +127,9 @@ const server=require('../preview.cjs')
   assert(await p.locator('#sceneFix').isHidden())
   const checked=await p.evaluate(()=>JSON.parse(localStorage.getItem('english-express.textbook.v1')))
   assert(ids.every(id=>checked[id].exam==='pass'&&checked[id].scene==='pass'&&checked[id].stamp))
-  console.log('14 册 93 道换题自测、93 道情境题和订正通过')
+  console.log('15 册 101 道换题自测、101 道情境题和订正通过')
 
   assert.deepEqual(errors,[])
-  console.log('93 个单元、课堂隔离、待订正、印章存档和布局通过')
+  console.log('101 个单元、课堂隔离、待订正、印章存档和布局通过')
  }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

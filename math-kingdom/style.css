@@ -243,3 +243,26 @@ dialog::backdrop{background:#143551a6}
  .nextProject{font-size:13px;padding-inline:3px}
  .nextProject [aria-hidden]{display:none}
 }
+
+.gradebar #termEight{background:#235480;color:white}
+.term8{line-height:1.6}
+.term8 button:not(.gold){min-height:44px;padding:9px 12px;margin:4px 0;border-radius:14px;border:2px solid var(--ink);background:#ecf9ff}
+.term8>button{display:flex;width:100%;justify-content:space-between;text-align:left}
+.term8 button[hidden]{display:none}
+.term8 button.retry{background:#ffe1b5}
+.term8 button.ok{background:#bbf4ca;opacity:1}
+.term8 button#river8,.term8 button#test8{background:var(--gold)}
+.term8 button small{flex-shrink:0}
+.term8 .row{justify-content:space-between;flex-wrap:wrap}
+.term8 output{display:block;text-align:center;font-weight:bold}
+.term8 p{margin:10px 0}
+#riverFig{display:block;width:100%;max-height:36vh;touch-action:none;cursor:ew-resize;background:#fff;border-radius:15px}
+#riverX{width:100%;margin:0;height:36px;accent-color:#bd510c}
+
+@media(max-width:480px){
+ #dialog:has(#riverFig) #inside{padding:8px 4%;max-height:78dvh}
+ .term8:has(#riverFig) .row{display:grid;grid-template-columns:1.3fr 1fr;margin:0;gap:6px}
+ .term8:has(#riverFig) .row button{padding:6px 3px}
+ .term8:has(#riverFig) p{margin:4px 0}
+ #riverFig{max-height:30dvh}
+}

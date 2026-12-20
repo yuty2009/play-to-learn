@@ -86,6 +86,15 @@ const textbookUnits=(()=>{
 为自己做计划|future未来 goal目标 improve提高 plan计划|be going to|He [is going to/are going to/going to] learn French.|他打算学法语。|be going to 里的 be 要随主语变化，he 对应 is。
 明天的世界|robot机器人 machine机器 perhaps也许 prediction预测|一般将来时|Robots will [help/helps/helped] us in the future.|将来机器人会帮助我们。|will 后用动词原形，in the future 是将来时间。
 学会沟通|communicate交流 advice建议 explain解释 trust信任|条件状语从句|If she [calls/will call/call] me, I will listen.|如果她给我打电话，我会倾听。|if 引导真实条件，主句用 will 表将来，从句用一般现在时。
+#8上沪
+查百科找事实|dinosaur恐龙 talented有才能的 artist艺术家 editor编辑|some 和 any|There aren't [any/some/no] pictures here.|这里一张图片也没有。|普通否定句中表示“一些”用 any。注意前面已有否定词 aren't。
+奇妙的数字|challenge挑战 prize奖品 promise承诺 silver银|基数词与序数词|Mia finished [third/three/thirteen] in the race.|米娅在赛跑中得了第三名。|说名次用序数词，第三是 third，数量三是 three。
+数字生活|laptop笔记本电脑 screen屏幕 digital数字的 software软件|形容词比较级与最高级|Of the three laptops, this is the [lightest/lighter/light] one.|三台笔记本电脑中，这台最轻。|比较三台，选其中最轻的一台，用最高级。
+发明改变生活|wheel车轮 wing机翼 petrol汽油 metal金属|同级比较|This wheel is as [heavy/heavier/heaviest] as that one.|这个轮子和那个一样重。|两个 as 之间用形容词原级。
+交流之旅|exchange交流 nervous紧张的 grateful感激的 homesick想家的|现在完成时与时间段|I have been here [for/since/at] two weeks.|我来这里已经两周了。|two weeks 是持续的一段时间，用 for。since 后接起点。
+故事里的智慧|soldier士兵 captain首领 victory胜利 enemy敌人|现在完成时与一般过去时|I [finished/have finished/finishing] the story yesterday.|我昨天读完了这个故事。|yesterday 是已结束的过去时间，用一般过去时。finish 的过去式是 finished。
+记忆的秘诀|repeat重复 link联系 list清单 image图像|unless 与 if ... not|Unless you [review/will review/reviewed] it, you may forget it.|如果不复习，你可能会忘掉它。|unless 在这里相当于 if ... not，条件从句用一般现在时。
+宠物与我们|hold抱着 awake醒着的 flat公寓 choice选择|副词修饰动作|Leo closed the door [quietly/quiet/quieter] to let the cat sleep.|为了让猫睡觉，利奥轻轻地关了门。|要说关门的动作怎样做，用副词 quietly。
 #8下
 放松时光|relax放松 hobby爱好 music音乐 painting绘画|动词不定式|I hope [to learn/learning/learned] to paint.|我希望学画画。|hope to do 表示希望做某事，不能说 hope doing。
 保持健康|rest休息 hurt疼痛 doctor医生 ourselves我们自己|反身代词|We should take care of [ourselves/our/us] when travelling alone.|独自旅行时我们应该照顾好自己。|照顾的对象就是主语 we 本身，用 ourselves。
@@ -214,6 +223,15 @@ We need two [cups/cup/waters] of water.|water 不可数，但容器 cup 可数�
 What are they going to [study/studying/studied] next year?|be going to 表示计划，to 后面接动词原形。
 There [will be/will have/will is] more parks here in ten years.|表示将来某处会有某物，用 There will be。
 Unless it [rains/will rain/rain], we will play outside.|unless 表示除非，引导真实条件时用一般现在时表将来。
+#8上沪
+Everyone left. [Nobody/Anybody/Somebody] is here now.|第一句说明所有人都离开了，因此现在没有人在这里。
+Five teams joined. We were number [two/second/twenty] on the list, just after number one.|number 后用基数词表示编号。排在一号后面的是二号。
+This screen is [larger/largest/large] than mine.|than 提示两者比较，large 的比较级是 larger。
+The new design is [better/best/good] than the old one.|good 的比较级是不规则形式 better。
+We have lived here [since/for/in] last May.|last May 是起点，现在完成时搭配 since 表示从那时持续到现在。
+I [have never seen/never saw/will never see] this play in my life so far.|so far 表示到目前为止，谈截至现在的经历用现在完成时。
+If you [do not/did not/will not] write it down, you may forget it tomorrow.|相当于 Unless you write it down。条件从句用一般现在时。
+The puppy ran [faster/fastest/more fast] than the old dog.|修饰 ran 的 fast 比较级是 faster。
 #8下
 We decided [to rest/resting/rested] for a while.|decide to do 表示决定做某事。
 The boy made the kite [himself/herself/itself].|男孩亲自制作，强调主语 the boy 本人用 himself。
@@ -322,6 +340,14 @@ const sceneChecks=Object.fromEntries(`3上U1|Hello! My name is Sam. What's your 
 8上U6|I want to improve my French, so I'm going to listen to a short story every day.|Which part describes the plan rather than the goal?|Listening to a story daily./Improving my French./Moving to France.|want to 引出目标，going to 后面是为实现目标准备采取的行动。
 8上U7|Perhaps robots will clean our classrooms one day. Today we still do it ourselves.|What is a prediction?|Robots will clean the classrooms./Students never clean the rooms./Robots already do the work.|Perhaps 和 will 提示预测，Today 引出当前情况。
 8上U8|Unless you call me by six, I will take the bus.|It's 6:10. No one has called. What is the plan?|Take the bus./Wait for a call until seven./Walk home.|Unless 相当于 if ... not，六点前没有接到电话就坐公交车。
+8上沪U1|Museum record · Lin was born in 1980. Her first show opened in 2004. A visitor says she is the best artist ever.|Which fact belongs under “First show”?|It opened in 2004./She was born in 1980./She is the best artist ever.|查首次展览要找 first show。出生年份属于另一栏，“最棒”是个人看法。
+8上沪U2|Visitors to the number fair rose from 120 on Friday to 150 on Saturday. On Sunday there were 140.|Which report is correct?|Saturday had the most visitors./Sunday had the most visitors./Friday had more visitors than Sunday.|先把日期和数字一一对应，150 最大，对应星期六。
+8上沪U3|Ari needs a laptop under 2 kg. Model A weighs 2.2 kg. Model B weighs 1.5 kg. Both have the same screen size.|Which model meets the weight limit?|Only B./Only A./Both models.|under 2 kg 意为少于 2 千克。两块屏幕同样大，与重量限制无关。
+8上沪U4|Our old cart was hard to push. We changed the wheels. Now the cart is easier to push, but it carries the same number of boxes.|What improved?|Moving the cart takes less effort./The cart holds more boxes./The boxes are smaller.|easier to push 说明更省力，same number 说明载货箱数没变。
+8上沪U5|I arrived on Monday. My host family showed me around on Tuesday. Today is Friday and I still haven't visited the museum.|What is still on my to-do list?|Visiting the museum./Meeting the host family./Arriving in town.|still haven't visited 表示到现在还没去。注意不要把已经发生的事当成计划。
+8上沪U6|The gate was locked. Before the captain found the key, a soldier noticed a small door. They left through it. Then the captain found the key.|What happened first?|A soldier saw another door./The group left./The captain found the key.|先看到小门，再通过小门离开，最后找到钥匙。注意 before 引出的动作不一定先发生。
+8上沪U7|Jo links the word “bridge” to a picture of a bridge. Bo repeats the word aloud. Both take a test the next day.|Who uses a picture to remember a word?|Jo./Bo./Both of them.|Jo 把词和图联系起来，Bo 用的是重复朗读。题目没有给出谁记得更牢。
+8上沪U8|Jo likes dogs because they keep her company. Max worries that a dog may keep the neighbours awake at night.|What concerns Max?|Noise at night./The cost of food./Being alone.|keep someone awake 表示让人睡不着。注意区分 Jo 的理由和 Max 的担心。
 8下U1|I hope to paint a landscape one day. For now, I have decided to practise drawing leaves.|What will I practise first?|Drawing leaves./Painting a full landscape./Taking photos.|hope to 说愿望，decided to 说明眼下已作的决定。
 8下U2|We packed our bags ourselves, but Dad carried them downstairs.|What did we do without help?|Pack our bags./Carry the bags downstairs./Drive the car.|ourselves 强调打包是我们自己做的。搬下楼的是爸爸。
 8下U3|I used to walk to school. Now I'm used to riding a bike.|Which is the present habit?|Cycling./Walking./Taking the bus.|used to walk 是过去的习惯，am used to riding 表示现在已经习惯骑车。
@@ -349,6 +375,15 @@ const sceneChecks=Object.fromEntries(`3上U1|Hello! My name is Sam. What's your 
 
 // Optional production tasks. Each model is one possible response, with no automatic score.
 const bookProjects = {
+ '8上沪U1':["给一位虚构画家写两句百科介绍。写一条生平事实和一项成就。","Ari was born in 1990. She opened her first art show in 2015.","日期对应哪件事？去掉无法证实的夸奖。"],
+ '8上沪U2':["给这组借书记录写两句报告。周一 20 本，周二 35 本，周三 30 本。","The number rose from 20 to 35. Then it fell to 30.","既写上升又写下降，数字别和日期错位。"],
+ '8上沪U3':["为小组写一条使用平板的规则，再解释原因。","Turn off game alerts in class. They can distract us.","规则具体吗？理由能解释这条规则吗？"],
+ '8上沪U4':["为书包设计一项新功能，说出问题、改动和好处。","My bag is hard to find. A tiny light helps me find it in the dark.","哪句话说出了原来的困难？请画出改动的位置。"],
+ '8上沪U5':["交流结束，给接待家庭写一封简短的感谢信。","Dear Kim, thank you for showing me around. I loved the garden. Best wishes, Jo","说出感谢的具体事情，检查称呼与落款。"],
+ '8上沪U6':["编一个靠智慧解决困难的小故事。按顺序讲出困难、办法和结果。","The key fell under the bed. Jo tied a magnet to a string. She got the steel key back.","把动作按先后排好，再换成 Jo 的口吻讲。"],
+ '8上沪U7':["写一条记单词的建议，举一个例子解释怎样做。","Link words to pictures. For example, draw a sun next to the word sunny.","同伴能照着做吗？别把个人经验写成对所有人都有效。"],
+ '8上沪U8':["为班级讨论写两三句话，说明是否适合养宠物，给出理由。","I don’t think I should get a dog now. I have little time to walk it.","有观点也有理由吗？换一个立场可以怎样说？"],
+
  '3上U1':['假装遇到新朋友。先打招呼，再用小名介绍自己。','Hi! I’m Jo.','有没有先问好，再说出名字？'],
  '3上U2':['画一位故事里的家人，用一句话介绍这位家人。','This is my mum.','指着画说，称呼和画里的人要对应。'],
  '3上U3':['画一只动物，试着一人问、一人答。也可以自己扮演两个人。','What’s this? It’s a cat.','换一张画，答案也要跟着换。'],

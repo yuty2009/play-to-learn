@@ -172,7 +172,7 @@ function mapView(c=course){
  const r=review(c),g=c.g,arr=groupOf(g),unlocked=sum(arr),done=arr.filter(earned).length
  const grades=courses.filter(l=>l.stage===c.stage&&!l.slot)
  root.className='mapView'
- root.innerHTML=`<div class="gradebar">${grades.map(l=>`<button data-grade="${l.g}" aria-pressed="${l.g===g}">${gradeName(l.g)}${groupOf(l.g).every(earned)?'<span class="clear">♛</span>':''}</button>`).join('')}</div>
+ root.innerHTML=`<div class="gradebar">${grades.map(l=>`<button data-grade="${l.g}" aria-pressed="${l.g===g}">${gradeName(l.g)}${groupOf(l.g).every(earned)?'<span class="clear">♛</span>':''}</button>`).join('')}${g===8?'<button id="termEight">八上同步</button>':''}</div>
  <div class="world">
  <section class="island">
   <div class="sea"><img class="land" src="${c.stage}/land.svg" alt="">
@@ -202,6 +202,7 @@ function mapView(c=course){
    else $('#start').focus({preventScroll:true})
   }
  }
+ if(g===8)$('#termEight').onclick=()=>identify(termEight.open)
  $('#experiment').onclick=openLab
  $('#start').onclick=$('#preview').onclick=()=>start(course)
  if($('#drill'))$('#drill').onclick=()=>start(course,'drill')

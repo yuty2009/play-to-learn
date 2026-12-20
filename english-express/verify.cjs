@@ -32,10 +32,10 @@ assert.equal(tasks,342)
 console.log('题库结构检查通过',lessons.length,'站',words,'张词卡',tasks,'项任务')
 
 const {textbookUnits:units,termChecks,sceneChecks}=vm.runInNewContext(fs.readFileSync(__dirname+'/textbook.js','utf8')+'\n;({textbookUnits,termChecks,sceneChecks})')
-const counts={'3上':6,'3下':6,'4上':6,'4下':6,'5上':6,'5下':6,'6上':6,'6下':4,'7上':10,'7下':8,'8上':8,'8下':8,'9上':8,'9下':5}
-assert.equal(units.length,93)
-assert.equal(new Set(units.map(u=>u.id)).size,93)
-assert.equal(Object.keys(termChecks).length,93)
+const counts={'3上':6,'3下':6,'4上':6,'4下':6,'5上':6,'5下':6,'6上':6,'6下':4,'7上':10,'7下':8,'8上':8,'8上沪':8,'8下':8,'9上':8,'9下':5}
+assert.equal(units.length,101)
+assert.equal(new Set(units.map(u=>u.id)).size,101)
+assert.equal(Object.keys(termChecks).length,101)
 for(const [term,n] of Object.entries(counts))assert.equal(units.filter(u=>u.term===term).length,n,term)
 assert.equal(Object.keys(sceneChecks).length,units.length)
 assert.equal(new Set(Object.values(sceneChecks).map(l=>l.text)).size,units.length)

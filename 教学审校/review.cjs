@@ -62,7 +62,7 @@ report('英语同步',['册次和单元','重点','换题自测','情境任务',
  const row=[u.part,u.title,u.words.map(w=>w.en).join(' · '),u.skill,t.question.replace('____','…')].join(' | ')
  assert(syllabus.includes('| '+row+' |'),u.id+' 应更新教材对照表')
  return [u.id+' '+u.title,u.skill,t.question+' → '+t.choices[0],s.text+' '+s.question,s.choices[0]+' '+s.why]
-}),93,'按学期和单元定位。可只读英文情境让同学先听后答，再展示题干和备选项。')
+}),101,'按学期和单元定位。可只读英文情境让同学先听后答，再展示题干和备选项。')
 
 // Check document arithmetic and references independently of content review.
 const pages=read('教学审校/逐页核验.md')
@@ -92,3 +92,23 @@ for(const u of textbookUnits.filter(u=>u.term==='7上')){
  assert(line && u.words.every(w=>line.match(/[a-z]+/g).includes(w.en)),u.id+' 核对词卡出处')
 }
 console.log('核验清单页数',total,counts)
+
+// Keep OCR-based checks separate from the earlier samples.
+const eight=read('教学审校/八上核验.md')
+const [english8,math8]=eight.split('\n## 数学\n')
+for(const [section,ranges] of [[english8,[[2,129]]],[math8,[[1,27],[61,71],[78,96]]]]){
+ const rows=[...section.matchAll(/^\| (\d+) \| (判|做|关|缺) \| [^|]+ \|$/gm)]
+ const expected=ranges.flatMap(([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i))
+ assert.deepEqual(rows.map(r=>+r[1]),expected)
+ const numbers=[rows.length,...kinds.map(k=>rows.filter(r=>r[2]===k).length)]
+ assert(eight.includes('| '+numbers.join(' | ')+' |'),'八上核验页数需同步更新')
+}
+for(const u of textbookUnits.filter(u=>u.term==='8上沪')){
+ const row=english8.split('\n').find(s=>s.startsWith('| '+u.part+' |'))
+ assert(row?.includes(u.words.map(w=>w.en).join(' · ')),u.id)
+}
+const {termEight}=get(['math-kingdom/term-eight.js'],'termEight')
+assert.equal(termEight.tasks.length,22)
+assert.equal(new Set(termEight.tasks.map(t=>t.id)).size,22)
+for(const t of termEight.tasks)assert(math8.includes('| '+t.page+' | '+t.title+' | '+t.right+' |'),t.id)
+console.log('八上英语文字稿 128 页、数学样页 57 页、同步题目与清单一致')

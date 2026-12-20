@@ -20,8 +20,8 @@ const server=require('../preview.cjs')
     return Math.round(r.y+r.height)
    }
    await p.goto(base+'trial.html',{waitUntil:'networkidle'})
-   assert.equal(await p.locator('#task option').count(),10)
-   for(let i=0;i<10;i++){
+   assert.equal(await p.locator('#task option').count(),12)
+   for(let i=0;i<12;i++){
     await p.selectOption('#task',String(i))
     assert(await p.innerText('#observe'))
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
