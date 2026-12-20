@@ -1,6 +1,9 @@
 'use strict'
 const $=s=>document.querySelector(s)
-if(location.hostname==='127.0.0.1'&&location.port==='4173'){
+if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.port==='4173'){
+ for(const a of document.querySelectorAll('.nextProject')){
+  a.href='../'+a.dataset.project+'/'+(location.protocol==='file:'?'index.html':'')
+ }
  $('.brand').href='../index.html'
  $('.brand').title='返回学游记'
 }
@@ -208,7 +211,7 @@ function mapView(c=course){
 }
 function help(){
  modal('骑士手册',`<p>在岛上点关卡，再点“开始闯关”。每个年级的关卡都可以直接挑战。</p><h3>先动手，再答题</h3><p>拖动动画或时间条，试着在动画结束前猜答案。再做三道新题。完成一关获得一星，全程答对加一星，没借助提示再加一星。重玩保留最高成绩。</p>
- <h3>错题怎么消除？</h3><p>答错或求助后，题目进入强化练习。先订正，再独立连对三道同知识点的题目，就能移出错题本。地图上的星星与强化记录分别保存。</p><h3>课堂模式</h3><p>切换后可换题、逐步播放和揭示答案。演示不记录成绩。退出后回到刚才的个人画面。</p><h3>学游记</h3><p><a href="https://yuty2009.github.io/science-isles/">科学奇屿</a>　<a href="https://yuty2009.github.io/chrono-atlas/">时空奇旅</a>　<a href="https://github.com/yuty2009/math-kingdom">GitHub 项目</a></p>`)
+ <h3>错题怎么消除？</h3><p>答错或求助后，题目进入强化练习。先订正，再独立连对三道同知识点的题目，就能移出错题本。地图上的星星与强化记录分别保存。</p><h3>课堂模式</h3><p>切换后可换题、逐步播放和揭示答案。演示不记录成绩。退出后回到刚才的个人画面。</p><h3>学游记</h3><p><a href="https://github.com/yuty2009/math-kingdom">GitHub 项目</a></p>`)
 }
 for(const b of document.querySelectorAll('#stages button'))b.onclick=()=>mapView(last[b.dataset.stage])
 function switchMode(){

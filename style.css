@@ -196,3 +196,27 @@ dialog::backdrop{background:#143551a6}
 
 
 @media(max-width:480px){.gradebar button{font-size:12px;padding-inline:4px}.gradebar button .clear{display:none}}
+.otherGames{display:flex;align-items:center;gap:8px}
+.nextProject{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 12px;font-size:15px;font-weight:700;white-space:nowrap;background:#daedff;border-radius:22px;border:1.5px solid}
+.nextProject[data-project="chrono-atlas"]{background:var(--mint)}
+.nextProject:hover,.nextProject:focus-visible{background:#ffedb7}
+@media(max-width:1180px){
+ .nextProject{font-size:14px;padding:0 8px;min-height:35px}
+}
+@media(min-width:840px) and (max-width:1080px){
+ header{padding-inline:2vw;gap:8px}
+ #stages button{padding-inline:13px;font-size:16px}
+ nav{gap:10px}
+ nav button:not(#profile) svg,.nextProject span{display:none}
+ .otherGames{gap:5px}
+ .nextProject{font-size:13px}
+}
+@media(min-width:621px) and (max-width:839px){
+ header{grid-template-columns:auto 1fr auto}
+ .otherGames{justify-self:center}
+}
+@media(max-width:620px){
+ .otherGames{grid-row:3;grid-column:1/-1}
+ .nextProject{flex:1}
+ header:has(+ main.lab) .otherGames{display:none}
+}
