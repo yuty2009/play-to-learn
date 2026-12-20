@@ -143,7 +143,7 @@ function home(c=course){
   </div>
  </section>
  <section class="route"><div class="routeHead"><h2>${icon('ticket')}${gradeName(c.g)}路线 <small>${teacher?'演示不记分':total(line)+' / 18 ★'}</small></h2>
- <div class="row">${button('extra',c.stage==='primary'?'字母站':'语法站','bare','book')+button('arcade','极速分拣','bare','bolt')+button('directory','全部车站','bare','list')}</div></div>
+ <div class="row">${button('textbook','课本同步','bare','book')+button('extra',c.stage==='primary'?'字母站':'语法站','bare','book')+button('arcade','极速分拣','bare','bolt')+button('directory','全部车站','bare','list')}</div></div>
  <div class="rail">${line.map((l,i)=>`<button data-stop="${l.id}" aria-pressed="${l===c}" class="${earned(l)?'done':''}"><b>${l===c?'<img src="train.svg" alt="">':earned(l)?icon('check'):pad(i+1)}</b><span>${l.cn}</span>${stars(earned(l))}</button>`).join('')}</div>
  </section><footer>${button('help','玩法说明','bare')}<span>进度保存在当前浏览器</span></footer>`
  $('#line').onclick=()=>modal('选择年级',`<div class="gradeList">${lineNames.map((s,i)=>`<button data-grade="${i+1}" aria-pressed="${i===c.g-1}"><b>${gradeName(i+1)}</b>${s}<small>${total(atGrade(i+1))}/18 ★</small></button>`).join('')}</div>`)
@@ -156,6 +156,7 @@ function home(c=course){
  $('#start').onclick=()=>start(c)
  $('#repeat').onclick=()=>shadow(c)
  $('#directory').onclick=()=>library(false)
+ $('#textbook').onclick=()=>schoolRoute.open()
  $('#extra').onclick=()=>c.stage==='primary'?letters():grammarBook()
  $('#arcade').onclick=()=>arcade()
  $('#help').onclick=()=>modal('乘车指南',`<h3>听一听，再上车</h3><p>点击单词听发音。点击年级或“全部车站”自由换站。每站完成行李分拣、听力、拼写、组句、对话和阅读，初中另有语法检票。</p><h3>怎样拿星？</h3><p>完成一站得一星，首次作答全对加一星，不查看提示再加一星。每站保留最高分。听不见时可直接看文字。</p><h3>及时复习</h3><p>错题和用过提示的题进入复习。独立答对后分别等 1、3、7 天再练，第四次过关后移出。中途答错就重新安排。</p><h3>老师上课</h3><p>切到课堂模式，可任选任务，点一下揭晓答案。退出后回到个人进度。跟读录音只在当前练习中临时回放。</p>`)

@@ -181,7 +181,11 @@ function pick(name){
   if(good){
    step++;hint=false;failed=[];note='✓ 抵达'+name+' · '+locText(places[name])
   }else{
-   missedMap=true;failed.push(name);note='再看看，'+name+'在目标的'+direction(places[name],places[current()])+'。'
+   missedMap=true
+   if(!failed.includes(name))failed.push(name)
+   const d=direction(places[current()],places[name])
+   const arrow={'东面':'→','东北方':'↗','北面':'↑','西北方':'↖','西面':'←','西南方':'↙','南面':'↓','东南方':'↘'}[d]
+   note='从'+name+'往'+d+' '+arrow+' 找。'+(hint?'点金色标记。':failed.length>=2?'点“给我提示”可标出位置。':'')
   }
   save(!good);render()
  })
@@ -193,7 +197,7 @@ function direction([x,y],[a,b]){
 function solve(i){
  if(teacher||win||answerMiss.includes(i))return
  if(i!==0){
-  missedQuiz=true;answerMiss.push(i);note='再读一遍线索，换个答案试试。';save(true);return render()
+  missedQuiz=true;answerMiss.push(i);note=lesson.why;save(true);return render()
  }
  win=3-Number(missedMap)-Number(missedQuiz)
  note='';save(false,win);drawRail();render()
@@ -233,7 +237,7 @@ function render(fit=false){
  panel.querySelectorAll('[data-stop]:enabled').forEach(b=>b.onclick=()=>placeInfo(l.path[b.dataset.stop]))
  panel.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>solve(+b.dataset.answer))
  if($('#hint'))$('#hint').onclick=()=>identify(()=>{
-  hint=true;missedMap=true;note='寻找金色标记 · '+locText(places[current()]);overview=false
+  hint=true;missedMap=true;note='点金色标记 · '+locText(places[current()]);overview=false;map.names=true
   save(true);render(true)
  })
  if($('#reset'))$('#reset').onclick=()=>openLesson(l,true)

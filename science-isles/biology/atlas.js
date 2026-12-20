@@ -48,6 +48,10 @@ function atlasEntry(id){
  const content=m.tiles?'<ol>'+m.tiles.map(t=>'<li>'+t.join(' · ')+'</li>').join('')+'</ol>':'<div id="atlasFig"></div><div class="row" id="atlasSwitch"></div>'
  popup(l.code+'　'+l.name,content+'<p>'+l.note+'</p><div class="row">'+button('回到图鉴','atlasBook('+l.island+')')+button('关闭','modal.close()')+button('进入关卡','start('+id+')','gold')+'</div>','big')
  if(m.tiles)return
+ if(l.model==='pond'){
+  $('#atlasFig').innerHTML=svg(m.run(0)[0])+'<p>图中有 7 只动物。两只青蛙算一种，两条鱼也算一种。进入关卡试着找齐它们。</p>'
+  return
+ }
  const v=m.controls.map(c=>c.val)
  function draw(){
  const [s,r]=m.run(...v)

@@ -158,6 +158,7 @@ function timer(){
 }
 function addScore(i){score[i]++;drawScores()}
 function go(i){
+ if(!i&&current.model==='pond')values=[0]
  if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
  stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
  if(teacher)drawScores()
@@ -182,7 +183,7 @@ function go(i){
 }
 function nextBtn(){
  let act=cleared?(stage===2?'finish()':'go('+(stage+1)+')'):stage?'judge()':model.tiles?'checkPuzzle()':'checkLab()'
- let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):'检查任务'
+ let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):current.model==='pond'?'找不到了':'检查任务'
  if(reviewing&&cleared){
  act="returnToReview()";txt=attempt?'重新练习':state.mistakes.length?'返回错题':'完成复习'
  }
@@ -195,18 +196,25 @@ function returnToReview(){
  else{journal();toast('所有错题都已独立答对！')}
 }
 function renderLab(){
+ if(current.model==='pond'){
+  const [scene,caption]=model.run(0)
+  $('.activity').innerHTML='<div id="figure">'+svg(scene)+'</div><div id="read" aria-live="polite"></div>'
+  $('#figure svg').removeAttribute('aria-hidden')
+  $('#read').textContent=caption
+  values[0]=0
+  attachHands()
+  return
+ }
  $('.activity').innerHTML=`<div id="figure"></div><div id="read" aria-live="polite"></div>
  <div class="controls">${model.controls.map((c,i)=>`<div class="control"><b>${c.t}</b>${c.options?'<div class="picks">'+c.options.map((s,j)=>button(s,'change('+i+','+j+')','p'+i)).join('')+'</div>':
  `<div class="range">${button('−','stepBy('+i+',-1)','','减小'+c.t)}<input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${values[i]}" aria-label="${c.t}" oninput="change(${i},+this.value)" id="v${i}">${button('＋','stepBy('+i+',1)','','增大'+c.t)}<output id="out${i}"></output></div>`}</div>`).join('')}</div>`
  drawLab();attachHands()
 }
 function stepBy(i,d){const c=model.controls[i];change(i,Math.max(c.min,Math.min(c.max,fmt(values[i]+d*c.step))))}
-function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
+function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);renderLab();if(current.model!=='pond')say('已恢复初始参数。')}
 function change(i,n){
  if(cleared&&values[i]!==n){cleared=false;nextBtn()}
- const tags=current.model==='pond'&&i===1?[...document.querySelectorAll('#figure .tagged')].map(el=>el.dataset.animal):[]
  values[i]=n;drawLab()
- if(tags.length){for(const j of tags)markAnimal(j);return}
  if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
 }
 function drawLab(){
@@ -217,12 +225,17 @@ function drawLab(){
  })
  const [s,r]=model.run(...values)
  $('#figure').innerHTML=svg(s)
- if(current.model==='pond')$('#figure svg').removeAttribute('aria-hidden')
  $('#read').textContent=r
 }
 function checkLab(){
  if($('.activity').classList.contains('conceal'))cloak()
  const [,r,ok,hint]=model.run(...values)
+ if(current.model==='pond'){
+  if(ok)return win('找齐了！7 只动物，分成 5 种。点“下一步”继续。')
+  const missing=$('#figure .animal:not(.tagged)')
+  const [, ,x,y]=pondAnimals[Number(missing.dataset.animal)]
+  return fail('看看图的'+(x<230?'左':x>340?'右':'中')+(y<90?'上方':y>170?'下方':'部')+'，还有一种动物没打勾。')
+ }
  if(ok)win('任务达成！'+r)
  else fail(hint||model.hint)
 }

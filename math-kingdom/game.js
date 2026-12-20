@@ -321,12 +321,38 @@ function hint(){
  render(0)
  if(!reduced.matches)play()
 }
+function tenFeedback(p,value){
+ const [,a,b]=p.fig,need=10-a
+ if(value===10+b)return '移过去的 '+need+' 颗已经算过了。第二盘原来有 '+b+' 颗，拿走 '+need+' 颗，还剩几颗？'
+ return '左盘还缺 '+need+' 颗。把 '+b+' 分成 '+need+' 和几？用 10 加上剩下的部分。'
+}
+function similarExample(){
+ const r=run,original=r.item
+ let ex
+ for(let i=1;i<=120;i++){
+  const other=puzzle(course,r.taskSeed+i,r.level)
+  if(other.ask!==original.ask&&other.n!==original.n){ex=other;break}
+ }
+ if(!ex)return hint()
+ r.help=true;markError('看过同类例题')
+ let step=0
+ function explain(){
+  const lines=[ex.hint,ex.why,'回到原题：'+original.ask]
+  modal('同类例题 · '+course.topic,'<p><b>'+ex.ask+'</b></p><svg class="mini" viewBox="0 0 640 340">'+board(ex,[0,1,1][step])+'</svg>'+
+   '<p class="hint">'+lines[step]+'</p><div class="row">'+button('return','回原题')+
+   (step<2?button('showStep',step?'对照原题':'看解法','gold'):button('retryStep','再看一次'))+'</div>')
+  $('#return').onclick=()=>dialog.close()
+  if(step<2)$('#showStep').onclick=()=>{step++;explain()}
+  else $('#retryStep').onclick=()=>{step=0;explain()}
+ }
+ explain()
+}
 function answer(value){
  const r=run,p=r.item
  if(r.correct||!Number.isFinite(value)||teacher)return
  if(value!==p.n){
   r.miss=r.failed=true;r.incorrect.push(value)
-  r.feedback=value===p.wrong[0]?p.tip:p.hint
+  r.feedback=course.id===1?tenFeedback(p,value):value===p.wrong[0]?p.tip:p.hint
   markError('上次答了 '+fmt(value)+p.unit)
   render(pos)
   if($('#value'))$('#value').focus({preventScroll:true})
@@ -434,7 +460,7 @@ function render(t=0){
   const input=`<form id="number"><div class="row"><button type="button" id="negative" aria-label="切换正负号">±</button><input id="value" aria-label="输入数值" inputmode="decimal" autocomplete="off" placeholder="填数字" maxlength="18" required><b>${p.unit}</b></div><button class="gold">提交答案</button></form>`
   content=`${r.hinted?`<p class="ask">${p.ask}</p>`:`<h2>${r.numeric?'写下你的答案':'选一个答案'}</h2>`}
    ${r.numeric?input:options}<div role="status" class="feedback">${r.feedback||(r.hinted?p.hint:r.retry?review(c)?.reason||'再想一想':'')}</div>
-   ${r.hinted?'':button('hint','看动画提示','plain','hint')}`
+   ${r.hinted?'':button('hint','看动画提示','plain','hint')}${r.failed?button('example','看同类例题','plain'):''}`
  }
  const pre=byId(c.pre)
  root.className='lab'
@@ -458,6 +484,7 @@ function render(t=0){
  }else if(ok)$('#continue').onclick=next
  else{
   if($('#hint'))$('#hint').onclick=hint
+  if($('#example'))$('#example').onclick=similarExample
   for(const el of root.querySelectorAll('[data-pick]'))el.onclick=()=>answer(r.options[+el.dataset.pick])
   if($('#number')){
    const v=$('#value')

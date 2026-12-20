@@ -86,7 +86,9 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  function click(x){
  const el=typeof x==='string'?$q(x):x
  check(el&&!el.disabled&&el.getClientRects().length,'click '+x)
- el.click();clicks++
+ if(el instanceof SVGElement)el.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ else el.click()
+ clicks++
  }
  check(init===id*3&&current.id===id&&stage===0,'unexpected start '+current.id+' / '+stage)
  const l=current,m=model
@@ -103,7 +105,18 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  return h
  }
  const height=audit(0)
- if(m.tiles){
+ if(l.model==='pond'){
+  const mark=i=>click('[data-animal="'+i+'"]')
+  mark(0);mark(4)
+  check(values[0]===1 && document.querySelectorAll('.tagged').length===2,'same species counted twice')
+  click('#proceed button')
+  check(!cleared,'incomplete set')
+  click('[onclick="resetLab()"]')
+  check(values[0]===0&&!$q('.tagged'),'restart')
+  for(const i of [5,2,3,1,6,4])mark(i)
+  check(cleared&&values[0]===5&&document.querySelectorAll('.tagged').length===7,'unique species')
+  audit('pond')
+ }else if(m.tiles){
  for(let i=0;i<m.tiles.length;i++){
  if(!m.order)click('[onclick="selectLeft('+i+')"]')
  click('[onclick="pickTile('+i+')"]')

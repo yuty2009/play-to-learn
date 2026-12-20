@@ -19,7 +19,7 @@ function pin(id,title,goal,s,points,opts,names,idx,ans,hint){
 }
 function attachHands(){
  const panel=$('#figure')
- if(current.model==='pond'){say('点动物可以做标记，再点一次可撤回。');panel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();e.target.closest('.animal')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});panel.addEventListener('click',e=>{const animal=e.target.closest('.animal');if(animal)markAnimal(Number(animal.dataset.animal))});return}
+ if(current.model==='pond')return attachPond(panel)
  if(!model.pins&&!model.drag)return
  panel.classList.add('movable')
  const action=e=>{
@@ -33,18 +33,49 @@ function attachHands(){
  panel.onpointermove=e=>{if(!model.pins&&panel.hasPointerCapture(e.pointerId))action(e)}
  if(model.pins)say('点击图中字母，再选择对应的结构。')
 }
-function markAnimal(i){
- const el=$('#figure [data-animal="'+i+'"]')
- if(!el)return
- const marked=el.classList.toggle('tagged')
- el.setAttribute('aria-pressed',marked)
- const n=document.querySelectorAll('#figure .tagged').length
- say('已标记 '+n+' 只。每种动物只标一个，就能数出种类。')
+// All matching icons belong to one entry in the field notebook.
+const pondAnimals=[
+ ['青蛙','🐸',96,122],['蝴蝶','🦋',202,54],['鱼','🐟',394,207],
+ ['蜗牛','🐌',285,146],['青蛙','🐸',493,122],['鱼','🐟',164,207],['小鸟','🐦',374,54]
+]
+const pondKinds=[...new Set(pondAnimals.map(a=>a[0]))]
+function attachPond(panel){
+ const found=new Set()
+ const buttons=[...panel.querySelectorAll('.animal')]
+ function collect(el){
+  if(!el||cleared||$('.activity').classList.contains('conceal'))return
+  const name=el.dataset.kind
+  if(found.has(name))return say(name+'已经记过了。再找找还没打勾的动物。')
+  found.add(name)
+  for(const animal of buttons)if(animal.dataset.kind===name){
+   animal.classList.add('tagged')
+   animal.setAttribute('aria-pressed','true')
+  }
+  values[0]=found.size
+  $('#read').textContent='已记录 '+found.size+' 种 · '+[...found].join('、')
+  const same=buttons.filter(a=>a.dataset.kind===name).length
+  if(found.size===pondKinds.length)return checkLab()
+  say(same>1?'两只'+name+'属于同一种，一起打勾。':'发现了'+name+'！继续找下一种。')
+ }
+ panel.onclick=e=>collect(e.target.closest('.animal'))
+ panel.onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();e.stopPropagation()
+   if(!e.repeat)collect(e.target.closest('.animal'))
+  }
+ }
+ say('试试点一只青蛙，看看另一只会怎样。')
 }
-lab('pond','雨林里的捉迷藏','小熊猫栗栗找到了两幅湿地观察图。切换到傍晚，数一数图里有几类动物。相同图标只算一类。',[pick('时段','清晨｜傍晚'),dial('动物种类','类',1,7,2)],(k,n)=>{
- const critters=k?['🐸','🦋','🐟','🐌','🐸','🐟','🐦']:['🐸','🐸','🐟','🐟','🐟','🐌','🐌']
- return [box(-1,0,582,261,k?'#ffe6c2':'#dff8ec',0,'none')+dot(495,50,30,k?'#ff904a':Y,'none')+path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+many(3,i=>oval(105+182*i,148+i%2*50,70,20,'#99d861',fern))+many(7,i=>'<g class="animal" data-animal="'+i+'" tabindex="0" role="button" aria-label="标记第 '+(i+1)+' 只动物" >'+sceneIcon([112,223,415,285,471,157,364][i],[112,55,208,167,118,209,58][i],critters[i],55)+'</g>')+sceneIcon(42,58,'🌿')+sceneIcon(533,208,'🌷',46),(k?'傍晚':'清晨')+' · 看看哪些动物重复出现了',k===1&&n===5]
-},'傍晚有蛙、蝴蝶、鱼、蜗牛和鸟。植物不计入动物种类。')
+lab('pond','池塘里有几种动物？','每种动物点一只，帮栗栗做观察记录。找齐就过关。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+ const pond=box(-1,0,582,261,'#ffe6c2',0,'none')+dot(508,45,29,'#ff904a','none')+
+  path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+
+  many(3,i=>oval(96+198*i,154,69,19,'#99d861',fern))+sceneIcon(36,55,'🌿')+sceneIcon(530,213,'🌷',42)
+ const animals=pondAnimals.map(([name,icon,x,y],i)=>
+  '<g class="animal" data-animal="'+i+'" data-kind="'+name+'" tabindex="0" role="button" aria-pressed="false" aria-label="记录'+name+'">'+
+  dot(x,y,42,'transparent','none')+sceneIcon(x,y,icon,59)+
+  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>').join('')
+ return [pond+animals,n?'已记录 '+n+' 种':'观察记录 · 点图中的动物',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
+},'图里的两只青蛙算一种。天上飞的、水里游的、荷叶上的都找一找。')
 lab('scope','追踪视野里的绿点','把绿色物像移到十字中心，再用 10× 目镜和合适的物镜放大到 400 倍。滑块正值表示玻片向右、向上。',[dial('玻片左右','格',-3,3,0),dial('玻片上下','格',-3,3,0),pick('物镜','10×｜40×')],(x,y,z)=>{
  const k=z?4:1
  return [dot(165,130,121,D)+dot(165,130,112,'#ffffe0')+'<clipPath id="lens"><circle cx="165" cy="130" r="110"/></clipPath><g clip-path="url(#lens)">'+group(165+(2-x)*k*22,130+(y-1)*k*22,oval(0,0,13*k,10*k,mint,fern)+dot(3*k,-2*k,3*k,fern),-25)+'</g>'+line(55,130,275,130,D,1,'6 5')+line(165,20,165,240,D,1,'6 5')+sceneIcon(421,82,'🔬',82)+label(418,170,'目镜 10× · 物镜 '+10*k+'×')+label(418,208,'物像与玻片移动方向相反',G),'放大 '+100*k+' 倍 · '+(x===2&&y===1?'已居中':'尚未居中'),x===2&&y===1&&z]

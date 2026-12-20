@@ -15,9 +15,9 @@ function worksheet(){
  const randomQs=qs.map(([q,...rest],i)=>'<div class="prompt"><b>'+(i+1)+'. '+q+'</b><div>'+shuffle(rest.slice(0,3)).map((s,i)=>'　'+'ABC'[i]+'. '+s).join('　')+'</div><div class="writing">理由</div></div>').join('')
  const tableHead=m.tiles?'':m.controls.map(c=>'<td>'+c.t+(c.u?'（'+c.u+'）':'')+'</td>').join('')
  form.innerHTML=`<header>生命奇旅　/　${book}　/　${code}　　　　　　　 姓名 ____________　组别 _______</header>
- <h1>${name}</h1><h3>一　${m.title}</h3><p>${m.goal}</p>
+ <h1>${name}</h1><h3>一　${m.title}</h3><p>${current.model==='pond'?'每种动物圈出一只，写下动物的名称和种数。':m.goal}</p>
  ${m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>先预测，再写下你的理由。<div class="writing"></div><div class="writing"></div></div></div>
- <h3>二　记录三次尝试</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
+ <h3>二　${current.model==='pond'?'写下观察记录':'记录三次尝试'}</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
  <h3>${m.tiles?'二':'三'}　用证据解释</h3><div class="writing">我发现</div><div class="writing">依据是</div>
  <h3>${m.tiles?'三':'四'}　换个情境</h3>${randomQs}
  <footer>${current.practice?'根据模拟数据陈述结论，并说明还需要哪些证据。':'观察时尊重生命，图中模型只用于解释生物学现象。'}　·　生命奇旅</footer>`

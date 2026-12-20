@@ -392,7 +392,11 @@ summary{cursor:pointer;font-weight:800;padding-bottom:12px}
 }
 @media(max-height:540px) and (orientation:landscape){nav{gap:2vw}}
 @media(max-width:370px){nav{gap:4vw}.shortcut{font-size:13px}}
-#figure .animal{cursor:pointer}#figure .animal.tagged text{paint-order:stroke;stroke:#ffe824;stroke-width:6px;filter:drop-shadow(0 0 7px #ff7e13)}#figure .animal.tagged{outline:3px dashed #964c10;outline-offset:0px;border-radius:20%}
+#figure .animal{cursor:pointer;touch-action:manipulation}
+#figure .animal:focus-visible{outline:3px dashed #214735}
+.animal .tick{visibility:hidden}
+#figure .animal.tagged .tick{visibility:visible}
+#figure .animal.tagged>circle{fill:#fff6a2;stroke:#268258}
 </style>
 <style>.socialHud,.support,.coins span,.shareFoot,.shareActions{display:flex;align-items:center;justify-content:center}
 .socialHud{gap:9px}
@@ -517,9 +521,9 @@ function task(l){
 <script>
 addBook('七上',`
 #1认识生物
-观察周边环境中的生物|pond|观察要有目的，记录时间、地点、环境和可见特征。比较两地的生物时，尽量统一面积、时段和观察方法，避免只挑醒目的个体。
+观察周边环境中的生物|pond|记录动物时，先分清“几只”和“几种”。两只青蛙是两个个体，图里算同一种。还要记下时间、地点和特征。比较两地的生物时，尽量统一面积、时段和观察方法，避免只挑醒目的个体。
 草丛中发现一种不认识的小虫，怎样留下可核对的证据？|拍照并记录位置和特征|凭印象起个名字|只写“很漂亮”|客观记录便于其他人复查和鉴别。
-想比较两片林地的鸟类丰富度，哪种做法更公平？|相同时段各观察多次|甲看一天，乙看一分钟|只去鸟叫最响的地方|观察时间和地点的选择会影响记录结果。
+想知道哪片树林里的鸟种类更多，怎样观察更公平？|相同时段各观察多次|甲看一天，乙看一分钟|只去鸟叫最响的地方|观察时间和地点的选择会影响记录结果。
 生物的特征|@把生命现象和最直接的特征配对/向日葵幼茎弯向光源＝对刺激作出反应/小树长高＝生长/母鸡产下受精卵＝繁殖/后代与亲代相似＝遗传|生物需要营养，能进行呼吸、排出代谢废物、对刺激作出反应，还能生长和繁殖，具有遗传和变异现象。判断生命要综合多种特征。
 钟乳石能逐渐变大，为何仍不属于生物？|缺少生命活动的整体特征|它长得太慢|它不能离开洞穴|矿物沉积也能使物体变大，单个特征不足以判定生命。
 休眠的活种子属于生物吗？|属于，仍有微弱生命活动|不属于，必须长出芽才算|不属于，不能移动|生命活动强弱可以变化，能否主动移动也不是唯一标准。
@@ -817,7 +821,7 @@ function pin(id,title,goal,s,points,opts,names,idx,ans,hint){
 }
 function attachHands(){
  const panel=$('#figure')
- if(current.model==='pond'){say('点动物可以做标记，再点一次可撤回。');panel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();e.target.closest('.animal')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});panel.addEventListener('click',e=>{const animal=e.target.closest('.animal');if(animal)markAnimal(Number(animal.dataset.animal))});return}
+ if(current.model==='pond')return attachPond(panel)
  if(!model.pins&&!model.drag)return
  panel.classList.add('movable')
  const action=e=>{
@@ -831,18 +835,49 @@ function attachHands(){
  panel.onpointermove=e=>{if(!model.pins&&panel.hasPointerCapture(e.pointerId))action(e)}
  if(model.pins)say('点击图中字母，再选择对应的结构。')
 }
-function markAnimal(i){
- const el=$('#figure [data-animal="'+i+'"]')
- if(!el)return
- const marked=el.classList.toggle('tagged')
- el.setAttribute('aria-pressed',marked)
- const n=document.querySelectorAll('#figure .tagged').length
- say('已标记 '+n+' 只。每种动物只标一个，就能数出种类。')
+// All matching icons belong to one entry in the field notebook.
+const pondAnimals=[
+ ['青蛙','🐸',96,122],['蝴蝶','🦋',202,54],['鱼','🐟',394,207],
+ ['蜗牛','🐌',285,146],['青蛙','🐸',493,122],['鱼','🐟',164,207],['小鸟','🐦',374,54]
+]
+const pondKinds=[...new Set(pondAnimals.map(a=>a[0]))]
+function attachPond(panel){
+ const found=new Set()
+ const buttons=[...panel.querySelectorAll('.animal')]
+ function collect(el){
+  if(!el||cleared||$('.activity').classList.contains('conceal'))return
+  const name=el.dataset.kind
+  if(found.has(name))return say(name+'已经记过了。再找找还没打勾的动物。')
+  found.add(name)
+  for(const animal of buttons)if(animal.dataset.kind===name){
+   animal.classList.add('tagged')
+   animal.setAttribute('aria-pressed','true')
+  }
+  values[0]=found.size
+  $('#read').textContent='已记录 '+found.size+' 种 · '+[...found].join('、')
+  const same=buttons.filter(a=>a.dataset.kind===name).length
+  if(found.size===pondKinds.length)return checkLab()
+  say(same>1?'两只'+name+'属于同一种，一起打勾。':'发现了'+name+'！继续找下一种。')
+ }
+ panel.onclick=e=>collect(e.target.closest('.animal'))
+ panel.onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();e.stopPropagation()
+   if(!e.repeat)collect(e.target.closest('.animal'))
+  }
+ }
+ say('试试点一只青蛙，看看另一只会怎样。')
 }
-lab('pond','雨林里的捉迷藏','小熊猫栗栗找到了两幅湿地观察图。切换到傍晚，数一数图里有几类动物。相同图标只算一类。',[pick('时段','清晨｜傍晚'),dial('动物种类','类',1,7,2)],(k,n)=>{
- const critters=k?['🐸','🦋','🐟','🐌','🐸','🐟','🐦']:['🐸','🐸','🐟','🐟','🐟','🐌','🐌']
- return [box(-1,0,582,261,k?'#ffe6c2':'#dff8ec',0,'none')+dot(495,50,30,k?'#ff904a':Y,'none')+path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+many(3,i=>oval(105+182*i,148+i%2*50,70,20,'#99d861',fern))+many(7,i=>'<g class="animal" data-animal="'+i+'" tabindex="0" role="button" aria-label="标记第 '+(i+1)+' 只动物" >'+sceneIcon([112,223,415,285,471,157,364][i],[112,55,208,167,118,209,58][i],critters[i],55)+'</g>')+sceneIcon(42,58,'🌿')+sceneIcon(533,208,'🌷',46),(k?'傍晚':'清晨')+' · 看看哪些动物重复出现了',k===1&&n===5]
-},'傍晚有蛙、蝴蝶、鱼、蜗牛和鸟。植物不计入动物种类。')
+lab('pond','池塘里有几种动物？','每种动物点一只，帮栗栗做观察记录。找齐就过关。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
+ const pond=box(-1,0,582,261,'#ffe6c2',0,'none')+dot(508,45,29,'#ff904a','none')+
+  path('M0 147Q230 64 580 124V260H0Z','#57becd','none')+
+  many(3,i=>oval(96+198*i,154,69,19,'#99d861',fern))+sceneIcon(36,55,'🌿')+sceneIcon(530,213,'🌷',42)
+ const animals=pondAnimals.map(([name,icon,x,y],i)=>
+  '<g class="animal" data-animal="'+i+'" data-kind="'+name+'" tabindex="0" role="button" aria-pressed="false" aria-label="记录'+name+'">'+
+  dot(x,y,42,'transparent','none')+sceneIcon(x,y,icon,59)+
+  '<g class="tick">'+dot(x+28,y-25,16,fern,W)+path('M'+(x+20)+' '+(y-25)+'l6 6 10 -12','none',W,4)+'</g></g>').join('')
+ return [pond+animals,n?'已记录 '+n+' 种':'观察记录 · 点图中的动物',n===pondKinds.length,'还有动物没打勾，看看水里和空中。']
+},'图里的两只青蛙算一种。天上飞的、水里游的、荷叶上的都找一找。')
 lab('scope','追踪视野里的绿点','把绿色物像移到十字中心，再用 10× 目镜和合适的物镜放大到 400 倍。滑块正值表示玻片向右、向上。',[dial('玻片左右','格',-3,3,0),dial('玻片上下','格',-3,3,0),pick('物镜','10×｜40×')],(x,y,z)=>{
  const k=z?4:1
  return [dot(165,130,121,D)+dot(165,130,112,'#ffffe0')+'<clipPath id="lens"><circle cx="165" cy="130" r="110"/></clipPath><g clip-path="url(#lens)">'+group(165+(2-x)*k*22,130+(y-1)*k*22,oval(0,0,13*k,10*k,mint,fern)+dot(3*k,-2*k,3*k,fern),-25)+'</g>'+line(55,130,275,130,D,1,'6 5')+line(165,20,165,240,D,1,'6 5')+sceneIcon(421,82,'🔬',82)+label(418,170,'目镜 10× · 物镜 '+10*k+'×')+label(418,208,'物像与玻片移动方向相反',G),'放大 '+100*k+' 倍 · '+(x===2&&y===1?'已居中':'尚未居中'),x===2&&y===1&&z]
@@ -1155,6 +1190,7 @@ function timer(){
 }
 function addScore(i){score[i]++;drawScores()}
 function go(i){
+ if(!i&&current.model==='pond')values=[0]
  if(!teacher&&i>stars(current))return toast('先完成前一个任务。')
  stage=i;cleared=false;attempt=0;chosen=-1;linked=[]
  if(teacher)drawScores()
@@ -1179,7 +1215,7 @@ function go(i){
 }
 function nextBtn(){
  let act=cleared?(stage===2?'finish()':'go('+(stage+1)+')'):stage?'judge()':model.tiles?'checkPuzzle()':'checkLab()'
- let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):'检查任务'
+ let txt=cleared?(stage===2?'完成本站':'下一步'):stage?(teacher?'揭晓答案':'确认答案'):current.model==='pond'?'找不到了':'检查任务'
  if(reviewing&&cleared){
  act="returnToReview()";txt=attempt?'重新练习':state.mistakes.length?'返回错题':'完成复习'
  }
@@ -1192,18 +1228,25 @@ function returnToReview(){
  else{journal();toast('所有错题都已独立答对！')}
 }
 function renderLab(){
+ if(current.model==='pond'){
+  const [scene,caption]=model.run(0)
+  $('.activity').innerHTML='<div id="figure">'+svg(scene)+'</div><div id="read" aria-live="polite"></div>'
+  $('#figure svg').removeAttribute('aria-hidden')
+  $('#read').textContent=caption
+  values[0]=0
+  attachHands()
+  return
+ }
  $('.activity').innerHTML=`<div id="figure"></div><div id="read" aria-live="polite"></div>
  <div class="controls">${model.controls.map((c,i)=>`<div class="control"><b>${c.t}</b>${c.options?'<div class="picks">'+c.options.map((s,j)=>button(s,'change('+i+','+j+')','p'+i)).join('')+'</div>':
  `<div class="range">${button('−','stepBy('+i+',-1)','','减小'+c.t)}<input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${values[i]}" aria-label="${c.t}" oninput="change(${i},+this.value)" id="v${i}">${button('＋','stepBy('+i+',1)','','增大'+c.t)}<output id="out${i}"></output></div>`}</div>`).join('')}</div>`
  drawLab();attachHands()
 }
 function stepBy(i,d){const c=model.controls[i];change(i,Math.max(c.min,Math.min(c.max,fmt(values[i]+d*c.step))))}
-function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);renderLab();say('已恢复初始参数。')}
+function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);renderLab();if(current.model!=='pond')say('已恢复初始参数。')}
 function change(i,n){
  if(cleared&&values[i]!==n){cleared=false;nextBtn()}
- const tags=current.model==='pond'&&i===1?[...document.querySelectorAll('#figure .tagged')].map(el=>el.dataset.animal):[]
  values[i]=n;drawLab()
- if(tags.length){for(const j of tags)markAnimal(j);return}
  if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
 }
 function drawLab(){
@@ -1214,12 +1257,17 @@ function drawLab(){
  })
  const [s,r]=model.run(...values)
  $('#figure').innerHTML=svg(s)
- if(current.model==='pond')$('#figure svg').removeAttribute('aria-hidden')
  $('#read').textContent=r
 }
 function checkLab(){
  if($('.activity').classList.contains('conceal'))cloak()
  const [,r,ok,hint]=model.run(...values)
+ if(current.model==='pond'){
+  if(ok)return win('找齐了！7 只动物，分成 5 种。点“下一步”继续。')
+  const missing=$('#figure .animal:not(.tagged)')
+  const [, ,x,y]=pondAnimals[Number(missing.dataset.animal)]
+  return fail('看看图的'+(x<230?'左':x>340?'右':'中')+(y<90?'上方':y>170?'下方':'部')+'，还有一种动物没打勾。')
+ }
  if(ok)win('任务达成！'+r)
  else fail(hint||model.hint)
 }
@@ -1354,9 +1402,9 @@ function worksheet(){
  const randomQs=qs.map(([q,...rest],i)=>'<div class="prompt"><b>'+(i+1)+'. '+q+'</b><div>'+shuffle(rest.slice(0,3)).map((s,i)=>'　'+'ABC'[i]+'. '+s).join('　')+'</div><div class="writing">理由</div></div>').join('')
  const tableHead=m.tiles?'':m.controls.map(c=>'<td>'+c.t+(c.u?'（'+c.u+'）':'')+'</td>').join('')
  form.innerHTML=`<header>生命奇旅　/　${book}　/　${code}　　　　　　　 姓名 ____________　组别 _______</header>
- <h1>${name}</h1><h3>一　${m.title}</h3><p>${m.goal}</p>
+ <h1>${name}</h1><h3>一　${m.title}</h3><p>${current.model==='pond'?'每种动物圈出一只，写下动物的名称和种数。':m.goal}</p>
  ${m.tiles?`<div class="onPaper">${m.order?'':'<ol>'+m.tiles.map(t=>'<li>'+t[0]+'</li>').join('')+'</ol>'}<ol type="A">${cells}</ol></div><div class="writing">${m.order?'顺序':'配对'}</div>`:`<div class="onPaper">${svg(m.run(...m.controls.map(c=>c.val))[0])}<div>先预测，再写下你的理由。<div class="writing"></div><div class="writing"></div></div></div>
- <h3>二　记录三次尝试</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
+ <h3>二　${current.model==='pond'?'写下观察记录':'记录三次尝试'}</h3><table><tr><td>次数</td>${tableHead}<td>观察与数据</td></tr>${many(3,i=>'<tr><td>'+(i+1)+'</td>'+many(m.controls.length+1,()=>'<td></td>')+'</tr>')}</table>`}
  <h3>${m.tiles?'二':'三'}　用证据解释</h3><div class="writing">我发现</div><div class="writing">依据是</div>
  <h3>${m.tiles?'三':'四'}　换个情境</h3>${randomQs}
  <footer>${current.practice?'根据模拟数据陈述结论，并说明还需要哪些证据。':'观察时尊重生命，图中模型只用于解释生物学现象。'}　·　生命奇旅</footer>`
@@ -1417,6 +1465,10 @@ function atlasEntry(id){
  const content=m.tiles?'<ol>'+m.tiles.map(t=>'<li>'+t.join(' · ')+'</li>').join('')+'</ol>':'<div id="atlasFig"></div><div class="row" id="atlasSwitch"></div>'
  popup(l.code+'　'+l.name,content+'<p>'+l.note+'</p><div class="row">'+button('回到图鉴','atlasBook('+l.island+')')+button('关闭','modal.close()')+button('进入关卡','start('+id+')','gold')+'</div>','big')
  if(m.tiles)return
+ if(l.model==='pond'){
+  $('#atlasFig').innerHTML=svg(m.run(0)[0])+'<p>图中有 7 只动物。两只青蛙算一种，两条鱼也算一种。进入关卡试着找齐它们。</p>'
+  return
+ }
  const v=m.controls.map(c=>c.val)
  function draw(){
  const [s,r]=m.run(...v)

@@ -22,7 +22,7 @@
 
 [在线进入英语快线](https://yuty2009.github.io/play-to-learn/english-express/) · [小学英语](https://yuty2009.github.io/play-to-learn/english-express/primary/) · [初中英语](https://yuty2009.github.io/play-to-learn/english-express/junior/) · [玩法与课堂说明](https://github.com/yuty2009/play-to-learn/tree/main/english-express#readme)
 
-小学 36 站，初中 18 站。支持听力、跟读、词卡、拼写、对话、阅读和间隔复习。
+小学 36 站，初中 18 站。另有[课本同步](english-express/教材对照.md)，按人教新版小学三至六年级和初中七至九年级的 93 个单元主题练习。支持听力、跟读、词卡、拼写、对话、阅读和间隔复习。
 
 ## 工作区
 

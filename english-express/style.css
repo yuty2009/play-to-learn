@@ -329,3 +329,47 @@ audio{width:100%;max-width:100%}
 }
 @media(max-width:465px){.routeHead .ic{display:none}.route .bare{font-size:12px}.route h2{font-size:15px}}
 @media(max-width:365px){.routeHead small{display:none}.routeHead .row{gap:9px}.alphabet{grid-template-columns:repeat(5,1fr)}}
+
+/* Workbook route */
+.routeHead{flex-wrap:wrap;gap:6px}.routeHead .row{flex-wrap:wrap}
+#textbook{background:#c3f1e0;border:1.6px solid;border-radius:18px;padding:6px 11px;color:#114e49;min-height:35px}
+.sync{font-size:16px;overflow-wrap:anywhere}
+.sync button{white-space:normal;min-height:42px}
+.sync small{display:block;color:#516576;font-size:14px;font-weight:550;margin-top:3px}
+.sync .bookInfo{font-size:14px;color:#516576}
+.sync .bookNav{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sync .bookNav select{max-width:65%;min-width:0;font-weight:700;padding:10px 4px}
+#bookRetry{color:#923c17;font-size:14px;padding-inline:6px;border-radius:12px}
+#bookRetry[aria-pressed=true]{background:#ffe3c1}
+#bookFind{width:100%;margin-top:10px}
+.unitRow{display:flex;justify-content:space-between;padding:12px;text-align:left;background:white;border:1.5px solid var(--ink);border-radius:14px;width:100%;box-shadow:0 3px var(--ink);margin-bottom:12px}
+.unitRow strong{color:var(--teal);font-size:14px;flex:none}
+.wordGrid,.pairsPEP{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.pairsPEP>div{display:grid;gap:11px}
+.pairsPEP button,.wordGrid button,.parts button{border:1.5px solid var(--ink);background:white;border-radius:12px;box-shadow:0 3px var(--ink);padding:9px 4px;width:100%;min-height:48px}
+.wordGrid button:last-child:nth-child(odd){grid-column:1/-1}
+.sync button:disabled{background:#d1f5de;color:#245846;box-shadow:none}
+.sync button[aria-pressed=true],.sync .unitRow:hover{background:#ffdc85}
+.sync .sample{padding:12px 15px;background:#fff0c8;border-radius:16px;line-height:1.6;margin-block:10px}
+.sync .sample [lang=en],.sync #assembly{font-size:19px;font-weight:750;line-height:1.5}
+.sync #assembly{min-height:66px}
+.sync .parts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.sync .parts button{width:auto;min-width:39px;padding:7px 9px;font-size:18px}
+#bookTip{min-height:1.6em;font-weight:650}
+#bookTip.good{color:var(--teal)}#bookTip.bad{color:#99330b}
+.sync .guide{width:100px;height:100px;object-fit:contain}
+@media(max-width:480px){
+ .routeHead .row{justify-content:space-between;width:100%;gap:3px}
+ .routeHead #textbook{padding:4px 7px}
+ .sync{font-size:15px}.sync .gold,.sync .white{font-size:16px;padding:11px 15px}
+ .sync .wordGrid,.sync .pairsPEP{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sync .wordGrid .ic{width:16px}
+}
+
+
+.sync .examBar button,.sync .termOpts button{background:#d8f3e7;padding:8px 14px;border-radius:12px;border:1.5px solid var(--ink);box-shadow:0 3px var(--ink)}
+.sync .termOpts{display:grid;gap:11px;padding-block:5px}
+.sync .termOpts button{background:#fff}
+.sync .termOpts button:disabled{opacity:.75;color:var(--ink);box-shadow:none}
+#bookFix{background:#ffe4b8}
+.sync .termOpts button[data-check="0"]:disabled{background:#c1f6d8;opacity:1;color:#14533c}

@@ -39,4 +39,8 @@
 }
 @media(max-height:540px) and (orientation:landscape){nav{gap:2vw}}
 @media(max-width:370px){nav{gap:4vw}.shortcut{font-size:13px}}
-#figure .animal{cursor:pointer}#figure .animal.tagged text{paint-order:stroke;stroke:#ffe824;stroke-width:6px;filter:drop-shadow(0 0 7px #ff7e13)}#figure .animal.tagged{outline:3px dashed #964c10;outline-offset:0px;border-radius:20%}
+#figure .animal{cursor:pointer;touch-action:manipulation}
+#figure .animal:focus-visible{outline:3px dashed #214735}
+.animal .tick{visibility:hidden}
+#figure .animal.tagged .tick{visibility:visible}
+#figure .animal.tagged>circle{fill:#fff6a2;stroke:#268258}
