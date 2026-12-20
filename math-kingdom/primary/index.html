@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6cdbed">
+<base href="../">
+<meta name="description" content="数学王国 · 从凑十法到抛物线，探索小学和初中 54 个数学关卡、11 个动手挑战，支持错题强化与课堂演示。">
+<title>数学王国 · 学游记</title>
+<link rel="icon" href="crown.svg">
+<link rel="stylesheet" href="style.css">
+<script src="courses.js" defer></script>
+<script src="visuals.js" defer></script>
+<script src="workshops.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body data-stage="primary">
+<header>
+<div class="siteIdentity">
+ <a class="hubLink" href="https://yuty2009.github.io/play-to-learn/" title="返回学游记" aria-label="返回学游记导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/></svg>学游记</a>
+ <a class="brand" href="./" title="返回数学王国地图"><img src="crown.svg" alt="">数学王国</a>
+</div>
+<div class="otherGames">
+ <a class="nextProject" data-project="science-isles" href="https://yuty2009.github.io/science-isles/" title="科学探险站 · 物理、化学、生物" aria-label="科学探险站"><span class="fullName">科学探险站</span><span class="shortName">科学</span> <span aria-hidden="true">→</span></a>
+ <a class="nextProject" data-project="chrono-atlas" href="https://yuty2009.github.io/chrono-atlas/" title="时空奇旅 · 历史、地理" aria-label="时空奇旅"><span class="fullName">时空奇旅</span><span class="shortName">史地</span> <span aria-hidden="true">→</span></a>
+ <a class="nextProject" data-project="english-express" href="https://yuty2009.github.io/english-express/" title="英语快线 · 小学、初中英语" aria-label="英语快线"><span class="fullName">英语快线</span><span class="shortName">英语</span> <span aria-hidden="true">→</span></a>
+</div>
+<div id="stages"><button data-stage="primary">小学</button><button data-stage="junior">初中</button></div>
+<nav>
+<button id="catalogue" data-icon="book">找关卡</button><button id="practice" data-icon="bolt">强化练习<b id="count" hidden></b></button><button id="teach" data-icon="board">课堂<span>模式</span></button><button id="profile" aria-label="我的旅程与成绩" data-icon="star"><b id="score">0</b></button>
+</nav>
+</header>
+<main id="app"></main>
+<dialog id="dialog" aria-labelledby="heading"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

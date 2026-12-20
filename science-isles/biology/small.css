@@ -1,0 +1,113 @@
+@media(max-width:1060px){
+ .dock{left:3%;right:3%}.guide{gap:12px;padding-left:95px}.guide img{width:111px}.launch{padding:8px 12px}
+ .intro{font-size:15px}.intro span{max-width:21vw}.shortcut{font-size:14px}.shortcut span{width:55px}
+ .tools,.top{gap:8px}.hud .round,.teacherBtn,.coins,.top .round,.paper{height:42px;font-size:15px;padding:0 12px}
+ .hud .round,.top .round{width:42px;padding:0}.coins{gap:4px}.coins svg{width:25px}
+ .lessonBody{grid-template-columns:34% minmax(0,1fr)}.control{gap:6px}.range{gap:5px}.range output{width:86px}
+ .tutor img{width:22%}.goal{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-height:825px) and (min-width:761px){
+ .guide{min-height:70px;padding-block:7px 9px}.guide img{width:min(15vh,125px)}.guide{padding-left:min(14vh,112px)}
+ .shortcut span{width:54px}.shortcut{gap:6px}.dock{bottom:3%}
+ .board{padding:10px 0}.top{margin-bottom:13px}.steps button{padding:8px}.steps{margin-bottom:12px}
+ .classBar{padding:5px}.mission{padding:0}.actions{margin-top:12px;padding-top:12px}
+ .teaching #figure svg{max-height:31vh}.teaching #read{padding:5px}.teaching .control{margin-top:6px}
+ .quiz{min-height:270px}.quiz button{padding:13px}.classBar{margin-bottom:8px}
+ .teaching #desk{font-size:17px}.teaching .goal{font-size:18px}
+}
+@media(max-width:850px){
+ .intro{display:none}.guide{margin-left:12px}.top .paper{font-size:14px}
+ .place{font-size:16px}.iscore{font-size:13px}.actions{gap:6px}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ .ocean{height:100dvh;min-height:635px;background:#0879ad}
+ .hud{top:12px;left:4%;right:4%;align-items:center;gap:7px}
+ .logo{gap:3px}.logo b{font-size:clamp(23px,5vw,32px)}.logo svg{width:36px}
+ .logo b:before{-webkit-text-stroke:7px #123651}
+ .hud .round,.teacherBtn,.coins{height:37px;font-size:14px;border-width:2px}.hud .round{width:37px}.tools{gap:6px}
+ .coins{position:absolute;top:48px;left:0;padding:0 12px 0 6px}.coins small{font-size:12px}.teacherBtn{padding:0 10px;gap:4px}
+ .tools .round:last-child{display:none}
+ .atlas{height:65%;top:3%;width:100%;overflow:hidden}
+ .sea{background:linear-gradient(#3baff700 70%,#0879ad),url(sea.png) center/100% 100% no-repeat}
+ .island{font-size:14px;top:calc(var(--y) + 3%)}.place{font-size:14px;padding:.28em .58em .34em .27em;gap:.25em;min-width:6.2em;border-width:2px}
+ .place i{font-size:.82em}.iscore{font-size:11px;padding:6px 8px 3px;gap:3px}.iscore svg{width:14px;height:14px}
+ .island:before{height:12vh}
+ .active:after{width:16px;height:16px;bottom:calc(100% + 8px)}
+ .dock{bottom:4%;flex-direction:column;left:3%;right:3%;gap:clamp(18px,3vh,40px)}
+ .guide{gap:4px;justify-content:space-between;width:min(96%,480px);padding:10px 8px 12px min(22vw,102px);border-radius:21px;margin:0}
+ .guide img{width:min(23vw,105px);left:-4%}
+ .intro{display:grid;font-size:14px}.intro span{max-width:34vw;font-size:12px}.launch{font-size:15px;gap:2px;padding:7px 9px;border-radius:14px}.launch svg{width:15px}
+ nav{gap:12vw}.shortcut span{width:52px}
+ .board{width:95%;padding:10px 0 22px}
+ .top{flex-wrap:wrap;margin-bottom:10px;gap:7px}
+ .trail{order:5;flex-basis:100%;padding-top:4px;font-size:16px}
+ .top .round,.top .paper,.top .gold{height:37px;padding:5px 10px;font-size:14px;border-width:2px}
+ .top .round{width:37px}.top .round:last-child{display:none}
+ #earned,.top .gold{margin-left:auto}
+ .starrow svg{width:20px;height:20px}
+ .lessonBody{display:flex;flex-direction:column;gap:12px}
+ .steps{width:100%;margin-bottom:8px}.steps button{font-size:14px;padding:10px 0}
+ .mission{padding:0}.mission h1{font-size:22px;margin:3px 0 6px}
+ .eyebrow{display:none}
+ .goal,.teaching .goal{font-size:16px;line-height:1.6;margin-bottom:8px}
+ .tutor img{width:47px!important}.tutor #feedback{font-size:14px;padding:9px 13px 9px 19px;line-height:1.5}
+ #desk{padding:0 12px 15px;border-radius:20px}
+ #figure svg{max-height:30vh;min-height:unset}
+ #read{font-size:14px;padding:8px}
+ .range output{font-size:13px;width:76px}.control{font-size:14px;flex-wrap:wrap}
+ .control b{min-width:58px}.range button{min-width:30px;min-height:34px}
+ .picks{gap:4px}.picks button{padding:8px 4px}
+ .actions{margin-top:12px;padding-top:10px;flex-wrap:wrap}.actions button,.actions .gold{font-size:14px;min-width:auto;padding:9px}
+ .quiz{padding:4px 0;min-height:225px;gap:10px}.quiz button,.pairs button,.choices button,.order button{font-size:16px;padding:11px;min-height:49px}
+ .classBar{gap:6px;padding:8px;font-size:14px}.classBar button{padding:6px}.classBar b{display:none}
+ .sheetBody{padding:13px 12px 18px}dialog header{padding:9px 15px}h2{font-size:1.15em}
+ #list{max-height:48dvh}.course{gap:4px}.courseBtn{padding:9px 6px;font-size:14px;gap:3px}em{min-width:30px}
+ .courseBtn small{margin-left:3px;padding:2px 4px}.courseBtn svg{width:16px}
+ .sheetBody .row{gap:8px}.sheetBody button{font-size:14px;padding:10px}
+ .sheetBody #tabs button{padding:8px 10px}#search{width:100%}.stats,.ach{gap:5px;font-size:14px}
+}
+@media(max-aspect-ratio: 9/13) {
+ .ocean{background:linear-gradient(#40affc,#0789c5 20%,#007dae 61%,#025583)}
+ .atlas{top:9%;height:54%;overflow:visible}
+ .sea{mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+ .dock{bottom:6%}
+}
+@media(max-width:370px){
+ .guide{padding-left:5%;justify-content:space-around}.guide img{display:none}
+ .place{font-size:13px}.hud{left:2%;right:2%}.teacherBtn svg{display:none}.intro{font-size:13px}
+ .intro span{max-width:40vw}.control b{font-size:12px}.range output{width:65px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .ocean{height:100dvh;min-height:350px}
+ .atlas{top:0;height:100%}.sea{background:url(sea.png) center/100% 100%}
+ .island{top:var(--y)}.place{font-size:13px}.iscore{display:none}
+ .hud{top:6px}.hud .round,.teacherBtn,.coins{height:33px;font-size:13px}.coins{position:static}
+ .intro{display:none}.guide,.launch{min-height:0;width:auto}.guide{padding:4px 7px 6px 55px;margin-left:12px}.guide img{width:68px;left:-16px}
+ .launch{font-size:14px;padding:5px 10px}.dock{flex-direction:row;bottom:3%;gap:0}
+ nav{gap:18px}.shortcut{font-size:12px;gap:5px}.shortcut span{width:37px}
+ .logo b{font-size:22px}.logo svg{width:34px}
+}
+@media(max-aspect-ratio: 9/10) and (min-height:541px){
+ .atlas{top:0;height:100%;overflow:hidden}
+ .sea{background:linear-gradient(0deg,#00508c88,transparent 24%),url(portrait.png) center/100% 100% no-repeat;mask-image:none}
+ .island{left:25%;top:27.5%;font-size:clamp(14px,2.35vw,20px)}
+ .island:nth-of-type(even){left:75%}
+ .island:nth-of-type(3),.island:nth-of-type(4){top:48%}
+ .island:nth-of-type(5),.island:nth-of-type(6){top:68%}
+ .island:before{width:36vw;height:12vh}
+ .island .place{font-size:1.1em;padding:.32em .84em .4em .36em}
+ .island .iscore{font-size:.84em}
+ .dock{bottom:2.4%;gap:2vh}
+ .guide{min-height:0;padding-block:6px 9px}
+ .guide img{width:min(22vw,98px)}
+ .shortcut span{width:clamp(40px,6vh,64px)}
+ .shortcut{gap:4px}
+}
+@media(max-aspect-ratio: 9/10) and (max-height:755px){
+ .atlas{height:94%}.sea{mask-image:linear-gradient(#000 78%,transparent)}
+ .guide img{width:68px}.guide{padding-left:65px}.dock{gap:11px;bottom:2%}
+ .island .place{font-size:14px}
+ .island .iscore{font-size:11px}
+ .coins{top:40px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}

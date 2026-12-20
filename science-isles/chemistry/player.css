@@ -1,0 +1,32 @@
+#passport{width:min(436px,93vw);max-height:94dvh}
+#passport form{margin:0}
+.passportArt{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(112deg,var(--deep),var(--blue));color:white;padding:30px 6% 26px;border-bottom:var(--edge)}
+.passportArt::before{content:'';position:absolute;inset:0;background:radial-gradient(#ffffff28 1.5px,transparent 2px) 0 0/17px 17px;z-index:-1}
+.passportArt span{font-size:13px;font-weight:700;color:#ffdf81}
+.passportArt h2{margin:9px 0 0;font-size:clamp(23px,6.5vw,31px);letter-spacing:.03em}
+.passportArt img{position:absolute;right:1%;bottom:-12%;max-width:36%;height:107%;object-fit:contain;object-position:bottom}
+.passportForm{padding:21px 6% 19px}
+.passportForm label{display:block;font-size:17px;font-weight:900}
+.nameLine,.passportActions,.playerRow,.shareName{display:flex;align-items:center;gap:9px}
+.nameLine{margin:9px 0}
+#playerName{border:2px solid #90b8c7;background:white;border-radius:13px;padding:11px 10px;min-width:0;width:100%;font-size:16px}
+#playerName[aria-invalid]{border-color:#c84224}
+.rollName,.playerRow .rename{font-size:14px;padding:11px 10px;white-space:nowrap;gap:4px}
+.passportForm p,.passportForm small{font-size:13px;line-height:1.6;color:#495f72}
+#nameError:not(:empty){margin-top:7px;color:#a1341a}
+.passportActions{margin:20px 0 17px}
+.passportActions button{flex:auto}
+.passportForm small{display:block;text-align:center;font-size:12px}
+.playerRow{padding:12px;background:#e5f5f2;border-radius:14px;margin-bottom:15px}
+.playerRow div{min-width:0;flex:1}
+.playerRow small{display:block;overflow-wrap:anywhere;font:12px/1.5 monospace;color:#355b69;user-select:text}
+.playerRow b{overflow-wrap:anywhere}
+.guide .intro{min-width:0}
+.guide .intro b{max-width:15em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.shareName{justify-content:center;cursor:pointer;font-size:15px;margin:12px auto 3px;overflow-wrap:anywhere}
+.shareName input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--blue);padding:0}
+#sharing .shareName+p{margin:5px 0;font-size:13px}
+#sharing h2{overflow-wrap:anywhere}
+@media(max-width:760px),(max-aspect-ratio:9/10){.guide .intro b{max-width:100%}.guide .launch{flex:none}}
+@media(max-width:400px){.playerRow>svg{display:none}.playerRow{padding:9px}.nameLine{gap:6px}.rollName{padding:10px 7px}}
+@media(max-height:500px){.passportArt{padding-block:11px}.passportArt h2{font-size:22px;margin:3px 0}.passportForm{padding-block:10px}.passportActions{margin:9px 0 12px}}

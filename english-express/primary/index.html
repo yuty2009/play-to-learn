@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf0">
+<meta name="description" content="英语快线 · 搭上小兔列车，听广播、拼车票、和乘客对话。小学与初中英语 54 站，支持错题复习和课堂演示。">
+<base href="../">
+<title>英语快线 · 学游记</title>
+<link rel="icon" href="train.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="courses.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body data-entry="primary">
+<header>
+ <div class="identity"><a class="hub" href="https://yuty2009.github.io/play-to-learn/" aria-label="返回学游记" data-icon="home">学游记</a>
+ <a class="brand" href="./" title="返回车站"><img src="train.svg" alt=""><span>英语快线<small>English Express</small></span></a></div>
+<div class="otherGames">
+ <a class="nextProject" data-project="science-isles" href="https://yuty2009.github.io/science-isles/" title="科学探险站 · 物理、化学、生物" aria-label="科学探险站"><span class="fullName">科学探险站</span><span class="shortName">科学</span> <span aria-hidden="true">→</span></a>
+ <a class="nextProject" data-project="chrono-atlas" href="https://yuty2009.github.io/chrono-atlas/" title="时空奇旅 · 历史、地理" aria-label="时空奇旅"><span class="fullName">时空奇旅</span><span class="shortName">史地</span> <span aria-hidden="true">→</span></a>
+ <a class="nextProject" data-project="math-kingdom" href="https://yuty2009.github.io/math-kingdom/" title="数学王国 · 小学、初中数学" aria-label="数学王国"><span class="fullName">数学王国</span><span class="shortName">数学</span> <span aria-hidden="true">→</span></a>
+</div>
+ <div class="switch"><button data-stage="primary">小学</button><button data-stage="junior">初中</button></div>
+ <nav><button id="cards" data-icon="book">单词本</button><button id="mistakes" data-icon="loop">复习<b id="count" hidden></b></button><button id="teach" data-icon="board">课堂<span>模式</span></button><button id="profile" data-icon="star" aria-label="我的车票与成绩"><b id="score">0</b></button></nav>
+</header>
+<main id="app"></main>
+<dialog id="popup" aria-labelledby="heading"><div class="modalHead"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="inside"></div><div id="voiceNotice" role="status"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<noscript>请开启 JavaScript 后再上车。</noscript>
+</body></html>
