@@ -18,7 +18,7 @@ function pickTile(i){
  if(cleared||linked.includes(i))return
  if(!model.order){
  if(chosen<0)return say('先点左边的一张卡片。')
- if(chosen!==i)return fail('这两张卡片对不上，再想想“'+model.tiles[chosen][0]+'”。')
+ if(chosen!==i)return fail('“'+model.tiles[chosen][0]+'”和“'+model.tiles[i][1]+'”不匹配。左卡仍选中，换一张右卡试试。')
  say('配对成功！'+model.tiles[i].join(' · '),'good')
  chosen=-1
  }
@@ -71,11 +71,12 @@ function win(s){
  $('#desk').append(e);setTimeout(()=>e.remove(),1000)
 }
 function finish(){
+ const [prompt,reason]=reflections[current.code]
  const id=current.id,ls=part(current.island),master=total(ls)===ls.length*3
  const next=teacher?lessons[(id+1)%47]:nextLesson(id+1)
  const done=!teacher&&total()===141
  if(!teacher){state.last=next.id;save()}
- popup(teacher?'本节小结':done?'全地图满星！':master?'获得勋章 · '+islands[current.island][6]:'本站完成！',`<div class="finish"><img src="fox.png" alt="">${teacher?'':starrow(stars(current))}<h3>${current.code}　${current.name}</h3><p>${current.note}</p></div>
+ popup(teacher?'本节小结':done?'全地图满星！':master?'获得勋章 · '+islands[current.island][6]:'本站完成！',`<div class="finish"><img src="fox.png" alt="">${teacher?'':starrow(stars(current))}<h3>${current.code}　${current.name}</h3><div class="recall"><b>说一说</b> ${prompt}<details><summary>核对思路和知识点</summary><p>${reason}</p><p>${current.note}</p></details></div></div>
  <div class="row">${button('回到地图','home()')}${button('重新挑战','start('+id+')')}${social.shareButton()}${done?button('领取通关证书','diploma()','gold'):button('下一关 · '+next.name,'start('+next.id+')','gold')}</div>`)
  play([523,659,784,1046],.19)
 }

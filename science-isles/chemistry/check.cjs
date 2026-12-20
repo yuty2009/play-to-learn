@@ -26,7 +26,10 @@ for(let i=1;i<=11;i++)for(let n=3;n<=9;n++)assert(Number.isFinite(chestTask(i,n)
 for(const f of files)new vm.Script(fs.readFileSync(__dirname+'/'+f,'utf8'),{filename:f})
 assert.deepEqual(Array.from({length:11},(_,i)=>lessons.filter(l=>l.ch===i+1).length),[2,5,4,5,3,5,4,5,6,5,3])
 let count=0
+const reflections=vm.runInContext('reflections',ctx)
+assert.equal(Object.keys(reflections).length,lessons.length)
 for (const l of lessons){
+ assert(reflections[l.code]?.length===2&&reflections[l.code].every(Boolean),l.code)
  assert(l.island>=0 && l.note && l.qs.length===2)
  for (const q of l.qs) assert(q.length===5&&q.every(Boolean)&&new Set(q.slice(1,4)).size===3,l.code)
  if(l.practice||l.experiment)assert(projects[l.code]);const m=task(l)

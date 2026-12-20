@@ -2,6 +2,8 @@
 
 [在线打开学游记](https://yuty2009.github.io/play-to-learn/) · 在游戏中学习。选择学科即可开始，手机和电脑都能玩。
 
+[教师用逐关清单与审校记录](教学审校/README.md) · 含参考答案、易错点和复验方法。
+
 ## 科学奇屿 · Science Isles
 
 [在线进入科学探险站](https://yuty2009.github.io/play-to-learn/science-isles/)　·　[物理奇航](https://yuty2009.github.io/play-to-learn/science-isles/physics/)　·　[化学奇境](https://yuty2009.github.io/play-to-learn/science-isles/chemistry/)　·　[生命奇旅](https://yuty2009.github.io/play-to-learn/science-isles/biology/)
@@ -22,7 +24,7 @@
 
 [在线进入英语快线](https://yuty2009.github.io/play-to-learn/english-express/) · [小学英语](https://yuty2009.github.io/play-to-learn/english-express/primary/) · [初中英语](https://yuty2009.github.io/play-to-learn/english-express/junior/) · [玩法与课堂说明](https://github.com/yuty2009/play-to-learn/tree/main/english-express#readme)
 
-小学 36 站，初中 18 站。另有[课本同步](english-express/教材对照.md)，按人教新版小学三至六年级和初中七至九年级的 93 个单元主题练习。支持听力、跟读、词卡、拼写、对话、阅读和间隔复习。
+小学 36 站，初中 18 站。另有[课本同步](english-express/教材对照.md)，按人教新版小学三至六年级和初中七至九年级的 93 个单元主题练习，每个单元有换题自测和情境挑战。支持听力、跟读、词卡、拼写、对话、阅读和间隔复习。
 
 ## 工作区
 

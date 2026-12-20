@@ -108,6 +108,7 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  if(l.model==='pond'){
   const mark=i=>click('[data-animal="'+i+'"]')
   mark(0);mark(4)
+  check($q('#feedback').textContent.includes('左上方')&&attempt===0,'guide to missing kind')
   check(values[0]===1 && document.querySelectorAll('.tagged').length===2,'same species counted twice')
   click('#proceed button')
   check(!cleared,'incomplete set')
@@ -130,6 +131,8 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  const found=solve([...a,+n.toFixed(5)])
  if(found)return found
  }}
+ click('#proceed button')
+ check(!cleared&&attempt===1&&$q('#feedback').textContent,'initial failure must guide')
  const x=solve()
  check(x,'no solution')
  x.forEach((v,i)=>{
@@ -144,12 +147,19 @@ for(const [ix,name,len] of [[0,'physics',92],[1,'chemistry',47],[2,'biology',72]
  click('#proceed button')
  audit(j)
  check(stage===j,'incorrect stage')
+ const wrong=Array.from(document.querySelectorAll('.quiz button')).find(el=>el.querySelector('span').textContent===l.qs[j-1][2])
+ click(wrong);click('#proceed button')
+ check(!cleared&&wrong.disabled&&stars(l)===j&&$q('#feedback').textContent.includes(l.qs[j-1][4]),'wrong option and explanation '+j)
  const choice=Array.from(document.querySelectorAll('.quiz button')).find(el=>el.querySelector('span').textContent===l.qs[j-1][1])
  click(choice);click('#proceed button')
  check(cleared&&stars(l)===j+1,'quiz '+j)
  }
  click('#proceed button')
  check(modal.open&&total()===init+3,'finish')
+ const review=modal.querySelector('.recall details')
+ check(review&&!review.open,'reflection initially closed')
+ click('.recall summary')
+ check(review.open&&review.textContent.includes(l.note)&&review.textContent.includes(reflections[l.code][1]),'reflection answer')
  const heading=modal.querySelector('h2').textContent
  if(id<lessons.length-1)click('#sheet .row .gold')
  return {code:l.code,issues:[...new Set(issue)],clicks,height,heading}

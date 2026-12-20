@@ -39,13 +39,18 @@ const pondAnimals=[
  ['蜗牛','🐌',285,146],['青蛙','🐸',493,122],['鱼','🐟',164,207],['小鸟','🐦',374,54]
 ]
 const pondKinds=[...new Set(pondAnimals.map(a=>a[0]))]
+function pondClue(){
+ const missing=$('#figure .animal:not(.tagged)')
+ const [, ,x,y]=pondAnimals[Number(missing.dataset.animal)]
+ return '看看图的'+(x<230?'左':x>340?'右':'中')+(y<90?'上方':y>170?'下方':'部')+'，点一只还没打勾的动物。'
+}
 function attachPond(panel){
  const found=new Set()
  const buttons=[...panel.querySelectorAll('.animal')]
  function collect(el){
   if(!el||cleared||$('.activity').classList.contains('conceal'))return
   const name=el.dataset.kind
-  if(found.has(name))return say(name+'已经记过了。再找找还没打勾的动物。')
+  if(found.has(name))return say(pondClue())
   found.add(name)
   for(const animal of buttons)if(animal.dataset.kind===name){
    animal.classList.add('tagged')
@@ -53,9 +58,8 @@ function attachPond(panel){
   }
   values[0]=found.size
   $('#read').textContent='已记录 '+found.size+' 种 · '+[...found].join('、')
-  const same=buttons.filter(a=>a.dataset.kind===name).length
   if(found.size===pondKinds.length)return checkLab()
-  say(same>1?'两只'+name+'属于同一种，一起打勾。':'发现了'+name+'！继续找下一种。')
+  say('发现了'+name+'！再找一种没有打勾的动物。')
  }
  panel.onclick=e=>collect(e.target.closest('.animal'))
  panel.onkeydown=e=>{
@@ -64,7 +68,7 @@ function attachPond(panel){
    if(!e.repeat)collect(e.target.closest('.animal'))
   }
  }
- say('试试点一只青蛙，看看另一只会怎样。')
+ say('先点图中的动物。带勾的已经找到了。')
 }
 lab('pond','池塘里有几种动物？','每种动物点一只，帮栗栗做观察记录。找齐就过关。',[dial('已记录','种',0,pondKinds.length,0)],n=>{
  const pond=box(-1,0,582,261,'#ffe6c2',0,'none')+dot(508,45,29,'#ff904a','none')+

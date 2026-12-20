@@ -197,7 +197,7 @@ function direction([x,y],[a,b]){
 function solve(i){
  if(teacher||win||answerMiss.includes(i))return
  if(i!==0){
-  missedQuiz=true;answerMiss.push(i);note=lesson.why;save(true);return render()
+  missedQuiz=true;answerMiss.push(i);note='你选了“'+lesson.answers[i]+'”。'+lesson.why+' 再选一次。';save(true);return render()
  }
  win=3-Number(missedMap)-Number(missedQuiz)
  note='';save(false,win);drawRail();render()
@@ -216,7 +216,7 @@ function render(fit=false){
  const path=`<div class="steps">${l.path.map((name,i)=>`<button data-stop="${i}" class="${i<step?'past':i===step?'here':''}" ${i>=step?'disabled':''}><i>${i<step?'✓':i+1}</i><span>${i<step?name:i===step?'寻找中':'未抵达'}</span></button>`).join('')}</div>`
  let html=''
  if(!done){
-  html=path+`<div class="clue"><b>${icon('pin')}第 ${step+1} 站 <small>在地图上点选地点</small></b>
+  html=path+`<div class="clue"><b>${icon('pin')}第 ${step+1} / ${l.path.length} 站 <small>按线索点地名，虚线只表示答题顺序</small></b>
    <p>${hiddenClue?'请观察地形，预测下一站。':l.steps[step]}</p></div>${signal}`
   if(!teacher)html+=`<div class="row">${action('hint',hint?'已标出地点':'给我提示','bulb') }${action('reset','重新出发','rotate')}</div>`
  }else if(!win){

@@ -215,7 +215,7 @@ function resetLab(){cleared=false;nextBtn();values=model.controls.map(c=>c.val);
 function change(i,n){
  if(cleared&&values[i]!==n){cleared=false;nextBtn()}
  values[i]=n;drawLab()
- if(!cleared&&!$('.activity').classList.contains('conceal'))say('观察变化，达到目标后点“检查任务”。')
+ if(!cleared&&!$('.activity').classList.contains('conceal'))say('已调整「'+(model.controls[i].t==='第'?'第几'+model.controls[i].u:model.controls[i].t)+'」。对照目标和图中结果，再点“检查任务”。')
 }
 function drawLab(){
  model.controls.forEach((c,i)=>{
@@ -227,17 +227,32 @@ function drawLab(){
  $('#figure').innerHTML=svg(s)
  $('#read').textContent=r
 }
+
+// A targeted nudge is safe only when this single control can solve the current step.
+function nextClue(){
+ if(model.controls.length<2)return ''
+ for(const [i,c] of model.controls.entries()){
+  const trial=values.slice()
+  const count=c.options?c.options.length:Math.round((c.max-c.min)/c.step)+1
+  for(let j=0;j<count;j++){
+   trial[i]=c.options?j:Number((c.min+j*c.step).toFixed(6))
+   if(trial[i]!==values[i]&&model.run(...trial)[2]){
+    const name=c.t==='第'?'第几'+c.u:c.t
+    return '其余设置可以保留，试着只改「'+name+'」。'
+   }
+  }
+ }
+ return ''
+}
 function checkLab(){
  if($('.activity').classList.contains('conceal'))cloak()
  const [,r,ok,hint]=model.run(...values)
  if(current.model==='pond'){
   if(ok)return win('找齐了！7 只动物，分成 5 种。点“下一步”继续。')
-  const missing=$('#figure .animal:not(.tagged)')
-  const [, ,x,y]=pondAnimals[Number(missing.dataset.animal)]
-  return fail('看看图的'+(x<230?'左':x>340?'右':'中')+(y<90?'上方':y>170?'下方':'部')+'，还有一种动物没打勾。')
+  return fail(pondClue())
  }
  if(ok)win('任务达成！'+r)
- else fail(hint||model.hint)
+ else fail(nextClue()+(hint||model.hint))
 }
 function addLog(){
  logs.push([...values.map((v,i)=>{let c=model.controls[i];return c.options?c.options[v]:v+' '+c.u}),model.run(...values)[1]])

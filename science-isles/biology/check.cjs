@@ -13,7 +13,10 @@ assert.equal(lessons.filter(l=>l.practice).length,8)
 assert.deepEqual(['七上','七下','八上','八下'].map(b=>lessons.filter(l=>l.book===b).length),[22,20,15,15])
 assert.equal(Object.keys(labs).length,49)
 let count=0
+const reflections=vm.runInContext('reflections',ctx)
+assert.equal(Object.keys(reflections).length,lessons.length)
 for (const l of lessons){
+ assert(reflections[l.code]?.length===2&&reflections[l.code].every(Boolean),l.code)
  if(l.practice)assert(projects[l.code]);assert.equal(l.qs.length,2);assert(l.island>=0 && l.note && l.qs.length===2)
  for (const q of l.qs) assert(q.length===5&&q.every(Boolean)&&new Set(q.slice(1,4)).size===3,l.code)
  assert(labs[l.model]||/^[@!]/.test(l.model));const m=task(l)

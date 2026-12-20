@@ -22,15 +22,22 @@ const schoolRoute=(()=>{
    <div class="bookNav"><select id="bookTerm" aria-label="选择册次">${terms.map(t=>'<option value="'+t+'" '+(term===t?'selected':'')+'>'+(+t[0]<=6?'PEP ':'人教 ')+termName(t)+'</option>').join('')}</select>
     <button id="bookRetry" aria-pressed="${retry}">单元订正 ${teacher?'':textbookUnits.filter(needs).length}</button></div>
    <input id="bookFind" type="search" aria-label="全册搜索" placeholder="跨册查主题、词汇、语法，如比较级">
-   <div class="row examBar"><button id="bookTest">本册自测</button><button id="bookFix"></button></div>
+   <div class="row examBar"><button id="bookTest">本册自测</button><button id="sceneTest">情境挑战</button><button id="bookFix"></button><button id="sceneFix"></button></div>
    <p id="bookNote"></p><div id="bookList"></div>
    <p class="bookInfo">人教新版 · 小学 PEP 三年级起点、初中七至九年级。按单元主题自编，选练词汇与句型。同步印章与主线星星分开记录。</p></div>`)
   const pending=teacher?[]:section(term).filter(u=>progress[u.id]?.exam==='retry')
   $('#bookTest').textContent='换题自测 · '+section(term).length+' 题'
-  $('#bookTest').onclick=()=>testBook(term)
+  $('#bookTest').onclick=()=>identify(()=>testBook(term))
+  const scenes=section(term)
+  const retryScenes=scenes.filter(u=>progress[u.id]?.scene==='retry')
+  $('#sceneTest').textContent=teacher?'情境挑战':'情境挑战 · '+scenes.filter(u=>progress[u.id]?.scene==='pass').length+'/'+scenes.length
+  $('#sceneTest').onclick=()=>identify(()=>testBook(term,shuffle(scenes),true))
+  $('#sceneFix').hidden=!retryScenes.length
+  $('#sceneFix').textContent='情境错题 '+retryScenes.length
+  $('#sceneFix').onclick=()=>identify(()=>testBook(term,shuffle(retryScenes),true))
   $('#bookFix').hidden=!pending.length
   $('#bookFix').textContent='自测错题 '+pending.length
-  $('#bookFix').onclick=()=>testBook(term,shuffle(pending))
+  $('#bookFix').onclick=()=>identify(()=>testBook(term,shuffle(pending)))
   const find=$('#bookFind')
   find.value=query
   $('#bookRetry').hidden=teacher
@@ -40,7 +47,7 @@ const schoolRoute=(()=>{
    const q=find.value.trim().toLowerCase()
    $('.examBar').hidden=!!q||retry
    const books=q||retry?textbookUnits:section(term)
-   const units=books.filter(u=>(!retry||needs(u))&&[termName(u.term),unitName(u),u.skill,u.why,u.sentence,u.zh,...u.words.flatMap(w=>[w.en,w.cn])].join(' ').toLowerCase().includes(q))
+   const units=books.filter(u=>(!retry||needs(u))&&[termName(u.term),unitName(u),u.skill,u.why,sceneChecks[u.id].text,u.sentence,u.zh,...u.words.flatMap(w=>[w.en,w.cn])].join(' ').toLowerCase().includes(q))
    $('#bookNote').textContent=q||retry?'全部册次 · 找到 '+units.length+' 个单元':teacher?'课堂演示 · 不改变个人记录':'本册已盖章 '+units.filter(done).length+' / '+units.length+' · 点单元开始'
    $('#bookList').innerHTML=units.map(u=>`<button data-lesson="${u.id}" class="unitRow">
     <span><b>${q||retry?termName(u.term)+' · ':''}${unitName(u)}</b><small>${u.skill} · ${u.words[0].en}</small></span>
@@ -152,7 +159,7 @@ const schoolRoute=(()=>{
     $('#bookUndo').onclick=()=>{if(chosen.length)chosen.pop().disabled=false;draw()}
     $('#bookText').onclick=()=>wrong('原文：'+english+'。照着练一次，下次试试独立完成。')
     for(const b of all('[data-piece]'))b.onclick=()=>{
-     if(b.textContent!==parts[chosen.length])return wrong('第 '+(chosen.length+1)+' 格再想想。可以重听，也可以看原文。')
+     if(b.textContent!==parts[chosen.length])return wrong('第 '+(chosen.length+1)+' 格需要换一个'+(spell?'字母':'词')+'。前面已拼对的部分保留，重听后再选。')
      b.disabled=true;chosen.push(b);tip.textContent='';draw()
      if(chosen.length===parts.length)answer()
     }
@@ -172,45 +179,49 @@ const schoolRoute=(()=>{
   }
   task()
  }
- function testBook(term,list=shuffle(section(term))){
+ function testBook(term,list=shuffle(section(term)),scene=false){
+  const label=scene?'情境挑战':'换题自测'
   let cursor=0
   const missedUnits=[]
   function show(){
    const u=list[cursor]
    if(!u){
-    modal(termName(term)+' · 自测小结',`<div class="sync"><h3>${teacher?'课堂讲解结束':'首次答对 '+(list.length-missedUnits.length)+' / '+list.length}</h3>
+    modal(termName(term)+' · '+label+'小结',`<div class="sync"><h3>${teacher?'课堂讲解结束':'首次答对 '+(list.length-missedUnits.length)+' / '+list.length}</h3>
      <p>${missedUnits.length?'点单元名称可以重学，下面也能只练错过的题。':teacher?'可以换一册继续讲解。':'本轮全对！'}</p>
      ${missedUnits.map(c=>'<button class="unitRow" data-study="'+c.id+'">'+unitName(c)+' · '+c.skill+'</button>').join('')}
      <div class="row">${button('bookBack','选单元','white')+(missedUnits.length?button('tryMissed','只练错题','gold'):'')}</div></div>`)
     for(const b of all('[data-study]'))b.onclick=()=>preview(missedUnits.find(c=>c.id===b.dataset.study),show)
-    if($('#tryMissed'))$('#tryMissed').onclick=()=>testBook(term,shuffle(missedUnits))
+    if($('#tryMissed'))$('#tryMissed').onclick=()=>testBook(term,shuffle(missedUnits),scene)
     $('#bookBack').onclick=()=>open(term)
     return
    }
-   const item=termChecks[u.id]
-   modal(termName(term)+' · 换题自测',`<div class="sync">
+   const item=(scene?sceneChecks:termChecks)[u.id]
+   modal(termName(term)+' · '+label,`<div class="sync">
     <div class="bookNav"><button id="bookBack">‹ 选单元</button><b>${cursor+1} / ${list.length}</b></div>
     <p>${teacher?'先讨论，再揭晓答案。':'选一个答案。答错的题会留在本册错题里。'}</p>
-    <h3 class="sample">${item.question}</h3>
+    ${scene?'<div class="sample"><p lang="en">'+item.text+'</p>'+speaker('sceneAudio','听情境')+'</div>':''}
+    <h3 class="${scene?'':'sample'}">${item.question}</h3>
     <div class="termOpts">${shuffle([0,1,2]).map(i=>'<button data-check="'+i+'">'+item.choices[i]+'</button>').join('')}</div>
     <p id="bookTip" role="status"></p>
     <div class="row"><button id="checkReveal" class="white" ${teacher?'':'hidden'}>揭晓答案</button>
     <button id="checkNext" class="gold" hidden>${cursor+1===list.length?'看结果':'下一题'}</button></div></div>`)
    $('#bookBack').onclick=()=>open(term)
+   if(scene)$('#sceneAudio').onclick=e=>voice.say(item.text,e.currentTarget)
    function answer(n){
     const right=n===0
     const tip=$('#bookTip')
     tip.className=right?'good':'bad'
-    tip.textContent=(teacher?'':right?'答对了！':'答案是 '+item.choices[0]+'。')+item.why
+    tip.textContent=(teacher?'':right?'答对了！':'你选了「'+item.choices[n]+'」，正确答案是「'+item.choices[0]+'」。')+item.why
     if(!teacher){
      if(!right)missedUnits.push(u)
      const data=state()
-     data[u.id]={...data[u.id],exam:right?'pass':'retry'}
+     data[u.id]={...data[u.id],[scene?'scene':'exam']:right?'pass':'retry'}
      data.last=term;data.origin=course.g;write(key,data)
     }
     for(const b of all('[data-check]')){
      b.disabled=true
      if(b.dataset.check==='0')b.textContent='✓ '+b.textContent
+     if(!right&&b.dataset.check===String(n))b.textContent='× '+b.textContent
     }
     $('#checkReveal').hidden=true
     $('#checkNext').hidden=false

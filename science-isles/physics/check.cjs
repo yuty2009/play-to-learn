@@ -7,7 +7,10 @@ const {lessons,task,labs}=vm.runInContext('({lessons,task,labs})',ctx)
 assert.equal(lessons.length,92)
 assert.deepEqual(Array.from({length:22},(_,i)=>lessons.filter(l=>l.ch===i+1).length),[4,5,5,5,5,4,3,4,5,4,4,4,3,4,5,5,4,4,3,6,3,3])
 let count=0
+const reflections=vm.runInContext('reflections',ctx)
+assert.equal(Object.keys(reflections).length,lessons.length)
 for (const l of lessons){
+ assert(reflections[l.code]?.length===2&&reflections[l.code].every(Boolean),l.code)
  assert(l.island>=0 && l.note)
  for (const q of l.qs) assert(q.length===5&&q.every(Boolean)&&new Set(q.slice(1,4)).size===3,l.code)
  const m=task(l)

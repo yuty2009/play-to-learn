@@ -31,12 +31,14 @@ for(const c of lessons){
 assert.equal(tasks,342)
 console.log('题库结构检查通过',lessons.length,'站',words,'张词卡',tasks,'项任务')
 
-const {textbookUnits:units,termChecks}=vm.runInNewContext(fs.readFileSync(__dirname+'/textbook.js','utf8')+'\n;({textbookUnits,termChecks})')
+const {textbookUnits:units,termChecks,sceneChecks}=vm.runInNewContext(fs.readFileSync(__dirname+'/textbook.js','utf8')+'\n;({textbookUnits,termChecks,sceneChecks})')
 const counts={'3上':6,'3下':6,'4上':6,'4下':6,'5上':6,'5下':6,'6上':6,'6下':4,'7上':10,'7下':8,'8上':8,'8下':8,'9上':8,'9下':5}
 assert.equal(units.length,93)
 assert.equal(new Set(units.map(u=>u.id)).size,93)
 assert.equal(Object.keys(termChecks).length,93)
 for(const [term,n] of Object.entries(counts))assert.equal(units.filter(u=>u.term===term).length,n,term)
+assert.equal(Object.keys(sceneChecks).length,units.length)
+assert.equal(new Set(Object.values(sceneChecks).map(l=>l.text)).size,units.length)
 for(const u of units){
  assert.equal(u.words.length,4,u.id)
  for(const key of ['en','cn'])assert.equal(new Set(u.words.map(w=>w[key])).size,4,u.id)
@@ -44,7 +46,8 @@ for(const u of units){
  assert(u.zh&&u.sentence&&u.skill&&u.title,u.id)
  assert.equal(u.question.replace('____',u.choices[0]),u.sentence,u.id)
  const transfer=termChecks[u.id]
- for(const item of [u,transfer]){
+ assert(sceneChecks[u.id]?.text,u.id)
+ for(const item of [u,transfer,sceneChecks[u.id]]){
   assert(item.why&&item.question&&item.choices.every(s=>s.trim()===s&&s),u.id)
   assert.equal(item.choices.length,3,u.id)
   assert.equal(new Set(item.choices).size,3,u.id)

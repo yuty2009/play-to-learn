@@ -488,10 +488,10 @@ function render(t=0){
   for(const el of root.querySelectorAll('[data-pick]'))el.onclick=()=>answer(r.options[+el.dataset.pick])
   if($('#number')){
    const v=$('#value')
-   $('#negative').onclick=()=>{v.value=v.value.startsWith('-')?v.value.slice(1):'-'+v.value;v.focus()}
+   $('#negative').onclick=()=>{v.value= /^[-−－]/.test(v.value)?v.value.slice(1):'-'+v.value;v.focus()}
    $('#number').onsubmit=e=>{
     e.preventDefault()
-    const s=v.value.trim().replace(/[−－]/g,'-').replace('。','.').replace(/[０-９]/g,n=>n.charCodeAt(0)-65296)
+    const s=v.value.trim().replace(/[−－]/g,'-').replace(/[。．]/g,'.').replace(/[０-９]/g,n=>n.charCodeAt(0)-65296)
     if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(s)){$('.feedback').textContent='请填写数字，不需要写单位。';return}
     answer(Number(s))
    }
